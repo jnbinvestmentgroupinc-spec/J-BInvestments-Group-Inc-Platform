@@ -1,0 +1,313 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Carrier Portal — Messages</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="broker-dashboard.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body data-page="carrier-messages">
+<div class="app" id="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brandMark">J&amp;B</div>
+      <div class="brandText">
+        <div class="brandTitle">Carrier Portal</div>
+        <div class="brandSub">Inbox • Threads • Files</div>
+      </div>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Carrier Ops</div>
+      <nav class="nav" id="nav">
+        <a class="navItem" href="carrier-dashboard.html"><span class="navIcon">📊</span><span>Dashboard</span></a>
+        <a class="navItem" href="carrier-loads.html"><span class="navIcon">🚚</span><span>Find Loads</span></a>
+        <a class="navItem" href="carrier-dispatch.html"><span class="navIcon">🧠</span><span>Dispatch Center</span></a>
+        <a class="navItem" href="carrier-tracking.html"><span class="navIcon">🛰️</span><span>Tracking</span></a>
+        <a class="navItem" href="carrier-documents.html"><span class="navIcon">📁</span><span>Documents</span></a>
+        <a class="navItem active" href="carrier-messages.html"><span class="navIcon">💬</span><span>Messages</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Money</div>
+      <nav class="nav">
+        <a class="navItem" href="carrier-invoices.html"><span class="navIcon">💳</span><span>Invoices</span></a>
+        <a class="navItem" href="carrier-settlements.html"><span class="navIcon">🏦</span><span>Settlements</span></a>
+        <a class="navItem" href="carrier-analytics.html"><span class="navIcon">📈</span><span>Analytics</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Compliance</div>
+      <nav class="nav">
+        <a class="navItem" href="carrier-compliance.html"><span class="navIcon">✅</span><span>Compliance</span></a>
+        <a class="navItem" href="carrier-claims.html"><span class="navIcon">⚠️</span><span>Claims</span></a>
+        <a class="navItem" href="carrier-fleet.html"><span class="navIcon">🚛</span><span>Fleet &amp; Drivers</span></a>
+        <a class="navItem" href="carrier-settings.html"><span class="navIcon">⚙️</span><span>Settings</span></a>
+      </nav>
+    </div>
+
+    <div class="sideFooter">
+      <div class="userCard">
+        <div class="avatar" id="userAvatar">CP</div>
+        <div class="userMeta">
+          <div class="userName" id="userName">Carrier Ops</div>
+          <div class="userRole" id="userRole">Messages</div>
+        </div>
+        <button class="ghost" id="logoutBtn" title="Logout" type="button">⎋</button>
+      </div>
+      <button class="collapseBtn" id="collapseBtn" type="button">Collapse</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="iconBtn mobileOnly" id="mobileMenuBtn" aria-label="Open menu" type="button">☰</button>
+
+      <div class="topLeft">
+        <div class="pageTitle" id="pageTitle">Messages</div>
+        <div class="crumbs" id="crumbs">Unified Inbox • Load Chats • Files</div>
+      </div>
+
+      <div class="topRight">
+        <div class="pill" id="tenantPill">Carrier: <span id="carrierName">Your Company</span></div>
+        <div class="pill subtle" id="timePill">Local: <span id="localTime">--</span></div>
+
+        <div class="searchWrap u-inline-0053">
+          <input class="search" id="globalSearch" placeholder="Search threads, load #, contact, keyword…" />
+          <div class="kbd">Ctrl K</div>
+        </div>
+
+        <button class="linkBtn" id="templatesBtn" type="button">Templates</button>
+        <button class="primaryBtn" id="composeBtn" type="button">+ Compose</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="grid u-inline-0087">
+
+        <div class="card u-inline-0088">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Inbox</div>
+              <div class="cardSub">Broker/shipper/internal messages in one place.</div>
+            </div>
+            <span class="badge">Live</span>
+          </div>
+
+          <div class="grid u-inline-0058">
+            <select class="search u-inline-0050" id="mailboxFilter">
+              <option value="">Mailbox: All</option>
+              <option value="BROKER">Broker</option>
+              <option value="SHIPPER">Shipper</option>
+              <option value="INTERNAL">Internal</option>
+              <option value="CLAIMS">Claims</option>
+              <option value="COMPLIANCE">Compliance</option>
+            </select>
+            <select class="search u-inline-0050" id="threadStatusFilter">
+              <option value="">Status: Any</option>
+              <option value="UNREAD">Unread</option>
+              <option value="FLAGGED">Flagged</option>
+              <option value="PINNED">Pinned</option>
+              <option value="ARCHIVED">Archived</option>
+            </select>
+
+            <input class="search u-inline-0020" id="threadSearchFilter" placeholder="Filter by Load # / Lane / Contact">
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="noteList u-inline-0089" id="threadsList">
+            <div class="tmuted">Loading threads...</div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="u-inline-0079">
+            <button class="linkBtn" type="button">Prev</button>
+            <div class="tmuted u-inline-0023" id="threadCountInfo">Showing 0</div>
+            <button class="linkBtn" type="button">Next</button>
+          </div>
+        </div>
+
+        <div class="card u-inline-0090">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle" id="threadTitle">Select a thread</div>
+              <div class="cardSub" id="threadMeta">Participants will appear here</div>
+            </div>
+            <div class="u-inline-0008">
+              <button class="linkBtn" id="linkLoadBtn" type="button">Open Load</button>
+              <button class="linkBtn" id="attachBtn" type="button">Attach</button>
+              <button class="linkBtn" id="callBtn" type="button">Call</button>
+              <button class="linkBtn" id="moreBtn" type="button">More</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0058">
+            <select class="search u-inline-0038" id="threadViewMode">
+              <option>View: Conversation</option>
+              <option>View: Timeline</option>
+              <option>View: Files</option>
+            </select>
+            <select class="search u-inline-0038" id="threadPriority">
+              <option>Priority: Normal</option>
+              <option>High</option>
+              <option>Urgent</option>
+            </select>
+            <select class="search u-inline-0038" id="threadAssign">
+              <option>Assign: Unassigned</option>
+              <option>Assign: Dispatch</option>
+              <option>Assign: Driver</option>
+              <option>Assign: Claims</option>
+            </select>
+            <button class="primaryBtn u-inline-0038" id="markReadBtn" type="button">Mark Read</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="card u-inline-0091" id="messagesFeed">
+            <div class="tmuted">Select a thread to view messages.</div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="grid u-inline-0064">
+            <select class="search u-inline-0038" id="messageTemplateSelect">
+              <option>Template: None</option>
+              <option>ETA Update</option>
+              <option>Delay Notice</option>
+              <option>POD Sent</option>
+              <option>Appointment Confirm</option>
+              <option>Detention Request</option>
+            </select>
+            <select class="search u-inline-0038" id="sendAsSelect">
+              <option>Send as: Ops</option>
+              <option>Send as: Dispatch</option>
+              <option>Send as: Driver</option>
+            </select>
+            <button class="linkBtn u-inline-0038" id="uploadFileBtn" type="button">Upload File</button>
+            <button class="linkBtn u-inline-0038" id="openVaultBtn" type="button">Open Vault</button>
+
+            <textarea class="search u-inline-0092" id="messageComposer" placeholder="Type your message…"></textarea>
+
+            <button class="primaryBtn u-inline-0038" id="sendBtn" type="button">Send</button>
+            <button class="linkBtn u-inline-0038" id="scheduleSendBtn" type="button">Schedule</button>
+            <button class="linkBtn u-inline-0038" id="addNoteBtn" type="button">Add Internal Note</button>
+            <button class="linkBtn u-inline-0038" id="archiveBtn" type="button">Archive</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal hidden" id="templatesModal">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard u-inline-0049">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Message Templates</div>
+        <div class="tmuted u-inline-0023">Create reusable scripts for brokers/shippers.</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+      <input class="search u-inline-0050" placeholder="Template name (ex: ETA Update)">
+      <select class="search u-inline-0038">
+        <option>Category: Ops</option>
+        <option>Tracking</option>
+        <option>Billing</option>
+        <option>Claims</option>
+        <option>Compliance</option>
+      </select>
+      <select class="search u-inline-0038">
+        <option>Visibility: Team</option>
+        <option>Only Me</option>
+        <option>Admins</option>
+      </select>
+
+      <textarea class="search u-inline-0093" placeholder="Template text… (use variables later like {LOAD_ID}, {ETA}, {UNIT})"></textarea>
+
+      <div class="card u-inline-0051">
+        <strong>Variables</strong>
+        <div class="tmuted u-inline-0043">Later: auto-fill from load and tracking data.</div>
+        <div class="u-inline-0009">
+          <span class="badge">{LOAD_ID}</span>
+          <span class="badge">{ETA}</span>
+          <span class="badge">{UNIT}</span>
+          <span class="badge">{DRIVER}</span>
+          <span class="badge">{PU_CITY}</span>
+          <span class="badge">{DEL_CITY}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="primaryBtn" type="button">Save Template</button>
+      <button class="linkBtn" data-close="true" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="composeModal">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard u-inline-0049">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Compose Message</div>
+        <div class="tmuted u-inline-0023">Start a new thread with broker/shipper/internal.</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+      <select class="search u-inline-0048" id="composeMailbox">
+        <option value="BROKER">To: Broker</option>
+        <option value="SHIPPER">To: Shipper</option>
+        <option value="INTERNAL">To: Internal</option>
+        <option value="CLAIMS">To: Claims</option>
+      </select>
+      <input class="search u-inline-0046" id="composeRecipient" placeholder="Recipient (email or name)">
+
+      <input class="search u-inline-0048" id="composeLoadId" placeholder="Load # (optional)">
+      <input class="search u-inline-0046" id="composeSubject" placeholder="Subject">
+
+      <textarea class="search u-inline-0093" id="composeBody" placeholder="Message…"></textarea>
+
+      <div class="card u-inline-0051">
+        <strong>Attachments</strong>
+        <div class="tmuted u-inline-0043">Later: attach from vault or upload.</div>
+        <div class="u-inline-0009">
+          <button class="linkBtn" type="button">Upload</button>
+          <button class="linkBtn" type="button">Open Vault</button>
+          <button class="linkBtn" type="button">Attach POD</button>
+          <button class="linkBtn" type="button">Attach BOL</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="primaryBtn" id="composeSendBtn" type="button">Send</button>
+      <button class="linkBtn" data-close="true" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toastWrap" id="toastWrap"></div>
+
+<script type="module" src="carrier-messages.js"></script>
+</body>
+</html>
+

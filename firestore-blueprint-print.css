@@ -1,0 +1,92 @@
+﻿:root{
+      --ink:#141414;
+      --muted:#5a5a5a;
+      --line:#d8d8d8;
+      --bg:#ffffff;
+      --accent:#a61d2d;
+      --soft:#f6f6f6;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color:var(--ink);
+      background:var(--bg);
+      line-height:1.45;
+    }
+    .page{
+      max-width:1000px;
+      margin:0 auto;
+      padding:32px 40px 56px;
+    }
+    h1,h2,h3{margin:0 0 10px}
+    h1{
+      font-size:32px;
+      color:var(--accent);
+      letter-spacing:.2px;
+    }
+    h2{
+      margin-top:28px;
+      padding-top:14px;
+      border-top:2px solid var(--line);
+      font-size:22px;
+    }
+    h3{
+      margin-top:18px;
+      font-size:16px;
+    }
+    p,li{font-size:14px}
+    .lead{
+      color:var(--muted);
+      margin-bottom:18px;
+    }
+    .callout{
+      background:var(--soft);
+      border:1px solid var(--line);
+      border-left:5px solid var(--accent);
+      padding:14px 16px;
+      margin:16px 0;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+    .card{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:10px;
+      padding:14px 16px;
+    }
+    code, pre{
+      font-family: Consolas, "Courier New", monospace;
+    }
+    pre{
+      white-space:pre-wrap;
+      word-break:break-word;
+      background:var(--soft);
+      border:1px solid var(--line);
+      border-radius:8px;
+      padding:12px;
+      font-size:12px;
+      line-height:1.5;
+      overflow:auto;
+    }
+    ul{
+      margin:8px 0 0 20px;
+      padding:0;
+    }
+    .muted{color:var(--muted)}
+    .small{font-size:12px}
+    .section-gap{margin-top:18px}
+    @media print{
+      .page{max-width:none;padding:18px 22px}
+      h1{font-size:26px}
+      h2{font-size:18px;page-break-after:avoid}
+      h3{page-break-after:avoid}
+      pre,.card,.callout{break-inside:avoid}
+    }
+    @media (max-width: 800px){
+      .page{padding:20px}
+      .grid{grid-template-columns:1fr}
+    }

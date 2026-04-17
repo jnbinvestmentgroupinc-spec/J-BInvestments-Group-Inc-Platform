@@ -1,0 +1,477 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Brokerage OS — Invoices (A/R)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="global-shell.css" />
+<script type="module" src="global-auth.js"></script>
+<script type="module" src="global-nav.js"></script>
+  <link rel="stylesheet" href="broker-dashboard.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body data-page="invoices">
+<div class="app" id="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brandMark">J&B</div>
+      <div class="brandText">
+        <div class="brandTitle">Brokerage OS</div>
+        <div class="brandSub">Enterprise Freight Platform</div>
+      </div>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Operations</div>
+      <nav class="nav" id="nav">
+        <a class="navItem" href="broker-dashboard.html"><span class="navIcon">📊</span><span>Dashboard</span></a>
+        <a class="navItem" href="loads.html"><span class="navIcon">🚚</span><span>Loads</span></a>
+        <a class="navItem" href="tracking.html"><span class="navIcon">🛰️</span><span>Tracking</span></a>
+        <a class="navItem" href="documents.html"><span class="navIcon">📁</span><span>Documents</span></a>
+        <a class="navItem" href="shippers.html"><span class="navIcon">🏭</span><span>Shippers</span></a>
+        <a class="navItem" href="carriers.html"><span class="navIcon">🧾</span><span>Carriers</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Finance</div>
+      <nav class="nav">
+        <a class="navItem active" href="invoices.html"><span class="navIcon">💳</span><span>Invoices (A/R)</span></a>
+        <a class="navItem" href="payables.html"><span class="navIcon">🏦</span><span>Carrier Payables (A/P)</span></a>
+        <a class="navItem" href="commissions.html"><span class="navIcon">🧮</span><span>Agent Commissions</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Governance</div>
+      <nav class="nav">
+        <a class="navItem" href="compliance.html"><span class="navIcon">✅</span><span>Compliance</span></a>
+        <a class="navItem" href="claims.html"><span class="navIcon">⚠️</span><span>Claims</span></a>
+        <a class="navItem" href="reports.html"><span class="navIcon">📈</span><span>Reports</span></a>
+        <a class="navItem" href="admin.html"><span class="navIcon">🛠️</span><span>Admin</span></a>
+      </nav>
+    </div>
+
+    <div class="sideFooter">
+      <div class="userCard">
+        <div class="avatar" id="userAvatar">JB</div>
+        <div class="userMeta">
+          <div class="userName" id="userName">Loading...</div>
+          <div class="userRole" id="userRole">Broker User</div>
+        </div>
+        <button class="ghost" id="logoutBtn" title="Logout">⎋</button>
+      </div>
+      <button class="collapseBtn" id="collapseBtn">Collapse</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="iconBtn mobileOnly" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+
+      <div class="topLeft">
+        <div class="pageTitle" id="pageTitle">Invoices (A/R)</div>
+        <div class="crumbs" id="crumbs">Billing • Collections • Aging • Statements • Cash Forecast</div>
+      </div>
+
+      <div class="topRight">
+        <div class="pill" id="tenantPill">Tenant: J&B Investments</div>
+        <div class="pill subtle" id="timePill">Local: <span id="localTime">--</span></div>
+
+        <div class="searchWrap u-inline-0037">
+          <input class="search" id="globalSearch" placeholder="Search invoice #, load #, shipper, amount, ref…" />
+          <div class="kbd">Ctrl K</div>
+        </div>
+
+        <button class="linkBtn" id="exportBtn" type="button">Export</button>
+        <button class="primaryBtn" id="createInvoiceBtn" type="button">+ Create Invoice</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="grid">
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Accounts Receivable Snapshot</div>
+              <div class="cardSub">Live view of invoicing, collections, and cash timing.</div>
+            </div>
+            <div class="u-inline-0018">
+              <span class="badge">Live</span>
+              <button class="linkBtn" id="refreshBtn" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Open A/R</div>
+              <div class="u-inline-0024" id="kpiOpenAR">$0</div>
+              <div class="tmuted u-inline-0023">Total unpaid invoices</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Due This Week</div>
+              <div class="u-inline-0024" id="kpiDueWeek">$0</div>
+              <div class="tmuted u-inline-0023">Near-term collections</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Overdue</div>
+              <div class="u-inline-0024" id="kpiOverdue">$0</div>
+              <div class="tmuted u-inline-0023">Past due balance</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">DSO</div>
+              <div class="u-inline-0024" id="kpiDSO">0</div>
+              <div class="tmuted u-inline-0023">Days Sales Outstanding</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Invoice Filters</div>
+              <div class="cardSub">Filter by status, aging, shipper, load, due dates, and terms.</div>
+            </div>
+            <div class="u-inline-0074">
+              <span class="badge" id="resultsBadge">0 Results</span>
+              <button class="linkBtn" id="saveViewBtn" type="button">Save View</button>
+              <button class="linkBtn" id="resetBtn" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <input class="search u-inline-0038" id="f_invoice" placeholder="Invoice # / Ref / Memo">
+            <input class="search u-inline-0038" id="f_load" placeholder="Load # / BOL / PO">
+            <input class="search u-inline-0038" id="f_shipper" placeholder="Shipper / Customer">
+            <input class="search u-inline-0038" id="f_owner" placeholder="Agent / Team / Office">
+
+            <select class="search u-inline-0038" id="f_status">
+              <option value="">Status: Any</option>
+              <option>DRAFT</option>
+              <option>SENT</option>
+              <option>PARTIALLY_PAID</option>
+              <option>PAID</option>
+              <option>OVERDUE</option>
+              <option>VOID</option>
+              <option>DISPUTED</option>
+            </select>
+
+            <select class="search u-inline-0038" id="f_aging">
+              <option value="">Aging: Any</option>
+              <option>Current (0–7)</option>
+              <option>8–15</option>
+              <option>16–30</option>
+              <option>31–45</option>
+              <option>46–60</option>
+              <option>61–90</option>
+              <option>90+</option>
+            </select>
+
+            <select class="search u-inline-0038" id="f_terms">
+              <option value="">Terms: Any</option>
+              <option>Due on Receipt</option>
+              <option>Net 7</option>
+              <option>Net 15</option>
+              <option>Net 30</option>
+              <option>Net 45</option>
+              <option>Net 60</option>
+            </select>
+
+            <select class="search u-inline-0038" id="f_collection">
+              <option value="">Collections: Any</option>
+              <option>Reminder Needed</option>
+              <option>Statement Needed</option>
+              <option>Promise to Pay</option>
+              <option>Escalate</option>
+              <option>Dispute</option>
+            </select>
+
+            <input class="search u-inline-0038" id="f_dueStart" type="date">
+            <input class="search u-inline-0038" id="f_dueEnd" type="date">
+            <input class="search u-inline-0038" id="f_amountMin" placeholder="Min Amount ($)">
+            <input class="search u-inline-0038" id="f_amountMax" placeholder="Max Amount ($)">
+
+            <div class="u-inline-0066">
+              <button class="linkBtn" id="quickOverdue" type="button">Quick: Overdue</button>
+              <button class="linkBtn" id="quickDueWeek" type="button">Quick: Due This Week</button>
+              <button class="linkBtn" id="quickDrafts" type="button">Quick: Drafts</button>
+              <button class="linkBtn" id="quickDisputes" type="button">Quick: Disputes</button>
+              <button class="linkBtn" id="quickHighBalance" type="button">Quick: High Balance</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Invoice Workspace</div>
+              <div class="cardSub">Bulk actions, statements, reminders, and payment posting.</div>
+            </div>
+
+            <div class="u-inline-0074">
+              <span class="badge" id="selectedBadge">Selected: 0</span>
+              <button class="linkBtn" id="bulkSend" type="button">Bulk: Send</button>
+              <button class="linkBtn" id="bulkRemind" type="button">Bulk: Remind</button>
+              <button class="linkBtn" id="bulkStatement" type="button">Bulk: Statement</button>
+              <button class="linkBtn" id="bulkMarkPaid" type="button">Bulk: Mark Paid</button>
+              <button class="linkBtn" id="bulkExport" type="button">Bulk: Export</button>
+            </div>
+          </div>
+
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><input type="checkbox" id="selectAllInvoices"></th>
+                  <th>Invoice #</th>
+                  <th>Status</th>
+                  <th>Shipper</th>
+                  <th>Load #</th>
+                  <th>Issue Date</th>
+                  <th>Due Date</th>
+                  <th>Terms</th>
+                  <th>Amount</th>
+                  <th>Paid</th>
+                  <th>Balance</th>
+                  <th>Aging</th>
+                  <th>Collections</th>
+                  <th>Docs</th>
+                  <th>Owner</th>
+                  <th>Last Activity</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="invoiceTableBody">
+                <tr>
+                  <td colspan="17" class="tmuted u-inline-0047">Loading invoices...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal hidden" id="invoiceDrawer">
+  <div class="modalBackdrop" data-close="true"></div>
+
+  <div class="modalCard u-inline-0126">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle" id="invDrawerTitle">Invoice</div>
+        <div class="tmuted u-inline-0023" id="invDrawerSub">—</div>
+      </div>
+      <div class="u-inline-0018">
+        <span class="badge" id="invDrawerStatus">DRAFT</span>
+        <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+      </div>
+    </div>
+
+    <div class="u-inline-0106">
+      <button class="primaryBtn" id="drawerSendBtn" type="button">Send Invoice</button>
+      <button class="linkBtn" id="drawerPaidBtn" type="button">Mark Paid</button>
+      <button class="linkBtn" id="drawerRemindBtn" type="button">Send Reminder</button>
+      <button class="linkBtn" id="drawerStatementBtn" type="button">Generate Statement</button>
+      <button class="linkBtn" id="drawerDisputeBtn" type="button">Mark Disputed</button>
+      <button class="linkBtn" id="drawerVoidBtn" type="button">Void</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="u-inline-0107">
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Overview</div>
+            <div class="cardSub">Invoice identity, status, due dates, and totals.</div>
+          </div>
+          <span class="badge" id="invDrawerAging">Current</span>
+        </div>
+
+        <div class="profileGrid u-inline-0108" id="invDrawerOverview"></div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Line Items</div>
+            <div class="cardSub">Invoice charge breakdown.</div>
+          </div>
+        </div>
+
+        <div class="tableWrap u-inline-0010">
+          <table>
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Qty</th>
+                <th>Rate</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="invDrawerLines"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Payments</div>
+            <div class="cardSub">Posted payments and balance activity.</div>
+          </div>
+        </div>
+
+        <div class="tableWrap u-inline-0010">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Method</th>
+                <th>Reference</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="invDrawerPayments"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Collections Log</div>
+            <div class="cardSub">Reminder and collections history.</div>
+          </div>
+        </div>
+
+        <div class="noteList u-inline-0010" id="invDrawerCollections"></div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Audit Log</div>
+            <div class="cardSub">Invoice event history.</div>
+          </div>
+        </div>
+
+        <div class="noteList u-inline-0010" id="invDrawerAudit"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="createInvoiceModal">
+  <div class="modalBackdrop" data-close="true"></div>
+
+  <div class="modalCard u-inline-0114">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Create Invoice</div>
+        <div class="tmuted u-inline-0023">Build from Load • Add accessorials • Generate packet</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+
+      <input class="search u-inline-0038" id="ci_load" placeholder="Load ID (exact Firestore doc ID)">
+      <input class="search u-inline-0038" id="ci_invoice" placeholder="Invoice # (Auto or Manual)">
+      <select class="search u-inline-0038" id="ci_status">
+        <option>DRAFT</option>
+        <option>SENT</option>
+      </select>
+      <select class="search u-inline-0038" id="ci_terms">
+        <option>Net 7</option>
+        <option>Due on Receipt</option>
+        <option>Net 15</option>
+        <option>Net 30</option>
+        <option>Net 45</option>
+        <option>Net 60</option>
+      </select>
+
+      <input class="search u-inline-0048" id="ci_shipper" placeholder="Customer / Shipper Name">
+      <input class="search u-inline-0048" id="ci_billEmail" placeholder="Billing Email">
+      <input class="search u-inline-0048" id="ci_billPhone" placeholder="Billing Phone">
+
+      <input class="search u-inline-0020" id="ci_billAddress" placeholder="Billing Address">
+
+      <input class="search u-inline-0038" id="ci_issueDate" type="date">
+      <input class="search u-inline-0038" id="ci_dueDate" type="date">
+      <input class="search u-inline-0038" id="ci_ref" placeholder="Reference / PO / Memo">
+      <input class="search u-inline-0038" id="ci_owner" placeholder="Owner / Agent">
+
+      <div class="card u-inline-0051">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Line Items</div>
+            <div class="cardSub">Add linehaul, fuel, and accessorials.</div>
+          </div>
+          <button class="linkBtn" id="addLineBtn" type="button">+ Add Line</button>
+        </div>
+
+        <div class="tableWrap u-inline-0010">
+          <table>
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Qty</th>
+                <th>Rate</th>
+                <th>Amount</th>
+                <th>Tax</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="ciLineItemsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="profileGrid u-inline-0119">
+          <div class="profileItem"><div class="tmuted">Subtotal</div><div><strong id="ciSubtotal">$0.00</strong></div></div>
+          <div class="profileItem"><div class="tmuted">Tax</div><div><strong id="ciTax">$0.00</strong></div></div>
+          <div class="profileItem"><div class="tmuted">Credits</div><div><strong id="ciCredits">$0.00</strong></div></div>
+          <div class="profileItem"><div class="tmuted">Total</div><div><strong id="ciTotal">$0.00</strong></div></div>
+        </div>
+      </div>
+
+      <textarea class="modalInput u-inline-0020" id="ci_notes" rows="4" placeholder="Internal notes (collections instructions, billing notes, dispute context)…"></textarea>
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="primaryBtn" id="ci_saveDraft" type="button">Save Draft</button>
+      <button class="linkBtn" id="ci_saveSend" type="button">Save + Send</button>
+      <button class="linkBtn" id="ci_generatePdf" type="button">Generate PDF</button>
+      <button class="linkBtn" id="ci_buildPacket" type="button">Build Packet</button>
+      <button class="linkBtn" data-close="true" type="button">Cancel</button>
+    </div>
+
+    <div class="tmuted u-inline-0127">
+      This version saves the invoice, line items, audit log, collections record, and optional shipper invoice copy in Firestore.
+    </div>
+  </div>
+</div>
+
+<div class="toastWrap" id="toastWrap"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script src="invoices.js"></script>
+</body>
+</html>
+

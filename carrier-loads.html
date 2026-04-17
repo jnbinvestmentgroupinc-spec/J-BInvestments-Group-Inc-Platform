@@ -1,0 +1,527 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Carrier Portal — Loads</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="broker-dashboard.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body data-page="carrier-loads">
+<div class="app" id="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brandMark">J&amp;B</div>
+      <div class="brandText">
+        <div class="brandTitle">Carrier Portal</div>
+        <div class="brandSub">Find Loads • Book • Dispatch</div>
+      </div>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Carrier Ops</div>
+      <nav class="nav" id="nav">
+        <a class="navItem" href="carrier-dashboard.html"><span class="navIcon">📊</span><span>Dashboard</span></a>
+        <a class="navItem active" href="carrier-loads.html"><span class="navIcon">🚚</span><span>Find Loads</span></a>
+        <a class="navItem" href="carrier-dispatch.html"><span class="navIcon">🧠</span><span>Dispatch Center</span></a>
+        <a class="navItem" href="carrier-tracking.html"><span class="navIcon">🛰️</span><span>Tracking</span></a>
+        <a class="navItem" href="carrier-documents.html"><span class="navIcon">📁</span><span>Documents</span></a>
+        <a class="navItem" href="carrier-messages.html"><span class="navIcon">💬</span><span>Messages</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Money</div>
+      <nav class="nav">
+        <a class="navItem" href="carrier-invoices.html"><span class="navIcon">💳</span><span>Invoices</span></a>
+        <a class="navItem" href="carrier-settlements.html"><span class="navIcon">🏦</span><span>Settlements</span></a>
+        <a class="navItem" href="carrier-analytics.html"><span class="navIcon">📈</span><span>Analytics</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Compliance</div>
+      <nav class="nav">
+        <a class="navItem" href="carrier-compliance.html"><span class="navIcon">✅</span><span>Compliance</span></a>
+        <a class="navItem" href="carrier-claims.html"><span class="navIcon">⚠️</span><span>Claims</span></a>
+        <a class="navItem" href="carrier-fleet.html"><span class="navIcon">🚛</span><span>Fleet &amp; Drivers</span></a>
+        <a class="navItem" href="carrier-settings.html"><span class="navIcon">⚙️</span><span>Settings</span></a>
+      </nav>
+    </div>
+
+    <div class="sideFooter">
+      <div class="userCard">
+        <div class="avatar" id="userAvatar">CP</div>
+        <div class="userMeta">
+          <div class="userName" id="userName">Carrier Ops</div>
+          <div class="userRole" id="userRole">Carrier Admin</div>
+        </div>
+        <button class="ghost" id="logoutBtn" title="Logout" type="button">⎋</button>
+      </div>
+
+      <button class="collapseBtn" id="collapseBtn" type="button">Collapse</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="iconBtn mobileOnly" id="mobileMenuBtn" aria-label="Open menu" type="button">☰</button>
+
+      <div class="topLeft">
+        <div class="pageTitle" id="pageTitle">Find Loads</div>
+        <div class="crumbs" id="crumbs">Search • Filter • Compare • Book • Negotiate</div>
+      </div>
+
+      <div class="topRight">
+        <div class="pill" id="tenantPill">Carrier: <span id="carrierName">Your Company</span></div>
+        <div class="pill subtle" id="timePill">Local: <span id="localTime">--</span></div>
+
+        <div class="searchWrap u-inline-0053">
+          <input class="search" id="globalSearch" placeholder="Search by lane, city, load #, broker, equipment…" />
+          <div class="kbd">Ctrl K</div>
+        </div>
+
+        <button class="linkBtn" id="savedSearchBtn" type="button">Saved</button>
+        <button class="primaryBtn" id="postTruckBtn" type="button">Post Truck</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="grid">
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Market Snapshot</div>
+              <div class="cardSub">Your preferences + RPM hints + deadhead control.</div>
+            </div>
+            <div class="u-inline-0074">
+              <span class="badge">Realtime</span>
+              <button class="linkBtn" id="refreshBtn" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Recommended RPM</div>
+              <div class="u-inline-0076" id="recommendedRpmValue">$— / mi</div>
+              <div class="tmuted u-inline-0023">Based on visible loads</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Avg Deadhead</div>
+              <div class="u-inline-0076" id="avgDeadheadValue">— mi</div>
+              <div class="tmuted u-inline-0023">Visible loads</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Loads Matching</div>
+              <div class="u-inline-0076" id="matchCount">—</div>
+              <div class="tmuted u-inline-0023">Current filters</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Instant Book</div>
+              <div class="u-inline-0076" id="instantBookPercentValue">—%</div>
+              <div class="tmuted u-inline-0023">Of matching loads</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Filters</div>
+              <div class="cardSub">Enterprise filters like a real load board — saved views + lane rules.</div>
+            </div>
+            <div class="u-inline-0008">
+              <span class="badge" id="resultsBadge">0 Results</span>
+              <button class="linkBtn" id="saveViewBtn" type="button">Save View</button>
+              <button class="linkBtn" id="clearBtn" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <input class="search filterInput u-inline-0038" id="originCityFilter" placeholder="Origin City">
+            <input class="search filterInput u-inline-0077" id="originStateFilter" placeholder="Origin State">
+            <input class="search filterInput u-inline-0038" id="destinationCityFilter" placeholder="Destination City">
+            <input class="search filterInput u-inline-0077" id="destinationStateFilter" placeholder="Destination State">
+            <input class="search filterInput u-inline-0077" id="pickupDateFilter" type="date">
+
+            <select class="search filterInput u-inline-0038" id="equipmentFilter">
+              <option value="">Equipment: Any</option>
+              <option value="Dry Van">Dry Van</option>
+              <option value="Reefer">Reefer</option>
+              <option value="Flatbed">Flatbed</option>
+              <option value="Step Deck">Step Deck</option>
+              <option value="Power Only">Power Only</option>
+              <option value="Hotshot">Hotshot</option>
+              <option value="Box Truck">Box Truck</option>
+              <option value="Straight Truck">Straight Truck</option>
+              <option value="Sprinter">Sprinter</option>
+              <option value="Cargo Van">Cargo Van</option>
+              <option value="Conestoga">Conestoga</option>
+              <option value="Double Drop">Double Drop</option>
+              <option value="Lowboy">Lowboy</option>
+              <option value="Tanker">Tanker</option>
+              <option value="End Dump">End Dump</option>
+              <option value="Intermodal">Intermodal</option>
+            </select>
+
+            <select class="search filterInput u-inline-0038" id="bookingFilter">
+              <option value="">Booking: Any</option>
+              <option value="Instant">Instant Book</option>
+              <option value="Request">Request to Book</option>
+              <option value="Negotiate">Negotiation Allowed</option>
+            </select>
+
+            <select class="search filterInput u-inline-0077" id="hazmatFilter">
+              <option value="">Hazmat: Any</option>
+              <option value="true">Hazmat Only</option>
+              <option value="false">No Hazmat</option>
+            </select>
+
+            <input class="search filterInput u-inline-0077" id="minRpmFilter" placeholder="Min RPM ($/mi)">
+            <input class="search filterInput u-inline-0077" id="maxDeadheadFilter" placeholder="Max Deadhead (mi)">
+            <input class="search filterInput u-inline-0077" id="weightMaxFilter" placeholder="Weight max (lbs)">
+
+            <select class="search filterInput u-inline-0038" id="sortFilter">
+              <option value="best">Sort: Best Match</option>
+              <option value="rpm">Highest RPM</option>
+              <option value="pay">Highest Total Pay</option>
+              <option value="closest">Lowest Deadhead</option>
+              <option value="pickup">Soonest Pickup</option>
+            </select>
+
+            <div class="u-inline-0078">
+              <button class="primaryBtn" id="applyBtn" type="button">Apply</button>
+              <button class="linkBtn" id="advancedBtn" type="button">Advanced</button>
+              <button class="linkBtn" id="lanePrefsBtn" type="button">Lane Prefs</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Available Loads</div>
+              <div class="cardSub">Click a row to open the load detail drawer. Use compare to evaluate options.</div>
+            </div>
+            <div class="u-inline-0054">
+              <button class="linkBtn" id="compareBtn" type="button">Compare</button>
+              <button class="linkBtn" id="favoritesBtn" type="button">Favorites</button>
+              <button class="linkBtn" id="exportBtn" type="button">Export</button>
+            </div>
+          </div>
+
+          <div class="tableWrap">
+            <table>
+              <thead>
+              <tr>
+                <th><input type="checkbox" aria-label="select all" id="selectAllLoads"/></th>
+                <th>Load</th>
+                <th>Lane</th>
+                <th>Pickup</th>
+                <th>Equipment</th>
+                <th>Weight</th>
+                <th>Miles</th>
+                <th>Pay</th>
+                <th>RPM</th>
+                <th>Deadhead</th>
+                <th>Booking</th>
+                <th>Broker</th>
+                <th>Actions</th>
+              </tr>
+              </thead>
+              <tbody id="loadsTableBody">
+              <tr>
+                <td colspan="13" class="tmuted u-inline-0047">Loading loads...</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="u-inline-0056">
+            <div class="tmuted">Tip: Use compare + saved searches to work lanes like a pro.</div>
+            <div class="u-inline-0008">
+              <button class="linkBtn" type="button">Prev</button>
+              <button class="linkBtn" type="button">1</button>
+              <button class="linkBtn" type="button">2</button>
+              <button class="linkBtn" type="button">3</button>
+              <button class="linkBtn" type="button">Next</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal hidden" id="loadDrawer">
+  <div class="modalBackdrop" data-close="true"></div>
+
+  <div class="modalCard u-inline-0057">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle" id="drawerTitle">Load —</div>
+        <div class="tmuted u-inline-0023" id="drawerSub">Lane • Equipment • Requirements</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="u-inline-0001">
+      <div class="grid u-inline-0064">
+        <div class="card u-inline-0042">
+          <div class="tmuted u-inline-0023">Pay</div>
+          <div class="u-inline-0039" id="d_pay">$—</div>
+          <div class="tmuted u-inline-0023">Rate details + accessorials</div>
+        </div>
+        <div class="card u-inline-0042">
+          <div class="tmuted u-inline-0023">Performance Hint</div>
+          <div class="u-inline-0039" id="d_hint">—</div>
+          <div class="tmuted u-inline-0023">RPM / deadhead / timing</div>
+        </div>
+
+        <div class="card u-inline-0051">
+          <div class="u-inline-0079">
+            <div>
+              <strong>Requirements</strong>
+              <div class="tmuted u-inline-0023">Carrier packet + tracking + appointment rules</div>
+            </div>
+            <span class="badge" id="d_bookingType">—</span>
+          </div>
+
+          <div class="u-inline-0080" id="requirementsBadges">
+            <span class="badge">Tracking Required</span>
+            <span class="badge">No Double Brokering</span>
+            <span class="badge">POD Required</span>
+          </div>
+        </div>
+
+        <div class="card u-inline-0051">
+          <div class="cardHead u-inline-0081">
+            <div>
+              <div class="cardTitle u-inline-0035">Route Guidance</div>
+              <div class="cardSub">Preview the lane and launch turn-by-turn directions.</div>
+            </div>
+            <div class="u-inline-0008">
+              <button class="linkBtn" id="routeToPickupBtn" type="button">To Pickup</button>
+              <button class="linkBtn" id="routeToDeliveryBtn" type="button">To Delivery</button>
+              <button class="linkBtn" id="openFullDirectionsBtn" type="button">Full Route</button>
+            </div>
+          </div>
+
+          <div class="u-inline-0082" id="carrierRouteMap"></div>
+          <div id="carrierRouteSummary" class="tmuted u-inline-0083">Open a load to preview the route.</div>
+        </div>
+
+        <div class="card u-inline-0051">
+          <strong>Notes</strong>
+          <div class="tmuted u-inline-0043" id="drawerNotes">
+            Appointment info, dock hours, lumper notes, and special handling will show here.
+          </div>
+        </div>
+
+        <div class="card u-inline-0051">
+          <strong>Negotiation</strong>
+          <div class="grid u-inline-0058">
+            <input class="search u-inline-0048" id="offerInput" placeholder="Your offer ($)">
+            <input class="search u-inline-0046" id="offerMessageInput" placeholder="Message (optional)">
+            <div class="u-inline-0066">
+              <button class="linkBtn" id="negotiateBtn" type="button">Send Offer</button>
+              <button class="primaryBtn" id="instantBookBtn" type="button">Instant Book</button>
+              <button class="linkBtn" id="requestToBookBtn" type="button">Request to Book</button>
+              <button class="linkBtn" id="favoriteBtn" type="button">♥ Favorite</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <strong>Carrier Packet</strong>
+          <div class="tmuted u-inline-0043">Upload/attach packet (COI, W-9, Authority). Visual placeholder.</div>
+          <div class="u-inline-0009">
+            <button class="linkBtn" id="uploadPacketBtn" type="button">Upload Packet</button>
+            <button class="linkBtn" id="sharePacketBtn" type="button">Share Packet Link</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="savedModal">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Saved Searches</div>
+        <div class="tmuted u-inline-0023">Store lane rules and one-click filters.</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="noteList u-inline-0010">
+      <div class="noteItem">
+        <div class="noteTop">
+          <strong>Midwest → Texas (Reefer)</strong>
+          <span class="badge">RPM 2.50+</span>
+        </div>
+        <div class="noteBody">Origins: IN/IL/OH • Dest: TX • Deadhead &lt; 60</div>
+        <div class="u-inline-0084">
+          <button class="linkBtn" type="button">Apply</button>
+          <button class="linkBtn" type="button">Edit</button>
+          <button class="linkBtn" type="button">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="u-inline-0028">
+      <button class="primaryBtn" id="newSavedSearchBtn" type="button">+ New Saved Search</button>
+      <button class="linkBtn" data-close="true" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="advancedModal">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard u-inline-0049">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Advanced Filters</div>
+        <div class="tmuted u-inline-0023">Rule groups, include/exclude lanes, shipper rules, accessorials.</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+      <div class="card u-inline-0042">
+        <strong>Lane Rules</strong>
+        <div class="tmuted u-inline-0043">Include/exclude lanes you like or avoid.</div>
+        <div class="u-inline-0009">
+          <input class="search u-inline-0085" placeholder="Include (ex: IN,IL → TX,GA)">
+          <button class="linkBtn" type="button">Add</button>
+        </div>
+        <div class="u-inline-0009">
+          <input class="search u-inline-0085" placeholder="Exclude (ex: NYC, NJ)">
+          <button class="linkBtn" type="button">Add</button>
+        </div>
+      </div>
+
+      <div class="card u-inline-0042">
+        <strong>Accessorials</strong>
+        <div class="tmuted u-inline-0043">Only show loads with detention, lumper pay, etc.</div>
+        <div class="grid u-inline-0058">
+          <label class="u-inline-0086"><input type="checkbox"> Detention Eligible</label>
+          <label class="u-inline-0086"><input type="checkbox"> Lumper Reimbursed</label>
+          <label class="u-inline-0086"><input type="checkbox"> Layover Eligible</label>
+          <label class="u-inline-0086"><input type="checkbox"> TONU Available</label>
+        </div>
+      </div>
+
+      <div class="card u-inline-0051">
+        <strong>Broker / Shipper Rules</strong>
+        <div class="tmuted u-inline-0043">Block low-rated entities and prioritize trusted partners.</div>
+        <div class="grid u-inline-0058">
+          <input class="search u-inline-0050" placeholder="Block broker names (comma separated)">
+          <input class="search u-inline-0050" placeholder="Preferred broker names (comma separated)">
+          <input class="search u-inline-0050" placeholder="Block shipper names (comma separated)">
+          <input class="search u-inline-0050" placeholder="Preferred shipper names (comma separated)">
+        </div>
+      </div>
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="primaryBtn" type="button">Apply Advanced</button>
+      <button class="linkBtn" data-close="true" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="lanePrefsModal">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard u-inline-0049">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Lane Preferences</div>
+        <div class="tmuted u-inline-0023">Set your home zones, preferred lanes, and RPM goals.</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+      <div class="card u-inline-0042">
+        <strong>Home Zone</strong>
+        <div class="tmuted u-inline-0043">Where your truck normally starts.</div>
+        <div class="grid u-inline-0058">
+          <input class="search u-inline-0040" placeholder="City">
+          <input class="search u-inline-0044" placeholder="State">
+          <input class="search u-inline-0050" placeholder="Max deadhead (mi)">
+          <input class="search u-inline-0050" placeholder="Min RPM">
+        </div>
+      </div>
+
+      <div class="card u-inline-0042">
+        <strong>Preferred Lanes</strong>
+        <div class="tmuted u-inline-0043">Add your common lanes.</div>
+        <div class="u-inline-0009">
+          <input class="search u-inline-0085" placeholder="ex: IN/IL → TX">
+          <button class="linkBtn" type="button">Add</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="noteList">
+          <div class="noteItem">
+            <div class="noteTop">
+              <strong>IN/IL → TX</strong>
+              <span class="badge">2.50+</span>
+            </div>
+            <div class="noteBody">Deadhead 60 • Reefer priority</div>
+            <div class="u-inline-0084">
+              <button class="linkBtn" type="button">Edit</button>
+              <button class="linkBtn" type="button">Remove</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card u-inline-0051">
+        <strong>Equipment Preferences</strong>
+        <div class="tmuted u-inline-0043">Boost matches by equipment you run.</div>
+        <div class="u-inline-0009">
+          <span class="badge">Dry Van</span>
+          <span class="badge">Reefer</span>
+          <span class="badge">Flatbed</span>
+          <span class="badge">Box Truck</span>
+          <span class="badge">Sprinter/Cargo Van</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="primaryBtn" type="button">Save Preferences</button>
+      <button class="linkBtn" data-close="true" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toastWrap" id="toastWrap"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="carrier-loads.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Login | J&B Investments Group Inc</title>
+  <link rel="stylesheet" href="global-shell.css" />
+    <link rel="stylesheet" href="agent-login.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+<body>
+  <div class="login-shell">
+    <section class="login-hero">
+      <span class="eyebrow">Freight Agent Portal</span>
+      <h1>Sign in to your J&B agent workspace.</h1>
+      <p>
+        Access your application status, onboarding details, and future agent activity from one secure workspace.
+      </p>
+
+      <div class="hero-list">
+        <div class="hero-item">
+          <strong>Application Tracking</strong>
+          <span>See draft, submitted, and reviewed application progress tied to your account.</span>
+        </div>
+        <div class="hero-item">
+          <strong>Agent Dashboard</strong>
+          <span>Approved agents can monitor opportunities, profile status, and commission pipeline here.</span>
+        </div>
+        <div class="hero-item">
+          <strong>Broker Connected</strong>
+          <span>Your agent records stay linked to the brokerage platform structure already running in Firestore.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="login-card">
+      <h2>Agent Login</h2>
+      <p>Use the email and password tied to your applicant or freight agent account.</p>
+
+      <form id="agentLoginForm">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" />
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="agentLoginBtn" type="submit">Agent Login</button>
+          <button class="btn btn-secondary" id="agentSignupBtn" type="button">Create Agent Account</button>
+        </div>
+
+        <div class="link-row">
+          <a href="agent-application.html">Open Agent Application</a>
+          <a href="signup.html?role=FREIGHT_AGENT&source=agent_portal">Agent Signup</a>
+        </div>
+
+        <div class="status" id="agentLoginStatus"></div>
+      </form>
+    </section>
+  </div>
+
+  <script type="module" src="agent-login.js"></script>
+</body>
+</html>
+
+

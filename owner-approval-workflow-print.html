@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Owner Admin Approval Workflow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="owner-approval-workflow-print.css">
+</head>
+<body>
+  <main class="page">
+    <h1>Owner Admin Approval Workflow</h1>
+    <p class="lead">Printable Firestore structure for requiring owner-admin approval before newly registered accounts can access the platform.</p>
+
+    <div class="callout">
+      <strong>Recommended flow:</strong>
+      signup creates the Auth user and Firestore application records with <code>PENDING_APPROVAL</code>. The owner admin dashboard reviews the account, approves or rejects it, and only approved users get <code>status = ACTIVE</code>.
+    </div>
+
+    <h2>1. Minimum Collections</h2>
+    <pre>users/{uid}
+tenants/jnb_platform/auth_registry/{uid}
+tenants/jnb_platform/logistics/core/account_applications/{applicationId}
+tenants/jnb_platform/logistics/core/account_applications/{applicationId}/activity/{activityId}
+tenants/jnb_platform/logistics/core/account_reviews/{reviewId}</pre>
+
+    <h2>2. Approval Status Rules</h2>
+    <pre>At signup:
+status = "PENDING_APPROVAL"
+approvalStatus = "PENDING"
+approvalRequired = true
+
+On approve:
+status = "ACTIVE"
+approvalStatus = "APPROVED"
+approvalRequired = false
+
+On reject:
+status = "REJECTED"
+approvalStatus = "REJECTED"</pre>
+
+    <h2>3. users/{uid}</h2>
+    <h3>Purpose</h3>
+    <p>Main user profile record used by login, auth guards, dashboards, and page access.</p>
+    <h3>Suggested structure</h3>
+    <pre>{
+  "uid": "auth uid",
+  "email": "user@email.com",
+  "fullName": "Jane Doe",
+  "firstName": "Jane",
+  "lastName": "Doe",
+  "displayName": "Jane Doe",
+  "phone": "3170000000",
+  "photoURL": "",
+  "role": "CARRIER_ADMIN",
+  "accountType": "carrier_user",
+  "primaryModule": "logistics",
+  "status": "PENDING_APPROVAL",
+  "approvalStatus": "PENDING",
+  "approvalRequired": true,
+  "approvalStep": "OWNER_ADMIN_REVIEW",
+  "defaultDashboard": "carrier-dashboard.html",
+  "brokerId": "",
+  "carrierId": "",
+  "businessId": "",
+  "planType": "standard",
+  "companyName": "ABC Transport LLC",
+  "dbaName": "ABC Transport",
+  "usdotNumber": "1234567",
+  "mcNumber": "765432",
+  "permissions": {},
+  "profile": {
+    "dob": "",
+    "secondaryPhone": "",
+    "title": "Owner",
+    "companyName": "ABC Transport LLC",
+    "dbaName": "ABC Transport",
+    "usdotNumber": "1234567",
+    "mcNumber": "765432",
+    "companyWebsite": "https://abctransport.com",
+    "experienceLevel": "experienced",
+    "territory": "Midwest",
+    "professionalSummary": "Carrier admin applicant",
+    "onboardingComplete": false
+  },
+  "address": {
+    "address1": "",
+    "address2": "",
+    "city": "",
+    "state": "",
+    "zip": "",
+    "country": "USA"
+  },
+  "contactPreferences": {
+    "email": true,
+    "sms": true,
+    "phone": true
+  },
+  "uiPreferences": {
+    "theme": "dark"
+  },
+  "activitySummary": {
+    "loginCount": 0
+  },
+  "createdAt": "serverTimestamp",
+  "updatedAt": "serverTimestamp",
+  "approvedAt": null,
+  "approvedBy": "",
+  "rejectedAt": null,
+  "rejectedBy": "",
+  "rejectionReason": ""
+}</pre>
+
+    <h2>4. tenants/jnb_platform/auth_registry/{uid}</h2>
+    <h3>Purpose</h3>
+    <p>Lightweight auth lookup record used to recover or mirror account identity and approval state.</p>
+    <h3>Suggested structure</h3>
+    <pre>{
+  "uid": "auth uid",
+  "email": "user@email.com",
+  "fullName": "Jane Doe",
+  "role": "CARRIER_ADMIN",
+  "brokerId": "",
+  "carrierId": "",
+  "businessId": "",
+  "companyName": "ABC Transport LLC",
+  "usdotNumber": "1234567",
+  "mcNumber": "765432",
+  "status": "PENDING_APPROVAL",
+  "approvalStatus": "PENDING",
+  "defaultDashboard": "carrier-dashboard.html",
+  "createdAt": "serverTimestamp",
+  "updatedAt": "serverTimestamp"
+}</pre>
+
+    <h2>5. account_applications/{applicationId}</h2>
+    <h3>Purpose</h3>
+    <p>Main owner-admin review queue. Recommended: use the same value as the Firebase Auth <code>uid</code> for <code>applicationId</code>.</p>
+    <h3>Suggested structure</h3>
+    <pre>{
+  "applicationId": "same as uid",
+  "uid": "auth uid",
+  "email": "user@email.com",
+  "fullName": "Jane Doe",
+  "role": "CARRIER_ADMIN",
+  "accountType": "carrier_user",
+  "primaryModule": "logistics",
+  "requestedDashboard": "carrier-dashboard.html",
+  "status": "PENDING",
+  "reviewStatus": "PENDING",
+  "approvalRequired": true,
+  "queue": "OWNER_ADMIN",
+  "submittedAt": "serverTimestamp",
+  "submittedBy": "auth uid",
+  "reviewedAt": null,
+  "reviewedBy": "",
+  "decision": "",
+  "decisionReason": "",
+  "company": {
+    "legalName": "ABC Transport LLC",
+    "dbaName": "ABC Transport",
+    "website": "https://abctransport.com"
+  },
+  "authority": {
+    "usdotNumber": "1234567",
+    "mcNumber": "765432",
+    "scacCode": ""
+  },
+  "contact": {
+    "phone": "3170000000",
+    "secondaryPhone": "",
+    "email": "user@email.com"
+  },
+  "address": {
+    "address1": "",
+    "address2": "",
+    "city": "",
+    "state": "",
+    "zip": "",
+    "country": "USA"
+  },
+  "professional": {
+    "title": "Owner",
+    "experienceLevel": "experienced",
+    "territory": "Midwest",
+    "summary": "Carrier admin applicant"
+  },
+  "linkedRecords": {
+    "brokerId": "",
+    "carrierId": "",
+    "businessId": ""
+  },
+  "notes": "",
+  "tags": []
+}</pre>
+
+    <h2>6. account_applications/{applicationId}/activity/{activityId}</h2>
+    <h3>Purpose</h3>
+    <p>Audit trail for the full review lifecycle.</p>
+    <h3>Suggested structure</h3>
+    <pre>{
+  "type": "SUBMITTED",
+  "message": "Application submitted for owner admin review.",
+  "actorId": "auth uid",
+  "actorRole": "CARRIER_ADMIN",
+  "createdAt": "serverTimestamp"
+}</pre>
+
+    <p>Common activity values:</p>
+    <ul>
+      <li><code>SUBMITTED</code></li>
+      <li><code>UNDER_REVIEW</code></li>
+      <li><code>APPROVED</code></li>
+      <li><code>REJECTED</code></li>
+      <li><code>REQUESTED_CHANGES</code></li>
+    </ul>
+
+    <h2>7. account_reviews/{reviewId}</h2>
+    <h3>Purpose</h3>
+    <p>Optional but recommended central review history for owner dashboard reporting.</p>
+    <h3>Suggested structure</h3>
+    <pre>{
+  "reviewId": "auto id",
+  "applicationId": "uid",
+  "uid": "auth uid",
+  "email": "user@email.com",
+  "role": "CARRIER_ADMIN",
+  "decision": "APPROVED",
+  "reason": "Authority verified",
+  "reviewedBy": "owner admin uid",
+  "reviewedByName": "J&B Owner",
+  "createdAt": "serverTimestamp"
+}</pre>
+
+    <h2>8. Owner Admin Actions</h2>
+    <table>
+      <tr>
+        <th>Action</th>
+        <th>Write To</th>
+        <th>Required Update</th>
+      </tr>
+      <tr>
+        <td>Approve account</td>
+        <td><code>users/{uid}</code>, <code>auth_registry/{uid}</code>, <code>account_applications/{uid}</code></td>
+        <td>Set <code>status = ACTIVE</code>, <code>approvalStatus = APPROVED</code>, <code>approvalRequired = false</code>, plus <code>approvedAt</code> and <code>approvedBy</code></td>
+      </tr>
+      <tr>
+        <td>Reject account</td>
+        <td><code>users/{uid}</code>, <code>auth_registry/{uid}</code>, <code>account_applications/{uid}</code></td>
+        <td>Set <code>status = REJECTED</code>, <code>approvalStatus = REJECTED</code>, plus rejection reason and review metadata</td>
+      </tr>
+      <tr>
+        <td>Track review audit</td>
+        <td><code>activity</code> subcollection and <code>account_reviews</code></td>
+        <td>Add timeline and central review records</td>
+      </tr>
+    </table>
+
+    <h2>9. Login Behavior</h2>
+    <pre>Only allow platform access when:
+status === "ACTIVE"
+
+If status is:
+- PENDING_APPROVAL: show "Your account is pending owner approval."
+- REJECTED: show "Your account was rejected."
+- INACTIVE: show "Your account is inactive."</pre>
+
+    <h2>10. Best-Practice Implementation Order</h2>
+    <ol>
+      <li>Update signup so new broker/carrier/driver/dispatcher accounts save with <code>PENDING_APPROVAL</code>.</li>
+      <li>Create <code>account_applications/{uid}</code> at signup.</li>
+      <li>Update owner admin dashboard to load pending applications.</li>
+      <li>Add approve/reject actions that update <code>users</code>, <code>auth_registry</code>, and <code>account_applications</code>.</li>
+      <li>Add activity logging under each application and central review logging under <code>account_reviews</code>.</li>
+      <li>Restrict broker/carrier/agent login to <code>ACTIVE</code> accounts only.</li>
+    </ol>
+  </main>
+</body>
+</html>

@@ -1,0 +1,384 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brokerage OS — Tracking</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="global-shell.css" />
+<script type="module" src="global-auth.js"></script>
+<script type="module" src="global-nav.js"></script>
+  <link rel="stylesheet" href="broker-dashboard.css" />
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body data-page="tracking">
+  <div class="app" id="app">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brandMark">J&B</div>
+        <div class="brandText">
+          <div class="brandTitle">Brokerage OS</div>
+          <div class="brandSub">Enterprise Freight Platform</div>
+        </div>
+      </div>
+
+      <div class="sideSection">
+        <div class="sideLabel">Operations</div>
+        <nav class="nav" id="nav">
+          <a class="navItem" href="broker-dashboard.html"><span class="navIcon">📊</span><span>Dashboard</span></a>
+          <a class="navItem" href="loads.html"><span class="navIcon">🚚</span><span>Loads</span></a>
+          <a class="navItem active" href="tracking.html"><span class="navIcon">🛰️</span><span>Tracking</span></a>
+          <a class="navItem" href="documents.html"><span class="navIcon">📁</span><span>Documents</span></a>
+          <a class="navItem" href="shippers.html"><span class="navIcon">🏭</span><span>Shippers</span></a>
+          <a class="navItem" href="carriers.html"><span class="navIcon">🧾</span><span>Carriers</span></a>
+        </nav>
+      </div>
+
+      <div class="sideSection">
+        <div class="sideLabel">Finance</div>
+        <nav class="nav">
+          <a class="navItem" href="invoices.html"><span class="navIcon">💳</span><span>Invoices (A/R)</span></a>
+          <a class="navItem" href="payables.html"><span class="navIcon">🏦</span><span>Carrier Payables (A/P)</span></a>
+          <a class="navItem" href="commissions.html"><span class="navIcon">🧮</span><span>Agent Commissions</span></a>
+        </nav>
+      </div>
+
+      <div class="sideSection">
+        <div class="sideLabel">Governance</div>
+        <nav class="nav">
+          <a class="navItem" href="compliance.html"><span class="navIcon">✅</span><span>Compliance</span></a>
+          <a class="navItem" href="claims.html"><span class="navIcon">⚠️</span><span>Claims</span></a>
+          <a class="navItem" href="reports.html"><span class="navIcon">📈</span><span>Reports</span></a>
+          <a class="navItem" href="admin.html"><span class="navIcon">🛠️</span><span>Admin</span></a>
+        </nav>
+      </div>
+
+      <div class="sideFooter">
+        <div class="userCard">
+          <div class="avatar" id="userAvatar">JB</div>
+          <div class="userMeta">
+            <div class="userName" id="userName">Loading...</div>
+            <div class="userRole" id="userRole">Broker User</div>
+          </div>
+          <button class="ghost" id="logoutBtn" title="Logout">⎋</button>
+        </div>
+        <button class="collapseBtn" id="collapseBtn">Collapse</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="iconBtn mobileOnly" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+
+        <div class="topLeft">
+          <div class="pageTitle" id="pageTitle">Tracking</div>
+          <div class="crumbs" id="crumbs">Control Tower • Check-ins • Exceptions • ETA</div>
+        </div>
+
+        <div class="topRight">
+          <div class="pill" id="tenantPill">Tenant: J&B Investments</div>
+          <div class="pill subtle" id="timePill">Local: <span id="localTime">--</span></div>
+
+          <div class="searchWrap">
+            <input class="search" id="globalSearch" placeholder="Search load ID, PRO, carrier, city…" />
+            <div class="kbd">Ctrl K</div>
+          </div>
+
+          <button class="primaryBtn" id="newTrackingBtn" type="button">+ New Tracking</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="grid">
+
+          <div class="card u-inline-0020">
+            <div class="cardHead">
+              <div>
+                <div class="cardTitle">Tracking Board</div>
+                <div class="cardSub">Monitor all in-transit loads, enforce check-ins, and flag exceptions early.</div>
+              </div>
+              <div class="u-inline-0018">
+                <span class="badge" id="countBadge">0 Loads</span>
+                <button class="linkBtn" id="resetBtn" type="button">Reset</button>
+              </div>
+            </div>
+
+            <div class="grid u-inline-0021">
+              <input class="search u-inline-0048" id="q" placeholder="Search: load, shipper, carrier, origin, destination, PRO">
+
+              <select class="search u-inline-0077" id="status">
+                <option value="">All Status</option>
+                <option value="AT_PICKUP">At Pickup</option>
+                <option value="LOADED">Loaded</option>
+                <option value="IN_TRANSIT">In Transit</option>
+                <option value="AT_DELIVERY">At Delivery</option>
+                <option value="DELIVERED">Delivered</option>
+                <option value="EXCEPTION">Exception</option>
+              </select>
+
+              <select class="search u-inline-0077" id="mode">
+                <option value="">All Modes</option>
+                <option value="DRY_VAN">Dry Van</option>
+                <option value="REEFER">Reefer</option>
+                <option value="FLATBED">Flatbed</option>
+                <option value="BOX_TRUCK">Box Truck</option>
+                <option value="SPRINTER_VAN">Sprinter/Cargo Van</option>
+                <option value="POWER_ONLY">Power Only</option>
+                <option value="HOTSHOT">Hotshot</option>
+                <option value="INTERMODAL">Intermodal</option>
+              </select>
+
+              <select class="search u-inline-0077" id="risk">
+                <option value="">All Risk</option>
+                <option value="LOW">LOW</option>
+                <option value="MED">MED</option>
+                <option value="HIGH">HIGH</option>
+              </select>
+
+              <select class="search u-inline-0077" id="due">
+                <option value="">All Check-ins</option>
+                <option value="DUE">Due Now</option>
+                <option value="LATE">Late</option>
+                <option value="OK">Up to Date</option>
+              </select>
+            </div>
+
+            <div class="grid u-inline-0025">
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">Active (Not Delivered)</div>
+                <div class="u-inline-0024" id="kpiActive">0</div>
+                <div class="tmuted u-inline-0023">At pickup / in transit</div>
+              </div>
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">Check-ins Due</div>
+                <div class="u-inline-0024" id="kpiDue">0</div>
+                <div class="tmuted u-inline-0023">Due now</div>
+              </div>
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">Late Updates</div>
+                <div class="u-inline-0024" id="kpiLate">0</div>
+                <div class="tmuted u-inline-0023">Potential exception</div>
+              </div>
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">High Risk</div>
+                <div class="u-inline-0024" id="kpiHigh">0</div>
+                <div class="tmuted u-inline-0023">Monitor closely</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card u-inline-0040">
+            <div class="cardHead">
+              <div>
+                <div class="cardTitle">In-Transit Loads</div>
+                <div class="cardSub">Click a row to open tracking profile.</div>
+              </div>
+              <div class="u-inline-0018">
+                <span class="badge" id="rowsBadge">0 Results</span>
+              </div>
+            </div>
+
+            <div class="tableWrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Load</th>
+                    <th>Status</th>
+                    <th>Mode</th>
+                    <th>Route</th>
+                    <th>ETA</th>
+                    <th>Check-in</th>
+                    <th>Risk</th>
+                    <th>Updated</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card u-inline-0044">
+            <div class="cardHead">
+              <div>
+                <div class="cardTitle">Tracking Profile</div>
+                <div class="cardSub">Latest update + next check-in + timeline</div>
+              </div>
+              <div class="u-inline-0094">
+                <button class="linkBtn" id="checkinBtn" disabled type="button">+ Check-in</button>
+                <button class="primaryBtn" id="openDrawerBtn" disabled type="button">Open</button>
+              </div>
+            </div>
+
+            <div id="profileEmpty" class="tmuted u-inline-0095">
+              Select a load on the left to view tracking details.
+            </div>
+
+            <div id="profile" class="hidden">
+              <div class="profileHeader">
+                <div class="avatarLg" id="pAvatar">L</div>
+                <div>
+                  <div class="profileName" id="pName">—</div>
+                  <div class="profileMeta" id="pMeta">—</div>
+                </div>
+              </div>
+
+              <div class="profileGrid u-inline-0141">
+                <div class="profileItem"><div class="tmuted">Carrier</div><div id="pCarrier">—</div></div>
+                <div class="profileItem"><div class="tmuted">Shipper</div><div id="pShipper">—</div></div>
+                <div class="profileItem"><div class="tmuted">Status</div><div id="pStatus">—</div></div>
+                <div class="profileItem"><div class="tmuted">Mode</div><div id="pMode">—</div></div>
+                <div class="profileItem"><div class="tmuted">ETA</div><div id="pEta">—</div></div>
+                <div class="profileItem"><div class="tmuted">Next Check-in</div><div id="pNext">—</div></div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="stack">
+                <div class="stackHead">
+                  <div class="stackTitle">Latest Update</div>
+                  <span class="badge" id="pRisk">—</span>
+                </div>
+                <div class="noteList" id="pLatest"></div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="stack">
+                <div class="stackHead">
+                  <div class="stackTitle">Timeline</div>
+                </div>
+                <div class="noteList" id="pTimeline"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="newTrackingModal">
+    <div class="modalBackdrop" data-close="true"></div>
+    <div class="modalCard">
+      <div class="modalHead">
+        <div class="modalTitle">Create Tracking</div>
+        <button class="iconBtn" data-close="true" type="button">✕</button>
+      </div>
+
+      <div class="grid u-inline-0025">
+        <input class="search u-inline-0048" id="nt_loadId" placeholder="Load ID (ex: JB-240101)">
+        <select class="search u-inline-0048" id="nt_mode">
+          <option value="DRY_VAN">Dry Van</option>
+          <option value="REEFER">Reefer</option>
+          <option value="FLATBED">Flatbed</option>
+          <option value="BOX_TRUCK">Box Truck</option>
+          <option value="SPRINTER_VAN">Sprinter/Cargo Van</option>
+          <option value="POWER_ONLY">Power Only</option>
+          <option value="HOTSHOT">Hotshot</option>
+          <option value="INTERMODAL">Intermodal</option>
+        </select>
+        <select class="search u-inline-0048" id="nt_status">
+          <option value="AT_PICKUP">At Pickup</option>
+          <option value="LOADED">Loaded</option>
+          <option value="IN_TRANSIT">In Transit</option>
+          <option value="AT_DELIVERY">At Delivery</option>
+        </select>
+
+        <input class="search u-inline-0050" id="nt_carrier" placeholder="Carrier Name">
+        <input class="search u-inline-0050" id="nt_shipper" placeholder="Shipper Name">
+
+        <input class="search u-inline-0050" id="nt_origin" placeholder="Origin (City, ST)">
+        <input class="search u-inline-0050" id="nt_dest" placeholder="Destination (City, ST)">
+
+        <input class="search u-inline-0050" type="datetime-local" id="nt_eta">
+        <select class="search u-inline-0050" id="nt_risk">
+          <option value="LOW">LOW</option>
+          <option value="MED">MED</option>
+          <option value="HIGH">HIGH</option>
+        </select>
+
+        <select class="search u-inline-0050" id="nt_cadence">
+          <option value="2">Check-in every 2 hours</option>
+          <option value="4" selected>Check-in every 4 hours</option>
+          <option value="6">Check-in every 6 hours</option>
+          <option value="8">Check-in every 8 hours</option>
+          <option value="12">Check-in every 12 hours</option>
+        </select>
+        <input class="search u-inline-0050" id="nt_pro" placeholder="PRO / Ref (optional)">
+      </div>
+
+      <div class="u-inline-0096">
+        <button class="primaryBtn" id="saveTrackingBtn" type="button">Save</button>
+        <button class="linkBtn" data-close="true" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="checkinModal">
+    <div class="modalBackdrop" data-close="true"></div>
+    <div class="modalCard">
+      <div class="modalHead">
+        <div class="modalTitle">Add Check-in</div>
+        <button class="iconBtn" data-close="true" type="button">✕</button>
+      </div>
+
+      <div class="grid u-inline-0025">
+        <input class="search u-inline-0048" id="ci_city" placeholder="City">
+        <input class="search u-inline-0077" id="ci_state" placeholder="State">
+        <input class="search u-inline-0050" id="ci_eta" type="datetime-local">
+
+        <select class="search u-inline-0050" id="ci_event">
+          <option value="CHECKIN">Check-in</option>
+          <option value="DELAY">Delay</option>
+          <option value="BREAKDOWN">Breakdown</option>
+          <option value="AT_PICKUP">Arrived Pickup</option>
+          <option value="LOADED">Loaded</option>
+          <option value="AT_DELIVERY">Arrived Delivery</option>
+          <option value="DELIVERED">Delivered</option>
+        </select>
+
+        <select class="search u-inline-0050" id="ci_status">
+          <option value="AT_PICKUP">At Pickup</option>
+          <option value="LOADED">Loaded</option>
+          <option value="IN_TRANSIT">In Transit</option>
+          <option value="AT_DELIVERY">At Delivery</option>
+          <option value="DELIVERED">Delivered</option>
+          <option value="EXCEPTION">Exception</option>
+        </select>
+
+        <textarea class="modalInput u-inline-0020" id="ci_note" rows="4" placeholder="Notes (miles remaining, delay reason, facility notes, etc.)"></textarea>
+      </div>
+
+      <div class="u-inline-0096">
+        <button class="primaryBtn" id="saveCheckinBtn" type="button">Save Check-in</button>
+        <button class="linkBtn" data-close="true" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="drawer">
+    <div class="modalBackdrop" data-close="true"></div>
+    <div class="modalCard u-inline-0142">
+      <div class="modalHead">
+        <div class="modalTitle" id="drawerTitle">Tracking</div>
+        <button class="iconBtn" data-close="true" type="button">✕</button>
+      </div>
+      <div class="u-inline-0001" id="drawerContent"></div>
+    </div>
+  </div>
+
+  <div class="toastWrap" id="toastWrap"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script src="tracking.js"></script>
+</body>
+</html>
+

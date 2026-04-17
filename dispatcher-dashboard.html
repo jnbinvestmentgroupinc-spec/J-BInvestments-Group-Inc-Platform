@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dispatch Dashboard | J&amp;B Investments Group Inc</title>
+  <link rel="stylesheet" href="global-shell.css" />
+  <link rel="stylesheet" href="agent-dashboard.css" />
+  <link rel="stylesheet" href="universal-ui.css" />
+</head>
+<body>
+  <div id="authLoadingScreen">Loading secure session...</div>
+
+  <div class="u-inline-0013" id="authReadyContent">
+    <div class="jnb-app u-inline-0013" id="jnbAppShell">
+      <aside class="jnb-sidebar">
+        <div class="jnb-brand">
+          <div class="jnb-brand-mark">J&amp;B</div>
+          <div class="jnb-brand-copy">
+            <strong>J&amp;B Investments Group Inc</strong>
+            <span>Dispatch Workspace</span>
+          </div>
+        </div>
+
+        <div class="jnb-user-card">
+          <h3 id="sidebarUserName">User</h3>
+          <p id="sidebarUserEmail">email@example.com</p>
+          <div class="jnb-role-badge" id="sidebarUserRole">Dispatcher</div>
+        </div>
+
+        <div id="jnbSidebarNav"></div>
+      </aside>
+
+      <main class="jnb-main">
+        <div class="jnb-topbar">
+          <div class="jnb-topbar-left">
+            <h1 id="jnbPageTitle">Dispatch Dashboard</h1>
+            <p id="jnbPageSubtitle">Coordinate live loads, tracking, and carrier communication.</p>
+          </div>
+
+          <div class="jnb-topbar-right">
+            <div class="jnb-chip" id="navUserName">User</div>
+            <div class="jnb-chip jnb-role-badge" id="navUserRole">Dispatcher</div>
+            <button class="jnb-btn jnb-btn-secondary" data-logout>Logout</button>
+          </div>
+        </div>
+
+        <div class="jnb-content">
+          <div class="jnb-grid">
+            <div class="jnb-panel hero-panel">
+              <h2>Dispatch control center for <span id="dispatcherUserName">User</span></h2>
+              <p>
+                Stay on top of live load activity, carrier follow-up, document flow, and the next actions
+                your dispatch desk needs to move today.
+              </p>
+
+              <div class="hero-actions">
+                <a href="loads.html" class="jnb-btn jnb-btn-primary">Open Loads Board</a>
+                <a href="tracking.html" class="jnb-btn jnb-btn-secondary">Open Tracking</a>
+                <a href="documents.html" class="jnb-btn jnb-btn-secondary">Open Documents</a>
+                <button class="jnb-btn jnb-btn-secondary" id="refreshDashboardBtn" type="button">Refresh Dashboard</button>
+              </div>
+            </div>
+
+            <div class="jnb-grid jnb-grid-3">
+              <div class="metric-card">
+                <div class="label">Broker / Desk</div>
+                <div class="value" id="dispatchBrokerName">-</div>
+                <div class="sub">Broker company or dispatch desk tied to your account.</div>
+              </div>
+
+              <div class="metric-card">
+                <div class="label">Active Loads</div>
+                <div class="value" id="dispatchActiveLoads">0</div>
+                <div class="sub">Loads currently in a live operational status.</div>
+              </div>
+
+              <div class="metric-card">
+                <div class="label">Assigned To You</div>
+                <div class="value" id="dispatchAssignedLoads">0</div>
+                <div class="sub">Loads already stamped with your dispatcher user id.</div>
+              </div>
+            </div>
+
+            <div class="jnb-grid jnb-grid-2">
+              <div class="jnb-panel">
+                <h3 class="section-title">Dispatch Snapshot</h3>
+                <p class="section-sub">
+                  A quick view of what needs your attention across loads, communication, and updates.
+                </p>
+
+                <div class="mini-list">
+                  <div class="mini-item">
+                    <strong>Loads Needing Attention</strong>
+                    <span id="dispatchAttentionText">Loading dispatch activity...</span>
+                  </div>
+                  <div class="mini-item">
+                    <strong>Tracking / Status Direction</strong>
+                    <span id="dispatchTrackingText">Tracking guidance will appear here.</span>
+                  </div>
+                  <div class="mini-item">
+                    <strong>Next Recommended Step</strong>
+                    <span id="dispatchNextStepText">Refresh this dashboard to pull the latest load records.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="jnb-panel">
+                <h3 class="section-title">Dispatcher Profile</h3>
+                <p class="section-sub">
+                  Your core role, broker link, and current platform access summary.
+                </p>
+
+                <div class="profile-grid">
+                  <div class="profile-stat">
+                    <label>Full Name</label>
+                    <div id="dispatchProfileName">-</div>
+                  </div>
+                  <div class="profile-stat">
+                    <label>Email</label>
+                    <div id="dispatchProfileEmail">-</div>
+                  </div>
+                  <div class="profile-stat">
+                    <label>Phone</label>
+                    <div id="dispatchProfilePhone">-</div>
+                  </div>
+                  <div class="profile-stat">
+                    <label>Status</label>
+                    <div id="dispatchProfileStatus">-</div>
+                  </div>
+                  <div class="profile-stat">
+                    <label>Broker ID</label>
+                    <div id="dispatchProfileBrokerId">-</div>
+                  </div>
+                  <div class="profile-stat">
+                    <label>Primary Module</label>
+                    <div id="dispatchProfileModule">-</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="jnb-grid jnb-grid-2">
+              <div class="jnb-panel">
+                <h3 class="section-title">Recent Dispatch Queue</h3>
+                <p class="section-sub">
+                  Recent broker loads linked to your desk so you can jump straight into execution.
+                </p>
+
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Load</th>
+                        <th>Origin</th>
+                        <th>Destination</th>
+                        <th>Status</th>
+                        <th>Updated</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dispatchRecentTableBody">
+                      <tr>
+                        <td colspan="5" class="jnb-empty">Loading dispatch queue...</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="jnb-panel">
+                <h3 class="section-title">Quick Actions</h3>
+                <p class="section-sub">
+                  Move directly into the operational pages dispatchers use most.
+                </p>
+
+                <div class="mini-list">
+                  <a class="mini-item" href="loads.html">
+                    <strong>Loads Board</strong>
+                    <span>Create, assign, and monitor brokerage loads.</span>
+                  </a>
+                  <a class="mini-item" href="tracking.html">
+                    <strong>Tracking</strong>
+                    <span>Check ETAs, status updates, and movement visibility.</span>
+                  </a>
+                  <a class="mini-item" href="documents.html">
+                    <strong>Documents</strong>
+                    <span>Review packets, uploads, and shipment support docs.</span>
+                  </a>
+                  <a class="mini-item" href="carriers.html">
+                    <strong>Carriers</strong>
+                    <span>Open carrier relationships and compliance records.</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div id="dashboardStatus" class="jnb-status"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="global-auth.js"></script>
+  <script type="module" src="global-nav.js"></script>
+  <script type="module" src="dispatcher-dashboard.js"></script>
+</body>
+</html>

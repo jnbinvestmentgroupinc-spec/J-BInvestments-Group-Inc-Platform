@@ -1,0 +1,596 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Brokerage OS — Loads</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="global-shell.css" />
+<script type="module" src="global-auth.js"></script>
+<script type="module" src="global-nav.js"></script>
+  <link rel="stylesheet" href="broker-dashboard.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body data-page="loads">
+<div class="app" id="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brandMark">J&B</div>
+      <div class="brandText">
+        <div class="brandTitle">Brokerage OS</div>
+        <div class="brandSub">Enterprise Freight Platform</div>
+      </div>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Operations</div>
+      <nav class="nav" id="nav">
+        <a class="navItem" href="broker-dashboard.html"><span class="navIcon">📊</span><span>Dashboard</span></a>
+        <a class="navItem active" href="loads.html"><span class="navIcon">🚚</span><span>Loads</span></a>
+        <a class="navItem" href="tracking.html"><span class="navIcon">🛰️</span><span>Tracking</span></a>
+        <a class="navItem" href="documents.html"><span class="navIcon">📁</span><span>Documents</span></a>
+        <a class="navItem" href="shippers.html"><span class="navIcon">🏭</span><span>Shippers</span></a>
+        <a class="navItem" href="carriers.html"><span class="navIcon">🧾</span><span>Carriers</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Finance</div>
+      <nav class="nav">
+        <a class="navItem" href="invoices.html"><span class="navIcon">💳</span><span>Invoices (A/R)</span></a>
+        <a class="navItem" href="payables.html"><span class="navIcon">🏦</span><span>Carrier Payables (A/P)</span></a>
+        <a class="navItem" href="commissions.html"><span class="navIcon">🧮</span><span>Agent Commissions</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Governance</div>
+      <nav class="nav">
+        <a class="navItem" href="compliance.html"><span class="navIcon">✅</span><span>Compliance</span></a>
+        <a class="navItem" href="claims.html"><span class="navIcon">⚠️</span><span>Claims</span></a>
+        <a class="navItem" href="reports.html"><span class="navIcon">📈</span><span>Reports</span></a>
+        <a class="navItem" href="admin.html"><span class="navIcon">🛠️</span><span>Admin</span></a>
+      </nav>
+    </div>
+
+    <div class="sideFooter">
+      <div class="userCard">
+        <div class="avatar" id="userAvatar">JB</div>
+        <div class="userMeta">
+          <div class="userName" id="userName">Loading...</div>
+          <div class="userRole" id="userRole">Broker User</div>
+        </div>
+        <button class="ghost" id="logoutBtn" title="Logout">⎋</button>
+      </div>
+      <button class="collapseBtn" id="collapseBtn">Collapse</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="iconBtn mobileOnly" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+
+      <div class="topLeft">
+        <div class="pageTitle" id="pageTitle">Loads</div>
+        <div class="crumbs" id="crumbs">Search • Pricing • Dispatch • Tracking • Documents • Audit</div>
+      </div>
+
+      <div class="topRight">
+        <div class="pill" id="tenantPill">Tenant: J&B Investments</div>
+        <div class="pill subtle" id="timePill">Local: <span id="localTime">--</span></div>
+
+        <div class="searchWrap u-inline-0037">
+          <input class="search" id="globalSearch" placeholder="Search load #, shipper, carrier, PO, city, ref…" />
+          <div class="kbd">Ctrl K</div>
+        </div>
+
+        <button class="linkBtn" id="importBtn" type="button">Import</button>
+        <button class="primaryBtn" id="createLoadBtn" type="button">+ Create Load</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="grid">
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Command Metrics</div>
+              <div class="cardSub">Real-time load lifecycle visibility.</div>
+            </div>
+            <div class="u-inline-0018">
+              <span class="badge" id="liveBadge">Live</span>
+              <button class="linkBtn" id="refreshBtn" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Uncovered</div>
+              <div class="u-inline-0024" id="kpiUncovered">0</div>
+              <div class="tmuted u-inline-0023">Need carrier coverage</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Covered</div>
+              <div class="u-inline-0024" id="kpiCovered">0</div>
+              <div class="tmuted u-inline-0023">Carrier assigned</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">In Transit</div>
+              <div class="u-inline-0024" id="kpiTransit">0</div>
+              <div class="tmuted u-inline-0023">Tracking running</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Exceptions</div>
+              <div class="u-inline-0024" id="kpiExceptions">0</div>
+              <div class="tmuted u-inline-0023">Late / claim / risk</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Advanced Filters</div>
+              <div class="cardSub">Filter by lane, timing, equipment, margin, docs, and workflow.</div>
+            </div>
+            <div class="u-inline-0074">
+              <span class="badge" id="resultsBadge">0 Results</span>
+              <button class="linkBtn" id="saveViewBtn" type="button">Save View</button>
+              <button class="linkBtn" id="resetBtn" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <input class="search u-inline-0038" id="f_loadRef" placeholder="Load # / Reference / PO / BOL">
+            <input class="search u-inline-0038" id="f_shipper" placeholder="Shipper / Customer">
+            <input class="search u-inline-0038" id="f_carrier" placeholder="Carrier / MC / DOT">
+            <input class="search u-inline-0038" id="f_owner" placeholder="Agent / Team / Office">
+
+            <input class="search u-inline-0077" id="f_originCity" placeholder="Origin City">
+            <select class="search u-inline-0128" id="f_originState">
+              <option value="">ST</option>
+              <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>FL</option>
+              <option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option>
+              <option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option>
+              <option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option>
+              <option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option>
+              <option>DC</option>
+            </select>
+
+            <input class="search u-inline-0077" id="f_destCity" placeholder="Dest City">
+            <select class="search u-inline-0128" id="f_destState">
+              <option value="">ST</option>
+              <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>FL</option>
+              <option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option>
+              <option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option>
+              <option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option>
+              <option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option>
+              <option>DC</option>
+            </select>
+
+            <input class="search u-inline-0077" id="f_dateStart" type="date">
+            <input class="search u-inline-0077" id="f_dateEnd" type="date">
+
+            <select class="search u-inline-0077" id="f_status">
+              <option value="">Status: Any</option>
+              <option>NEW</option>
+              <option>POSTED</option>
+              <option>COVERED</option>
+              <option>DISPATCHED</option>
+              <option>IN_TRANSIT</option>
+              <option>AT_DELIVERY</option>
+              <option>DELIVERED</option>
+              <option>ON_HOLD</option>
+              <option>CANCELLED</option>
+            </select>
+
+            <select class="search u-inline-0077" id="f_mode">
+              <option value="">Mode: Any</option>
+              <option>FTL</option>
+              <option>LTL</option>
+              <option>EXPEDITE</option>
+              <option>INTERMODAL</option>
+              <option>DRAYAGE</option>
+              <option>FINAL_MILE</option>
+              <option>HOTSHOT</option>
+              <option>OCEAN</option>
+              <option>AIR</option>
+              <option>RAIL</option>
+            </select>
+
+            <select class="search u-inline-0048" id="f_equipment">
+              <option value="">Equipment: Any</option>
+              <option>Dry Van</option>
+              <option>Reefer</option>
+              <option>Flatbed</option>
+              <option>Step Deck</option>
+              <option>Conestoga</option>
+              <option>Power Only</option>
+              <option>Box Truck</option>
+              <option>Sprinter Van</option>
+              <option>Hotshot</option>
+              <option>Tanker</option>
+              <option>Lowboy</option>
+              <option>RGN</option>
+              <option>Auto Hauler</option>
+              <option>Dump Trailer</option>
+              <option>Container Chassis</option>
+              <option>Liftgate</option>
+              <option>Hazmat</option>
+              <option>Team Required</option>
+              <option>Oversize / Permit</option>
+            </select>
+
+            <select class="search u-inline-0077" id="f_margin">
+              <option value="">Margin: Any</option>
+              <option value="gt1000">&gt; $1000</option>
+              <option value="500to1000">$500–$1000</option>
+              <option value="200to500">$200–$500</option>
+              <option value="lt200">&lt; $200</option>
+              <option value="negative">Negative</option>
+            </select>
+
+            <select class="search u-inline-0077" id="f_docs">
+              <option value="">Docs: Any</option>
+              <option>POD Missing</option>
+              <option>Rate Con Missing</option>
+              <option>BOL Missing</option>
+              <option>Invoice Missing</option>
+              <option>All Docs Complete</option>
+            </select>
+
+            <select class="search u-inline-0077" id="f_risk">
+              <option value="">Risk: Any</option>
+              <option>LOW</option>
+              <option>MED</option>
+              <option>HIGH</option>
+            </select>
+
+            <div class="u-inline-0066">
+              <button class="linkBtn" id="quickMyLoads" type="button">Quick: My Loads</button>
+              <button class="linkBtn" id="quickUncovered" type="button">Quick: Uncovered</button>
+              <button class="linkBtn" id="quickHighMargin" type="button">Quick: High Margin</button>
+              <button class="linkBtn" id="quickExceptions" type="button">Quick: Exceptions</button>
+              <button class="linkBtn" id="quickDocsMissing" type="button">Quick: Docs Missing</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Load Workspace</div>
+              <div class="cardSub">Live broker load board with create, post, and dispatch actions.</div>
+            </div>
+
+            <div class="u-inline-0074">
+              <button class="primaryBtn" id="viewTableBtn" type="button">Table</button>
+              <button class="linkBtn" id="viewBoardBtn" type="button">Board</button>
+              <button class="linkBtn" id="viewLaneBtn" type="button">Lane</button>
+
+              <span class="badge" id="selectedBadge">Selected: 0</span>
+
+              <button class="linkBtn" id="bulkAssignBtn" type="button">Bulk: Assign</button>
+              <button class="linkBtn" id="bulkPostBtn" type="button">Bulk: Post</button>
+              <button class="linkBtn" id="bulkDispatchBtn" type="button">Bulk: Dispatch</button>
+              <button class="linkBtn" id="bulkExportBtn" type="button">Bulk: Export</button>
+            </div>
+          </div>
+
+          <div id="tableView">
+            <div class="tableWrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" id="selectAllLoads"/></th>
+                    <th>Load #</th>
+                    <th>Status</th>
+                    <th>Lane</th>
+                    <th>Pickup</th>
+                    <th>Delivery</th>
+                    <th>Mode</th>
+                    <th>Equipment</th>
+                    <th>Commodity</th>
+                    <th>Weight</th>
+                    <th>Shipper</th>
+                    <th>Carrier</th>
+                    <th>Customer Rate</th>
+                    <th>Carrier Cost</th>
+                    <th>Margin</th>
+                    <th>Risk</th>
+                    <th>Docs</th>
+                    <th>Last Update</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="loadsTableBody">
+                  <tr>
+                    <td colspan="19" class="tmuted u-inline-0047">Loading loads...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="boardView" class="hidden">
+            <div class="grid u-inline-0129">
+              <div class="card u-inline-0022">
+                <div class="u-inline-0130">
+                  <div><div class="cardTitle">New / Uncovered</div><div class="tmuted u-inline-0023">Needs coverage</div></div>
+                  <span class="badge" id="boardNewCount">0</span>
+                </div>
+                <div class="u-inline-0131" id="boardNewList"></div>
+              </div>
+
+              <div class="card u-inline-0022">
+                <div class="u-inline-0130">
+                  <div><div class="cardTitle">Covered</div><div class="tmuted u-inline-0023">Carrier assigned</div></div>
+                  <span class="badge" id="boardCoveredCount">0</span>
+                </div>
+                <div class="u-inline-0131" id="boardCoveredList"></div>
+              </div>
+
+              <div class="card u-inline-0022">
+                <div class="u-inline-0130">
+                  <div><div class="cardTitle">In Transit</div><div class="tmuted u-inline-0023">Tracking active</div></div>
+                  <span class="badge" id="boardTransitCount">0</span>
+                </div>
+                <div class="u-inline-0131" id="boardTransitList"></div>
+              </div>
+
+              <div class="card u-inline-0022">
+                <div class="u-inline-0130">
+                  <div><div class="cardTitle">Delivered / Billing</div><div class="tmuted u-inline-0023">Final docs and invoicing</div></div>
+                  <span class="badge" id="boardDeliveredCount">0</span>
+                </div>
+                <div class="u-inline-0131" id="boardDeliveredList"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="laneView" class="hidden">
+            <div class="card u-inline-0132">
+              <div class="cardHead">
+                <div>
+                  <div class="cardTitle">Lane View</div>
+                  <div class="cardSub u-inline-0027">Live route preview for the filtered loads on your board.</div>
+                </div>
+                <div class="u-inline-0008">
+                  <button class="linkBtn" id="laneDirectionsBtn" type="button">Open Directions</button>
+                </div>
+              </div>
+
+              <div class="u-inline-0133" id="laneMap"></div>
+
+              <div class="grid u-inline-0025" id="laneMapSummary">
+                <div class="card u-inline-0075">
+                  <div class="tmuted u-inline-0023">Route</div>
+                  <div class="u-inline-0069">Pick a load to preview</div>
+                </div>
+                <div class="card u-inline-0075">
+                  <div class="tmuted u-inline-0023">Distance</div>
+                  <div class="u-inline-0069">—</div>
+                </div>
+                <div class="card u-inline-0075">
+                  <div class="tmuted u-inline-0023">Drive Time</div>
+                  <div class="u-inline-0069">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal hidden" id="loadDrawer">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard u-inline-0134">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle" id="drawerTitle">Load</div>
+        <div class="tmuted u-inline-0023" id="drawerSub">Lane details</div>
+      </div>
+      <div class="u-inline-0018">
+        <span class="badge" id="drawerStatus">NEW</span>
+        <button class="iconBtn" data-close="true" aria-label="Close">✕</button>
+      </div>
+    </div>
+
+    <div class="u-inline-0106">
+      <button class="primaryBtn" id="drawerDispatchBtn" type="button">Dispatch</button>
+      <button class="linkBtn" id="drawerPostBtn" type="button">Post</button>
+      <button class="linkBtn" id="drawerCloseBtn" type="button">Close</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="u-inline-0107" id="drawerBody">
+      <div class="card u-inline-0045">
+        <div class="cardTitle">Overview</div>
+        <div class="u-inline-0001" id="drawerOverview"></div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Route Map</div>
+            <div class="cardSub">Pickup-to-delivery driving lane with quick directions.</div>
+          </div>
+          <div class="u-inline-0008">
+            <button class="linkBtn" id="drawerDirectionsPickupBtn" type="button">To Pickup</button>
+            <button class="linkBtn" id="drawerDirectionsDeliveryBtn" type="button">To Delivery</button>
+            <button class="linkBtn" id="drawerDirectionsRouteBtn" type="button">Full Route</button>
+          </div>
+        </div>
+
+        <div class="u-inline-0135" id="drawerRouteMap"></div>
+        <div id="drawerRouteSummary" class="tmuted u-inline-0127">Open a load to render its route.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="createLoadModal" data-broker-only="true">
+  <div class="modalBackdrop" data-close="true"></div>
+
+  <div class="modalCard u-inline-0113">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Create Load</div>
+        <div class="tmuted u-inline-0023">Broker-only action</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close">✕</button>
+    </div>
+
+    <div class="card hidden u-inline-0136" id="brokerOnlyLock">
+      <div class="u-inline-0137">
+        <div class="u-inline-0138">🔒</div>
+        <div class="u-inline-0139">
+          <div class="u-inline-0065">Broker Access Required</div>
+          <div class="tmuted u-inline-0120">
+            Only broker users can create loads.
+          </div>
+          <div class="u-inline-0009">
+            <button class="linkBtn" data-close="true" type="button">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="u-inline-0001" id="createLoadForm">
+      <div class="grid u-inline-0021">
+
+        <input class="search u-inline-0038" id="cl_loadNumber" placeholder="Load # (Auto or Manual)">
+        <input class="search u-inline-0038" id="cl_reference" placeholder="Reference / PO / BOL">
+        <select class="search u-inline-0038" id="cl_status">
+          <option>NEW</option>
+          <option>POSTED</option>
+          <option>ON_HOLD</option>
+        </select>
+        <select class="search u-inline-0038" id="cl_priority">
+          <option value="LOW">Priority: LOW</option>
+          <option value="MED" selected>Priority: MED</option>
+          <option value="HIGH">Priority: HIGH</option>
+          <option value="CRITICAL">Priority: CRITICAL</option>
+        </select>
+
+        <input class="search u-inline-0038" id="cl_originCity" placeholder="Origin City">
+        <select class="search u-inline-0128" id="cl_originState">
+          <option value="">ST</option>
+          <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>FL</option>
+          <option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option>
+          <option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option>
+          <option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option>
+          <option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option>
+          <option>DC</option>
+        </select>
+
+        <input class="search u-inline-0038" id="cl_destCity" placeholder="Destination City">
+        <select class="search u-inline-0128" id="cl_destState">
+          <option value="">ST</option>
+          <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>FL</option>
+          <option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option>
+          <option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option>
+          <option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option>
+          <option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option>
+          <option>DC</option>
+        </select>
+
+        <input class="search u-inline-0077" id="cl_pickupDate" type="date">
+        <input class="search u-inline-0077" id="cl_pickupWindow" placeholder="Pickup Window (08:00-10:00)">
+        <input class="search u-inline-0077" id="cl_deliveryDate" type="date">
+        <input class="search u-inline-0077" id="cl_deliveryWindow" placeholder="Delivery Window (12:00-16:00)">
+        <select class="search u-inline-0077" id="cl_mode">
+          <option>FTL</option><option>LTL</option><option>EXPEDITE</option><option>INTERMODAL</option><option>DRAYAGE</option><option>FINAL_MILE</option><option>HOTSHOT</option>
+        </select>
+        <select class="search u-inline-0077" id="cl_equipment">
+          <option>Dry Van</option><option>Reefer</option><option>Flatbed</option><option>Step Deck</option><option>Conestoga</option><option>Power Only</option>
+          <option>Box Truck</option><option>Sprinter Van</option><option>Hotshot</option><option>Tanker</option><option>Lowboy</option><option>RGN</option><option>Auto Hauler</option>
+          <option>Dump Trailer</option><option>Container Chassis</option><option>Liftgate</option><option>Hazmat</option><option>Team Required</option><option>Oversize / Permit</option>
+        </select>
+
+        <input class="search u-inline-0048" id="cl_commodity" placeholder="Commodity">
+        <input class="search u-inline-0077" id="cl_weight" placeholder="Weight (lb)">
+        <input class="search u-inline-0077" id="cl_pallets" placeholder="Pallets">
+        <input class="search u-inline-0048" id="cl_dims" placeholder="Dims (LxWxH)">
+        <select class="search u-inline-0048" id="cl_special">
+          <option value="">Special: None</option>
+          <option>Hazmat</option>
+          <option>Oversize</option>
+          <option>Team</option>
+          <option>Liftgate</option>
+          <option>Inside Delivery</option>
+          <option>High Value</option>
+          <option>Temperature Controlled</option>
+        </select>
+
+        <input class="search u-inline-0048" id="cl_shipperName" placeholder="Shipper / Customer Name">
+        <input class="search u-inline-0048" id="cl_shipperContact" placeholder="Shipper Contact (Name/Phone/Email)">
+        <input class="search u-inline-0048" id="cl_shipperAddress" placeholder="Pickup Address">
+
+        <input class="search u-inline-0050" id="cl_deliveryAddress" placeholder="Delivery Address">
+        <input class="search u-inline-0038" id="cl_shipperRefEmail" placeholder="Shipper Billing Email">
+        <input class="search u-inline-0038" id="cl_agent" placeholder="Agent / Owner">
+
+        <input class="search u-inline-0038" id="cl_customerRate" placeholder="Customer Rate ($)">
+        <input class="search u-inline-0038" id="cl_targetCarrier" placeholder="Target Carrier Cost ($)">
+        <input class="search u-inline-0038" id="cl_targetMargin" placeholder="Target Margin ($)">
+        <select class="search u-inline-0038" id="cl_pricingTag">
+          <option>Needs Reprice</option>
+          <option>At Target</option>
+          <option>Under Market</option>
+          <option>Over Market</option>
+        </select>
+
+        <select class="search u-inline-0038" id="cl_risk">
+          <option>LOW</option>
+          <option selected>MED</option>
+          <option>HIGH</option>
+        </select>
+
+        <select class="search u-inline-0038" id="cl_docs">
+          <option>Rate Con Missing</option>
+          <option>BOL Missing</option>
+          <option>POD Missing</option>
+          <option>Invoice Missing</option>
+          <option>All Docs Complete</option>
+        </select>
+
+        <textarea class="modalInput u-inline-0020" id="cl_internalNotes" rows="4" placeholder="Internal notes / instructions..."></textarea>
+      </div>
+
+      <div class="u-inline-0052">
+        <button class="primaryBtn" id="cl_saveBtn" type="button">Save Load</button>
+        <button class="linkBtn" id="cl_savePostBtn" type="button">Save + Post</button>
+        <button class="linkBtn" id="cl_saveDispatchBtn" type="button">Save + Dispatch</button>
+        <button class="linkBtn" data-close="true" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toastWrap" id="toastWrap"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script src="loads.js"></script>
+</body>
+</html>
+
+

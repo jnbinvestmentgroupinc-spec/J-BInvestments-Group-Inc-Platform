@@ -1,0 +1,48 @@
+.claims-new-modal{
+  max-width: 1160px;
+}
+
+.claims-new-grid{
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+}
+
+.claims-new-grid .search,
+.claims-new-grid .modalInput{
+  width: 100%;
+  max-width: 100%;
+}
+
+.claims-new-grid > *{
+  min-width: 0;
+}
+
+.claims-evidence-grid{
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+}
+
+.claims-evidence-grid > label{
+  min-width: 0;
+}
+
+.claims-drawer-grid{
+  gap: 14px;
+}
+
+@media (max-width: 1180px) {
+  .claims-new-grid .u-inline-0038{
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 760px) {
+  .claims-new-grid .u-inline-0038,
+  .claims-evidence-grid .u-inline-0111{
+    grid-column: span 12;
+  }
+
+  .claims-new-modal{
+    max-width: calc(100vw - 24px);
+  }
+}

@@ -1,0 +1,583 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Brokerage OS — Carrier Payables (A/P)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="global-shell.css" />
+<script type="module" src="global-auth.js"></script>
+<script type="module" src="global-nav.js"></script>
+  <link rel="stylesheet" href="broker-dashboard.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body data-page="payables">
+<div class="app" id="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brandMark">J&B</div>
+      <div class="brandText">
+        <div class="brandTitle">Brokerage OS</div>
+        <div class="brandSub">Enterprise Freight Platform</div>
+      </div>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Operations</div>
+      <nav class="nav" id="nav">
+        <a class="navItem" href="broker-dashboard.html"><span class="navIcon">📊</span><span>Dashboard</span></a>
+        <a class="navItem" href="loads.html"><span class="navIcon">🚚</span><span>Loads</span></a>
+        <a class="navItem" href="tracking.html"><span class="navIcon">🛰️</span><span>Tracking</span></a>
+        <a class="navItem" href="documents.html"><span class="navIcon">📁</span><span>Documents</span></a>
+        <a class="navItem" href="shippers.html"><span class="navIcon">🏭</span><span>Shippers</span></a>
+        <a class="navItem" href="carriers.html"><span class="navIcon">🧾</span><span>Carriers</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Finance</div>
+      <nav class="nav">
+        <a class="navItem" href="invoices.html"><span class="navIcon">💳</span><span>Invoices (A/R)</span></a>
+        <a class="navItem active" href="payables.html"><span class="navIcon">🏦</span><span>Carrier Payables (A/P)</span></a>
+        <a class="navItem" href="commissions.html"><span class="navIcon">🧮</span><span>Agent Commissions</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Governance</div>
+      <nav class="nav">
+        <a class="navItem" href="compliance.html"><span class="navIcon">✅</span><span>Compliance</span></a>
+        <a class="navItem" href="claims.html"><span class="navIcon">⚠️</span><span>Claims</span></a>
+        <a class="navItem" href="reports.html"><span class="navIcon">📈</span><span>Reports</span></a>
+        <a class="navItem" href="admin.html"><span class="navIcon">🛠️</span><span>Admin</span></a>
+      </nav>
+    </div>
+
+    <div class="sideFooter">
+      <div class="userCard">
+        <div class="avatar" id="userAvatar">JB</div>
+        <div class="userMeta">
+          <div class="userName" id="userName">Loading...</div>
+          <div class="userRole" id="userRole">Broker User</div>
+        </div>
+        <button class="ghost" id="logoutBtn" title="Logout">⎋</button>
+      </div>
+      <button class="collapseBtn" id="collapseBtn">Collapse</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="iconBtn mobileOnly" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+
+      <div class="topLeft">
+        <div class="pageTitle" id="pageTitle">Carrier Payables (A/P)</div>
+        <div class="crumbs" id="crumbs">Pay Runs • Approvals • QuickPay • Disputes • Cash Planning</div>
+      </div>
+
+      <div class="topRight">
+        <div class="pill" id="tenantPill">Tenant: J&B Investments</div>
+        <div class="pill subtle" id="timePill">Local: <span id="localTime">--</span></div>
+
+        <div class="searchWrap u-inline-0037">
+          <input class="search" id="globalSearch" placeholder="Search payable #, carrier, load #, amount…" />
+          <div class="kbd">Ctrl K</div>
+        </div>
+
+        <button class="linkBtn" id="exportBtn" type="button">Export</button>
+        <button class="primaryBtn" id="createPayableBtn" type="button">+ Create Payable</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="grid">
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Accounts Payable Snapshot</div>
+              <div class="cardSub">Carrier payables, pay runs, and cash exposure.</div>
+            </div>
+            <div class="u-inline-0018">
+              <span class="badge">Live</span>
+              <button class="linkBtn" id="refreshBtn" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Open A/P</div>
+              <div class="u-inline-0024" id="kpiOpenAP">$0</div>
+              <div class="tmuted u-inline-0023">Unpaid carrier bills</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Due This Week</div>
+              <div class="u-inline-0024" id="kpiDueWeek">$0</div>
+              <div class="tmuted u-inline-0023">Scheduled pay exposure</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">QuickPay Requests</div>
+              <div class="u-inline-0024" id="kpiQuickPay">0</div>
+              <div class="tmuted u-inline-0023">Pending approvals</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Disputes / Holds</div>
+              <div class="u-inline-0024" id="kpiHolds">0</div>
+              <div class="tmuted u-inline-0023">Payment blocked</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Payables Filters</div>
+              <div class="cardSub">Filter by carrier, load, pay status, approvals, terms, and pay run.</div>
+            </div>
+            <div class="u-inline-0074">
+              <span class="badge" id="resultsBadge">0 Results</span>
+              <button class="linkBtn" id="saveViewBtn" type="button">Save View</button>
+              <button class="linkBtn" id="resetBtn" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <input class="search u-inline-0038" id="f_payable" placeholder="Payable # / Reference">
+            <input class="search u-inline-0038" id="f_load" placeholder="Load # / BOL">
+            <input class="search u-inline-0038" id="f_carrier" placeholder="Carrier Name / MC">
+            <input class="search u-inline-0038" id="f_owner" placeholder="Owner / Agent / Team">
+
+            <select class="search u-inline-0038" id="f_status">
+              <option value="">Status: Any</option>
+              <option>DRAFT</option>
+              <option>APPROVAL_REQUIRED</option>
+              <option>APPROVED</option>
+              <option>READY_TO_PAY</option>
+              <option>PAID</option>
+              <option>HOLD</option>
+              <option>DISPUTED</option>
+              <option>VOID</option>
+            </select>
+
+            <select class="search u-inline-0038" id="f_terms">
+              <option value="">Terms: Any</option>
+              <option>QuickPay (Same Day)</option>
+              <option>QuickPay (24–48h)</option>
+              <option>Net 7</option>
+              <option>Net 15</option>
+              <option>Net 30</option>
+            </select>
+
+            <select class="search u-inline-0038" id="f_payRun">
+              <option value="">Pay Run: Any</option>
+              <option>Weekly Run</option>
+              <option>Biweekly Run</option>
+              <option>Urgent Run</option>
+              <option>Manual</option>
+            </select>
+
+            <select class="search u-inline-0038" id="f_method">
+              <option value="">Method: Any</option>
+              <option>ACH</option>
+              <option>Wire</option>
+              <option>Check</option>
+              <option>Zelle</option>
+              <option>Other</option>
+            </select>
+
+            <input class="search u-inline-0038" id="f_dueStart" type="date">
+            <input class="search u-inline-0038" id="f_dueEnd" type="date">
+            <input class="search u-inline-0038" id="f_amountMin" placeholder="Min Amount ($)">
+            <input class="search u-inline-0038" id="f_amountMax" placeholder="Max Amount ($)">
+
+            <div class="u-inline-0066">
+              <button class="linkBtn" id="quickReadyToPay" type="button">Quick: Ready to Pay</button>
+              <button class="linkBtn" id="quickQuickPay" type="button">Quick: QuickPay</button>
+              <button class="linkBtn" id="quickApproval" type="button">Quick: Approval Needed</button>
+              <button class="linkBtn" id="quickHolds" type="button">Quick: Holds/Disputes</button>
+              <button class="linkBtn" id="quickDueWeek" type="button">Quick: Due This Week</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Payables Workspace</div>
+              <div class="cardSub">Bulk approvals, pay run creation, and payment posting.</div>
+            </div>
+
+            <div class="u-inline-0074">
+              <span class="badge" id="selectedBadge">Selected: 0</span>
+              <button class="linkBtn" id="bulkApprove" type="button">Bulk: Approve</button>
+              <button class="linkBtn" id="bulkHold" type="button">Bulk: Hold</button>
+              <button class="linkBtn" id="bulkPay" type="button">Bulk: Pay</button>
+              <button class="linkBtn" id="bulkExport" type="button">Bulk: Export</button>
+              <button class="primaryBtn" id="createPayRunBtn" type="button">+ Create Pay Run</button>
+            </div>
+          </div>
+
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><input type="checkbox" id="selectAllPayables"></th>
+                  <th>Payable #</th>
+                  <th>Status</th>
+                  <th>Carrier</th>
+                  <th>MC</th>
+                  <th>Load #</th>
+                  <th>Due Date</th>
+                  <th>Terms</th>
+                  <th>Method</th>
+                  <th>Carrier Cost</th>
+                  <th>Accessorials</th>
+                  <th>Total Due</th>
+                  <th>Docs</th>
+                  <th>Approval</th>
+                  <th>Pay Run</th>
+                  <th>Owner</th>
+                  <th>Last Activity</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="payablesTableBody">
+                <tr>
+                  <td colspan="18" class="tmuted u-inline-0047">Loading payables...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal hidden" id="payableDrawer">
+  <div class="modalBackdrop" data-close="true"></div>
+
+  <div class="modalCard u-inline-0140">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle" id="apDrawerTitle">Payable</div>
+        <div class="tmuted u-inline-0023" id="apDrawerSub">—</div>
+      </div>
+      <div class="u-inline-0018">
+        <span class="badge" id="apDrawerStatus">DRAFT</span>
+        <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+      </div>
+    </div>
+
+    <div class="u-inline-0106">
+      <button class="primaryBtn" id="drawerPayBtn" type="button">Pay Now</button>
+      <button class="linkBtn" id="drawerApproveBtn" type="button">Approve</button>
+      <button class="linkBtn" id="drawerHoldBtn" type="button">Hold</button>
+      <button class="linkBtn" id="drawerDocsBtn" type="button">Request Docs</button>
+      <button class="linkBtn" id="drawerQuickPayBtn" type="button">QuickPay Review</button>
+      <button class="linkBtn" id="drawerDisputeBtn" type="button">Dispute</button>
+      <button class="linkBtn" id="drawerPaidBtn" type="button">Mark Paid</button>
+      <button class="linkBtn" id="drawerVoidBtn" type="button">Void</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="u-inline-0107">
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Overview</div>
+            <div class="cardSub">Payable identity, carrier details, and totals.</div>
+          </div>
+          <span class="badge" id="apDrawerRisk">Risk: Low</span>
+        </div>
+
+        <div class="profileGrid u-inline-0108" id="apDrawerOverview"></div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Docs</div>
+            <div class="cardSub">Rate con, POD, receipts, carrier invoice, approvals.</div>
+          </div>
+        </div>
+
+        <div class="tableWrap u-inline-0010">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Filename</th>
+                <th>Updated</th>
+              </tr>
+            </thead>
+            <tbody id="apDrawerDocs"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Approvals</div>
+            <div class="cardSub">Approval policy and sign-off history.</div>
+          </div>
+        </div>
+
+        <div class="noteList u-inline-0010" id="apDrawerApprovals"></div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Payments</div>
+            <div class="cardSub">Payment history and posting.</div>
+          </div>
+        </div>
+
+        <div class="tableWrap u-inline-0010">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Method</th>
+                <th>Reference</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="apDrawerPayments"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Disputes / Holds</div>
+            <div class="cardSub">Hold and dispute history.</div>
+          </div>
+        </div>
+
+        <div class="noteList u-inline-0010" id="apDrawerDisputes"></div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Audit</div>
+            <div class="cardSub">Payable event history.</div>
+          </div>
+        </div>
+
+        <div class="noteList u-inline-0010" id="apDrawerAudit"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="createPayableModal">
+  <div class="modalBackdrop" data-close="true"></div>
+
+  <div class="modalCard u-inline-0114">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Create Payable</div>
+        <div class="tmuted u-inline-0023">Build from Load • Pull carrier rate • Attach packet</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+
+      <input class="search u-inline-0038" id="cp_load" placeholder="Load ID (exact Firestore doc ID)">
+      <input class="search u-inline-0038" id="cp_payable" placeholder="Payable # (Auto or Manual)">
+      <select class="search u-inline-0038" id="cp_status">
+        <option>DRAFT</option>
+        <option>APPROVAL_REQUIRED</option>
+        <option>APPROVED</option>
+        <option>READY_TO_PAY</option>
+      </select>
+      <select class="search u-inline-0038" id="cp_terms">
+        <option>Net 7</option>
+        <option>QuickPay (Same Day)</option>
+        <option>QuickPay (24–48h)</option>
+        <option>Net 15</option>
+        <option>Net 30</option>
+      </select>
+
+      <input class="search u-inline-0048" id="cp_carrier" placeholder="Carrier Name">
+      <input class="search u-inline-0077" id="cp_mc" placeholder="Carrier MC #">
+      <input class="search u-inline-0050" id="cp_contact" placeholder="Carrier Contact (Name/Phone/Email)">
+
+      <select class="search u-inline-0038" id="cp_method">
+        <option>ACH</option>
+        <option>Wire</option>
+        <option>Check</option>
+        <option>Zelle</option>
+        <option>Other</option>
+      </select>
+      <input class="search u-inline-0038" id="cp_dueDate" type="date">
+      <select class="search u-inline-0038" id="cp_payRun">
+        <option>Weekly Run</option>
+        <option>Biweekly Run</option>
+        <option>Urgent Run</option>
+        <option>Manual</option>
+      </select>
+      <input class="search u-inline-0038" id="cp_owner" placeholder="Owner / Agent">
+
+      <div class="card u-inline-0051">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Charges</div>
+            <div class="cardSub">Carrier linehaul + accessorials + fees.</div>
+          </div>
+        </div>
+
+        <div class="grid u-inline-0055">
+          <input class="search u-inline-0038" id="cp_carrierCost" placeholder="Carrier Cost ($)">
+          <input class="search u-inline-0038" id="cp_accessorials" placeholder="Accessorials ($)">
+          <input class="search u-inline-0038" id="cp_fees" placeholder="Fees ($)">
+          <input class="search u-inline-0038" id="cp_totalDue" placeholder="Total Due ($)">
+          <input class="search u-inline-0020" id="cp_chargeNotes" placeholder="Charge Notes (detention, lumper, TONU…)">
+        </div>
+
+        <div class="u-inline-0009">
+          <button class="primaryBtn" id="cp_recalc" type="button">Recalc Totals</button>
+          <button class="linkBtn" id="cp_applyTemplate" type="button">Apply Template</button>
+          <button class="linkBtn" id="cp_requestDocs" type="button">Request Docs</button>
+        </div>
+      </div>
+
+      <textarea class="modalInput u-inline-0020" id="cp_notes" rows="4" placeholder="Internal notes (approval justification, doc issues, payment instructions)…"></textarea>
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="primaryBtn" id="cp_saveDraft" type="button">Save Draft</button>
+      <button class="linkBtn" id="cp_sendApproval" type="button">Send for Approval</button>
+      <button class="linkBtn" id="cp_saveReady" type="button">Save + Ready to Pay</button>
+      <button class="linkBtn" data-close="true" type="button">Cancel</button>
+    </div>
+
+    <div class="tmuted u-inline-0127">
+      This version saves the payable, payment workflow records, approvals, disputes, and optional carrier-side mirror in Firestore.
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="createPayRunModal">
+  <div class="modalBackdrop" data-close="true"></div>
+
+  <div class="modalCard u-inline-0113">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Create Pay Run</div>
+        <div class="tmuted u-inline-0023">Select payables • Validate docs • Approve • Schedule payments</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+      <input class="search u-inline-0050" id="pr_name" placeholder="Pay Run Name (ex: Weekly Run - Jan 31)">
+      <select class="search u-inline-0038" id="pr_type">
+        <option>Weekly</option>
+        <option>Biweekly</option>
+        <option>Urgent</option>
+        <option>Manual</option>
+      </select>
+      <input class="search u-inline-0038" id="pr_date" type="date">
+
+      <select class="search u-inline-0038" id="pr_method">
+        <option>ACH</option>
+        <option>Wire</option>
+        <option>Check</option>
+        <option>Zelle</option>
+        <option>Mixed</option>
+      </select>
+      <select class="search u-inline-0038" id="pr_docsPolicy">
+        <option>Require Packet Complete</option>
+        <option>Allow Missing POD</option>
+        <option>Allow Missing Invoice</option>
+      </select>
+      <select class="search u-inline-0038" id="pr_approval">
+        <option>Required</option>
+        <option>Not Required</option>
+      </select>
+      <input class="search u-inline-0038" id="pr_owner" placeholder="Owner / Agent">
+
+      <div class="card u-inline-0051">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Payables Included</div>
+            <div class="cardSub">Selected ready-to-pay payables.</div>
+          </div>
+          <span class="badge" id="pr_selectedCount">Selected: 0</span>
+        </div>
+
+        <div class="tableWrap u-inline-0010">
+          <table>
+            <thead>
+              <tr>
+                <th>Payable #</th>
+                <th>Carrier</th>
+                <th>Load</th>
+                <th>Docs</th>
+                <th>Approval</th>
+                <th>Method</th>
+                <th>Total Due</th>
+              </tr>
+            </thead>
+            <tbody id="payRunPreviewBody">
+              <tr>
+                <td colspan="7" class="tmuted">No payables selected yet</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="profileGrid u-inline-0115">
+          <div class="profileItem"><div class="tmuted">Total Payables</div><div><strong id="pr_totalCount">0</strong></div></div>
+          <div class="profileItem"><div class="tmuted">Total Due</div><div><strong id="pr_totalDue">$0</strong></div></div>
+          <div class="profileItem"><div class="tmuted">Docs Issues</div><div><strong id="pr_docsIssues">0</strong></div></div>
+          <div class="profileItem"><div class="tmuted">Approval Holds</div><div><strong id="pr_holds">0</strong></div></div>
+        </div>
+      </div>
+
+      <textarea class="modalInput u-inline-0020" id="pr_notes" rows="3" placeholder="Pay run notes (exceptions allowed, approvals, banking notes)…"></textarea>
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="primaryBtn" id="pr_create" type="button">Create Pay Run</button>
+      <button class="linkBtn" id="pr_validate" type="button">Validate Docs</button>
+      <button class="linkBtn" id="pr_export" type="button">Export Remittance</button>
+      <button class="linkBtn" data-close="true" type="button">Cancel</button>
+    </div>
+
+    <div class="tmuted u-inline-0127">
+      This version creates the pay run record and links selected payables.
+    </div>
+  </div>
+</div>
+
+<div class="toastWrap" id="toastWrap"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script src="payables.js"></script>
+
+</body>
+</html>
+

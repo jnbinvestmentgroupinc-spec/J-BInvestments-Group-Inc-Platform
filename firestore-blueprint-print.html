@@ -1,0 +1,422 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>J&amp;B Firestore Blueprint</title>
+    <link rel="stylesheet" href="firestore-blueprint-print.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+<body>
+  <main class="page">
+    <h1>J&amp;B Firestore Blueprint</h1>
+    <p class="lead">Printable database structure for the current J&amp;B platform pages. Use this as the master checklist for Firestore collections, key documents, and minimum required fields.</p>
+
+    <div class="callout">
+      <strong>Important:</strong> Firestore creates collections automatically on first write, so you do not need to manually create every empty collection. What matters most is:
+      <ul>
+        <li>the correct document paths exist when your pages save</li>
+        <li>required fields like <code>role</code>, <code>status</code>, <code>brokerId</code>, and <code>carrierId</code> are present</li>
+        <li>Firestore rules allow the reads and writes</li>
+        <li>use <code>carriers/{carrierId}/compliance_items</code> as the main compliance path</li>
+      </ul>
+    </div>
+
+    <h2>1. Root Collections</h2>
+    <pre>users/{uid}
+
+tenants/jnb_platform/auth_registry/{uid}
+
+tenants/jnb_platform/logistics/core/...</pre>
+
+    <h2>2. Users</h2>
+    <h3>Path</h3>
+    <pre>users/{uid}</pre>
+    <h3>Recommended fields</h3>
+    <pre>{
+  "uid": "auth uid",
+  "email": "user@email.com",
+  "fullName": "Jane Doe",
+  "firstName": "Jane",
+  "lastName": "Doe",
+  "displayName": "Jane",
+  "phone": "3170000000",
+  "photoURL": "",
+  "role": "BROKER",
+  "accountType": "platform_user",
+  "primaryModule": "logistics",
+  "status": "ACTIVE",
+  "defaultDashboard": "broker-dashboard.html",
+  "brokerId": "broker_doc_id",
+  "carrierId": "",
+  "businessId": "broker_doc_id",
+  "planType": "standard",
+  "permissions": {},
+  "profile": {},
+  "address": {},
+  "contactPreferences": {},
+  "uiPreferences": {},
+  "activitySummary": {},
+  "createdAt": "serverTimestamp",
+  "updatedAt": "serverTimestamp",
+  "lastLoginAt": null,
+  "lastActiveAt": null
+}</pre>
+
+    <h2>3. Auth Registry</h2>
+    <h3>Path</h3>
+    <pre>tenants/jnb_platform/auth_registry/{uid}</pre>
+    <h3>Recommended fields</h3>
+    <pre>{
+  "uid": "auth uid",
+  "email": "user@email.com",
+  "fullName": "Jane Doe",
+  "role": "BROKER",
+  "brokerId": "broker_doc_id",
+  "carrierId": "",
+  "status": "ACTIVE",
+  "defaultDashboard": "broker-dashboard.html",
+  "createdAt": "serverTimestamp",
+  "updatedAt": "serverTimestamp"
+}</pre>
+
+    <h2>4. Core Logistics Collections</h2>
+    <pre>tenants/jnb_platform/logistics/core/brokers/{brokerId}
+tenants/jnb_platform/logistics/core/carriers/{carrierId}
+tenants/jnb_platform/logistics/core/shippers/{shipperId}
+tenants/jnb_platform/logistics/core/loads/{loadId}
+tenants/jnb_platform/logistics/core/dispatch/{dispatchId}
+tenants/jnb_platform/logistics/core/public_requests/{requestId}
+tenants/jnb_platform/logistics/core/public_applications/{applicationId}</pre>
+
+    <h2>5. Brokers</h2>
+    <h3>Primary doc</h3>
+    <pre>tenants/jnb_platform/logistics/core/brokers/{brokerId}</pre>
+    <h3>Recommended fields</h3>
+    <pre>{
+  "brokerId": "broker_doc_id",
+  "companyName": "J&B Investments Group Inc",
+  "dbaName": "",
+  "contactName": "Owner Name",
+  "email": "broker@email.com",
+  "phone": "3170000000",
+  "status": "ACTIVE",
+  "address": {
+    "address1": "",
+    "address2": "",
+    "city": "",
+    "state": "",
+    "zip": "",
+    "country": "USA"
+  },
+  "territory": "IN",
+  "createdBy": "uid",
+  "createdAt": "serverTimestamp",
+  "updatedAt": "serverTimestamp"
+}</pre>
+    <h3>Broker subcollections</h3>
+    <pre>brokers/{brokerId}/team/{uid}
+brokers/{brokerId}/carriers/{carrierId}
+brokers/{brokerId}/invoices/{invoiceId}
+brokers/{brokerId}/payables/{payableId}
+brokers/{brokerId}/commissions/{commissionId}
+brokers/{brokerId}/claims/{claimId}
+brokers/{brokerId}/report_views/{viewId}
+brokers/{brokerId}/report_schedules/{scheduleId}
+brokers/{brokerId}/dispatch_services/{dispatchId}
+brokers/{brokerId}/dispatch_queue/{queueId}
+brokers/{brokerId}/pay_runs/{payRunId}
+brokers/{brokerId}/payable_views/default_current
+brokers/{brokerId}/settings/compliance_policy
+brokers/{brokerId}/agent_applications/{applicationId}
+brokers/{brokerId}/commission_payout_runs/{runId}</pre>
+    <h3>Broker nested subcollections</h3>
+    <pre>brokers/{brokerId}/claims/{claimId}/reserves/{reserveId}
+brokers/{brokerId}/claims/{claimId}/timeline/{eventId}
+brokers/{brokerId}/claims/{claimId}/audit/{auditId}
+brokers/{brokerId}/claims/{claimId}/evidence/{evidenceId}
+brokers/{brokerId}/claims/{claimId}/tasks/{taskId}
+brokers/{brokerId}/claims/{claimId}/comms/{commId}
+brokers/{brokerId}/claims/{claimId}/insurance/{insuranceId}
+
+brokers/{brokerId}/report_schedules/{scheduleId}/runs/{runId}
+
+brokers/{brokerId}/commission_payout_runs/{runId}/included_commissions/{commissionId}
+
+brokers/{brokerId}/agent_applications/{applicationId}/activity/{activityId}
+brokers/{brokerId}/agent_applications/{applicationId}/documents/{documentId}
+brokers/{brokerId}/agent_applications/{applicationId}/status_history/{historyId}</pre>
+
+    <h2>6. Broker Team</h2>
+    <h3>Path</h3>
+    <pre>brokers/{brokerId}/team/{uid}</pre>
+    <h3>Recommended fields</h3>
+    <pre>{
+  "teamMemberId": "uid",
+  "userId": "uid",
+  "brokerId": "broker_doc_id",
+  "fullName": "Jane Doe",
+  "email": "user@email.com",
+  "phone": "3170000000",
+  "title": "Owner",
+  "role": "BROKER",
+  "status": "ACTIVE",
+  "permissions": {},
+  "createdAt": "serverTimestamp",
+  "updatedAt": "serverTimestamp"
+}</pre>
+
+    <h2>7. Carriers</h2>
+    <h3>Primary doc</h3>
+    <pre>tenants/jnb_platform/logistics/core/carriers/{carrierId}</pre>
+    <h3>Recommended fields</h3>
+    <pre>{
+  "carrierId": "carrier_doc_id",
+  "companyName": "Carrier Name",
+  "dbaName": "",
+  "mcNumber": "",
+  "dotNumber": "",
+  "scacCode": "",
+  "contactName": "Carrier Admin",
+  "email": "carrier@email.com",
+  "phone": "3170000000",
+  "secondaryPhone": "",
+  "status": "ONBOARDING",
+  "approvalStatus": "Approval Needed",
+  "address": {
+    "address1": "",
+    "address2": "",
+    "city": "",
+    "state": "",
+    "zip": "",
+    "country": "USA"
+  },
+  "territory": "",
+  "complianceSummary": {
+    "state": "MISSING_DOCS"
+  },
+  "createdBy": "uid",
+  "createdByRole": "CARRIER_ADMIN",
+  "createdAt": "serverTimestamp",
+  "updatedAt": "serverTimestamp"
+}</pre>
+    <h3>Carrier subcollections</h3>
+    <pre>carriers/{carrierId}/documents/{documentId}
+carriers/{carrierId}/claims/{claimId}
+carriers/{carrierId}/fleet/{unitId}
+carriers/{carrierId}/drivers/{driverId}
+carriers/{carrierId}/invoices/{invoiceId}
+carriers/{carrierId}/settlements/{settlementId}
+carriers/{carrierId}/message_threads/{threadId}
+carriers/{carrierId}/payables/{payableId}
+carriers/{carrierId}/approvals/{approvalId}
+carriers/{carrierId}/compliance_tasks/{taskId}
+carriers/{carrierId}/audit/{auditId}
+carriers/{carrierId}/notes/{noteId}
+carriers/{carrierId}/service_areas/{areaId}
+carriers/{carrierId}/compliance_items/{itemId}</pre>
+    <h3>Carrier nested subcollections</h3>
+    <pre>carriers/{carrierId}/message_threads/{threadId}/messages/{messageId}
+carriers/{carrierId}/settlements/{settlementId}/line_items/{lineItemId}
+carriers/{carrierId}/settlements/{settlementId}/documents/{documentId}</pre>
+
+    <h2>8. Shippers</h2>
+    <h3>Path</h3>
+    <pre>tenants/jnb_platform/logistics/core/shippers/{shipperId}</pre>
+    <h3>Recommended fields</h3>
+    <pre>{
+  "shipperId": "shipper_doc_id",
+  "brokerId": "broker_doc_id",
+  "name": "Shipper Name",
+  "tier": "Tier 1",
+  "terms": "Net 30",
+  "risk": "Low",
+  "billingEmail": "billing@shipper.com",
+  "referenceId": "",
+  "lanes": [],
+  "status": "ACTIVE",
+  "createdAt": "serverTimestamp",
+  "updatedAt": "serverTimestamp"
+}</pre>
+    <h3>Shipper subcollections</h3>
+    <pre>shippers/{shipperId}/contacts/{contactId}
+shippers/{shipperId}/notes/{noteId}
+shippers/{shipperId}/service_lanes/{laneId}
+shippers/{shipperId}/invoices/{invoiceId}</pre>
+
+    <h2>9. Loads</h2>
+    <h3>Path</h3>
+    <pre>tenants/jnb_platform/logistics/core/loads/{loadId}</pre>
+    <h3>Recommended fields</h3>
+    <pre>{
+  "loadId": "JB-240101",
+  "brokerId": "broker_doc_id",
+  "shipperId": "shipper_doc_id",
+  "carrierId": "carrier_doc_id",
+  "status": "OPEN",
+  "equipmentType": "Dry Van",
+  "serviceType": "FTL",
+  "origin": {},
+  "destination": {},
+  "pickupPlan": {},
+  "deliveryPlan": {},
+  "financials": {
+    "customerRate": 0,
+    "carrierRate": 0,
+    "miles": 0
+  },
+  "createdAt": "serverTimestamp",
+  "updatedAt": "serverTimestamp"
+}</pre>
+    <h3>Load subcollections</h3>
+    <pre>loads/{loadId}/timeline/{eventId}</pre>
+
+    <h2>10. Dispatch</h2>
+    <h3>Path</h3>
+    <pre>tenants/jnb_platform/logistics/core/dispatch/{dispatchId}</pre>
+    <h3>Recommended fields</h3>
+    <pre>{
+  "dispatchId": "dispatch_doc_id",
+  "loadId": "JB-240101",
+  "brokerId": "broker_doc_id",
+  "carrierId": "carrier_doc_id",
+  "driverId": "",
+  "driverName": "",
+  "unitId": "",
+  "status": "ASSIGNED",
+  "serviceType": "Dry Van",
+  "dispatchMode": "",
+  "pickupPlan": {},
+  "deliveryPlan": {},
+  "revenue": 0,
+  "rate": 0,
+  "miles": 0,
+  "costs": {
+    "fuel": 0,
+    "maintenance": 0,
+    "deadheadMiles": 0
+  },
+  "onTimePickup": true,
+  "onTimeDelivery": true,
+  "incidentsCount": 0,
+  "docsSpeedScore": 0,
+  "createdAt": "serverTimestamp",
+  "updatedAt": "serverTimestamp"
+}</pre>
+    <h3>Dispatch subcollections</h3>
+    <pre>dispatch/{dispatchId}/timeline/{eventId}
+dispatch/{dispatchId}/exceptions/{exceptionId}
+dispatch/{dispatchId}/documents/{documentId}
+dispatch/{dispatchId}/tracking_summary/current
+dispatch/{dispatchId}/check_calls/{checkCallId}</pre>
+
+    <h2>11. Public Intake</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Public Requests</h3>
+        <pre>tenants/jnb_platform/logistics/core/public_requests/{requestId}</pre>
+        <pre>{
+  "requestType": "quote",
+  "sourceForm": "services",
+  "page": "services.html",
+  "status": "New",
+  "companyName": "",
+  "name": "",
+  "email": "",
+  "phone": "",
+  "pickup": "",
+  "delivery": "",
+  "notes": "",
+  "createdAt": "serverTimestamp",
+  "updatedAt": "serverTimestamp"
+}</pre>
+      </div>
+      <div class="card">
+        <h3>Public Applications</h3>
+        <pre>tenants/jnb_platform/logistics/core/public_applications/{applicationId}</pre>
+        <pre>{
+  "applicationType": "career",
+  "role": "Driver",
+  "status": "New",
+  "firstName": "",
+  "lastName": "",
+  "email": "",
+  "phone": "",
+  "city": "",
+  "state": "",
+  "notes": "",
+  "createdAt": "serverTimestamp",
+  "updatedAt": "serverTimestamp"
+}</pre>
+      </div>
+    </div>
+
+    <h2>12. Finance and Reports</h2>
+    <h3>Invoices</h3>
+    <pre>brokers/{brokerId}/invoices/{invoiceId}
+invoices/{invoiceId}/line_items/{lineId}
+invoices/{invoiceId}/audit/{auditId}
+invoices/{invoiceId}/collections/{collectionId}
+invoices/{invoiceId}/payments/{paymentId}
+
+carriers/{carrierId}/invoices/{invoiceId}</pre>
+    <h3>Payables</h3>
+    <pre>brokers/{brokerId}/payables/{payableId}
+payables/{payableId}/audit/{auditId}
+payables/{payableId}/approvals/{approvalId}
+payables/{payableId}/disputes/{disputeId}
+payables/{payableId}/payments/{paymentId}
+
+carriers/{carrierId}/payables/{payableId}</pre>
+    <h3>Commissions</h3>
+    <pre>brokers/{brokerId}/commissions/{commissionId}
+commissions/{commissionId}/audit/{auditId}
+commissions/{commissionId}/payments/{paymentId}
+commissions/{commissionId}/documents/{documentId}</pre>
+    <h3>Reports</h3>
+    <pre>brokers/{brokerId}/report_views/{viewId}
+brokers/{brokerId}/report_schedules/{scheduleId}
+brokers/{brokerId}/report_schedules/{scheduleId}/runs/{runId}</pre>
+
+    <h2>13. Minimum Required Login Records</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Broker Login Must Have</h3>
+        <pre>users/{uid}
+tenants/jnb_platform/auth_registry/{uid}
+tenants/jnb_platform/logistics/core/brokers/{brokerId}
+tenants/jnb_platform/logistics/core/brokers/{brokerId}/team/{uid}</pre>
+      </div>
+      <div class="card">
+        <h3>Carrier Login Must Have</h3>
+        <pre>users/{uid}
+tenants/jnb_platform/auth_registry/{uid}
+tenants/jnb_platform/logistics/core/carriers/{carrierId}</pre>
+      </div>
+    </div>
+
+    <h2>14. Storage Paths</h2>
+    <pre>tenants/jnb_platform/logistics/core/carriers/{carrierId}/documents/{fileName}
+tenants/jnb_platform/logistics/core/dispatch/{dispatchId}/documents/{fileName}
+tenants/jnb_platform/logistics/core/public_applications/{applicationId}/{fileName}</pre>
+
+    <h2>15. Temporary Firestore Rule</h2>
+    <pre>rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}</pre>
+
+    <div class="callout">
+      <strong>Print tip:</strong> Open this file in your browser and print it to PDF or paper. Use portrait mode first; if the code blocks feel cramped, switch to landscape.
+    </div>
+
+    <p class="small muted">Generated for the current J&amp;B Investments Group website workspace.</p>
+  </main>
+</body>
+</html>
+
+

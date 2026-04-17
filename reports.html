@@ -1,0 +1,735 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Brokerage OS — Reports</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="global-shell.css" />
+<script type="module" src="global-auth.js"></script>
+<script type="module" src="global-nav.js"></script>
+  <link rel="stylesheet" href="broker-dashboard.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body data-page="reports">
+<div class="app" id="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brandMark">J&B</div>
+      <div class="brandText">
+        <div class="brandTitle">Brokerage OS</div>
+        <div class="brandSub">Enterprise Freight Platform</div>
+      </div>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Operations</div>
+      <nav class="nav" id="nav">
+        <a class="navItem" href="broker-dashboard.html"><span class="navIcon">📊</span><span>Dashboard</span></a>
+        <a class="navItem" href="loads.html"><span class="navIcon">🚚</span><span>Loads</span></a>
+        <a class="navItem" href="tracking.html"><span class="navIcon">🛰️</span><span>Tracking</span></a>
+        <a class="navItem" href="documents.html"><span class="navIcon">📁</span><span>Documents</span></a>
+        <a class="navItem" href="shippers.html"><span class="navIcon">🏭</span><span>Shippers</span></a>
+        <a class="navItem" href="carriers.html"><span class="navIcon">🧾</span><span>Carriers</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Finance</div>
+      <nav class="nav">
+        <a class="navItem" href="invoices.html"><span class="navIcon">💳</span><span>Invoices (A/R)</span></a>
+        <a class="navItem" href="payables.html"><span class="navIcon">🏦</span><span>Carrier Payables (A/P)</span></a>
+        <a class="navItem" href="commissions.html"><span class="navIcon">🧮</span><span>Agent Commissions</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Governance</div>
+      <nav class="nav">
+        <a class="navItem" href="compliance.html"><span class="navIcon">✅</span><span>Compliance</span></a>
+        <a class="navItem" href="claims.html"><span class="navIcon">⚠️</span><span>Claims</span></a>
+        <a class="navItem active" href="reports.html"><span class="navIcon">📈</span><span>Reports</span></a>
+        <a class="navItem" href="admin.html"><span class="navIcon">🛠️</span><span>Admin</span></a>
+      </nav>
+    </div>
+
+    <div class="sideFooter">
+      <div class="userCard">
+        <div class="avatar" id="userAvatar">JB</div>
+        <div class="userMeta">
+          <div class="userName" id="userName">J&B Ops</div>
+          <div class="userRole" id="userRole">Broker Admin</div>
+        </div>
+        <button class="ghost" id="logoutBtn" title="Logout">⎋</button>
+      </div>
+      <button class="collapseBtn" id="collapseBtn">Collapse</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="iconBtn mobileOnly" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+
+      <div class="topLeft">
+        <div class="pageTitle" id="pageTitle">Reports</div>
+        <div class="crumbs" id="crumbs">KPIs • Margin • Lanes • Carrier Scorecards • Aging • Exceptions • Executive Pack</div>
+      </div>
+
+      <div class="topRight">
+        <div class="pill" id="tenantPill">Tenant: J&B Investments</div>
+        <div class="pill subtle" id="timePill">Local: <span id="localTime">--</span></div>
+
+        <div class="searchWrap u-inline-0037">
+          <input class="search" id="globalSearch" placeholder="Search reports, saved views, shippers, lanes…" />
+          <div class="kbd">Ctrl K</div>
+        </div>
+
+        <button class="linkBtn" id="exportBtn">Export</button>
+        <button class="primaryBtn" id="newReportBtn">+ Report Builder</button>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <section class="content">
+      <div class="grid">
+
+        <!-- KPI Tiles -->
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Executive KPIs</div>
+              <div class="cardSub">High-level performance across loads, revenue, margin, service, and risk.</div>
+            </div>
+            <div class="u-inline-0018">
+              <span class="badge">Live</span>
+              <button class="linkBtn" id="refreshBtn">Refresh</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Revenue (MTD)</div>
+              <div class="u-inline-0024" id="kpiRevenue">$—</div>
+              <div class="tmuted u-inline-0023">Invoices posted</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Gross Margin (MTD)</div>
+              <div class="u-inline-0024" id="kpiMargin">$—</div>
+              <div class="tmuted u-inline-0023" id="kpiMarginMeta">Avg %: —</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">On-Time Delivery</div>
+              <div class="u-inline-0024" id="kpiOTD">—%</div>
+              <div class="tmuted u-inline-0023">Rolling 30 days</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Exceptions / Risk</div>
+              <div class="u-inline-0024" id="kpiExceptions">—</div>
+              <div class="tmuted u-inline-0023">Claims + compliance holds</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Report Builder -->
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Report Builder</div>
+              <div class="cardSub">Pick a dataset, apply filters, groupings, metrics, and save/share/export.</div>
+            </div>
+            <div class="u-inline-0074">
+              <span class="badge" id="resultsBadge">0 Results</span>
+              <button class="linkBtn" id="saveViewBtn">Save View</button>
+              <button class="linkBtn" id="scheduleBtn">Schedule</button>
+              <button class="linkBtn" id="resetBtn">Reset</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <select class="search u-inline-0038" id="r_dataset">
+              <option>Dataset: Loads</option>
+              <option>Dataset: Invoices (A/R)</option>
+              <option>Dataset: Payables (A/P)</option>
+              <option>Dataset: Commissions</option>
+              <option>Dataset: Tracking</option>
+              <option>Dataset: Claims</option>
+              <option>Dataset: Compliance</option>
+              <option>Dataset: Public Requests</option>
+              <option>Dataset: Shippers</option>
+              <option>Dataset: Carriers</option>
+            </select>
+
+            <select class="search u-inline-0038" id="r_range">
+              <option>Date Range: Last 30 Days</option>
+              <option>Last 7 Days</option>
+              <option>MTD</option>
+              <option>QTD</option>
+              <option>YTD</option>
+              <option>Custom</option>
+            </select>
+
+            <input class="search u-inline-0038" id="r_start" type="date">
+            <input class="search u-inline-0038" id="r_end" type="date">
+
+            <input class="search u-inline-0048" id="r_filter1" placeholder="Filter (ex: Shipper=Acme)">
+            <input class="search u-inline-0048" id="r_filter2" placeholder="Filter (ex: Status=DELIVERED)">
+            <input class="search u-inline-0048" id="r_filter3" placeholder="Filter (ex: Lane=CHI→ATL)">
+
+            <select class="search u-inline-0038" id="r_group">
+              <option>Group By: None</option>
+              <option>Group By: Shipper</option>
+              <option>Group By: Carrier</option>
+              <option>Group By: Lane</option>
+              <option>Group By: Agent</option>
+              <option>Group By: Equipment</option>
+              <option>Group By: Status</option>
+            </select>
+
+            <select class="search u-inline-0038" id="r_metric">
+              <option>Metric: Revenue</option>
+              <option>Metric: Margin</option>
+              <option>Metric: Margin %</option>
+              <option>Metric: Count</option>
+              <option>Metric: On-Time %</option>
+              <option>Metric: Avg Days to Pay</option>
+              <option>Metric: Claims Rate</option>
+            </select>
+
+            <select class="search u-inline-0038" id="r_sort">
+              <option>Sort: Metric Desc</option>
+              <option>Metric Asc</option>
+              <option>Name Asc</option>
+              <option>Name Desc</option>
+            </select>
+
+            <select class="search u-inline-0038" id="r_format">
+              <option>Export: CSV</option>
+              <option>Export: PDF</option>
+              <option>Export: Excel</option>
+            </select>
+
+            <div class="u-inline-0066">
+              <button class="primaryBtn" id="runReportBtn">Run Report</button>
+              <button class="linkBtn" id="pinBtn">Pin to Dashboard</button>
+              <button class="linkBtn" id="shareBtn">Share</button>
+              <button class="linkBtn" id="execPackBtn">Add to Executive Pack</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saved + Scheduled -->
+        <div class="card u-inline-0050">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Saved Views</div>
+              <div class="cardSub">Reusable report templates with your filters & groupings.</div>
+            </div>
+            <button class="linkBtn" id="newSavedBtn">+ Save Current</button>
+          </div>
+
+          <div class="noteList u-inline-0010" id="savedViewsList">
+            <div class="noteItem">
+              <div class="noteTop">
+                <strong>Top Lanes by Margin (MTD)</strong>
+                <span class="badge">Loads</span>
+              </div>
+              <div class="noteBody">Group: Lane • Metric: Margin • Range: MTD</div>
+              <div class="u-inline-0084">
+                <button class="linkBtn">Open</button>
+                <button class="linkBtn">Duplicate</button>
+                <button class="linkBtn">Delete</button>
+              </div>
+            </div>
+
+            <div class="noteItem">
+              <div class="noteTop">
+                <strong>Shipper Aging (A/R)</strong>
+                <span class="badge">Invoices</span>
+              </div>
+              <div class="noteBody">Filter: Status=Open • Group: Shipper • Metric: Avg Days to Pay</div>
+              <div class="u-inline-0084">
+                <button class="linkBtn">Open</button>
+                <button class="linkBtn">Duplicate</button>
+                <button class="linkBtn">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0050">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Scheduled Reports</div>
+              <div class="cardSub">Automated exports to email/S3/Drive (future) + audit trail.</div>
+            </div>
+            <button class="linkBtn" id="newScheduleBtn">+ Schedule</button>
+          </div>
+
+          <div class="tableWrap u-inline-0010">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Frequency</th>
+                  <th>Format</th>
+                  <th>Recipients</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleTableBody">
+                <tr>
+                  <td><strong>Weekly Margin Pack</strong></td>
+                  <td>Weekly</td>
+                  <td>PDF</td>
+                  <td>ops@…</td>
+                  <td><span class="badge">Active</span></td>
+                  <td>
+                    <button class="linkBtn">Edit</button>
+                    <button class="linkBtn">Pause</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Daily Exceptions</strong></td>
+                  <td>Daily</td>
+                  <td>CSV</td>
+                  <td>team@…</td>
+                  <td><span class="badge">Active</span></td>
+                  <td>
+                    <button class="linkBtn">Edit</button>
+                    <button class="linkBtn">Pause</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Drilldown Table -->
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Report Results</div>
+              <div class="cardSub">Drill into rows and open the related object (load, invoice, claim, etc.).</div>
+            </div>
+            <div class="u-inline-0074">
+              <button class="linkBtn" id="drillBtn">Drill Down</button>
+              <button class="linkBtn" id="compareBtn">Compare</button>
+              <button class="linkBtn" id="exportResultsBtn">Export Results</button>
+            </div>
+          </div>
+
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Group</th>
+                  <th>Count</th>
+                  <th>Revenue</th>
+                  <th>Cost</th>
+                  <th>Margin</th>
+                  <th>Margin %</th>
+                  <th>OTD</th>
+                  <th>Exceptions</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="resultsTableBody">
+                <tr>
+                  <td><strong>CHI → ATL</strong><div class="tmuted">Lane</div></td>
+                  <td>14</td>
+                  <td><strong>$32,400</strong></td>
+                  <td>$27,050</td>
+                  <td><strong>$5,350</strong></td>
+                  <td>16.5%</td>
+                  <td>93%</td>
+                  <td>1</td>
+                  <td><button class="linkBtn">Open</button></td>
+                </tr>
+                <tr>
+                  <td><strong>IND → DFW</strong><div class="tmuted">Lane</div></td>
+                  <td>9</td>
+                  <td><strong>$21,110</strong></td>
+                  <td>$17,920</td>
+                  <td><strong>$3,190</strong></td>
+                  <td>15.1%</td>
+                  <td>89%</td>
+                  <td>2</td>
+                  <td><button class="linkBtn">Open</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Acme Logistics</strong><div class="tmuted">Shipper</div></td>
+                  <td>8</td>
+                  <td><strong>$18,540</strong></td>
+                  <td>$15,620</td>
+                  <td><strong>$2,920</strong></td>
+                  <td>15.8%</td>
+                  <td>95%</td>
+                  <td>0</td>
+                  <td><button class="linkBtn">Open</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- REPORT BUILDER MODAL -->
+<div class="modal hidden" id="reportBuilderModal">
+  <div class="modalBackdrop" data-close="true"></div>
+
+  <div class="modalCard u-inline-0110">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Report Builder</div>
+        <div class="tmuted u-inline-0023">Advanced builder: columns, metrics, pivots, computed fields, drilldowns.</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+      <!-- Dataset + Range -->
+      <select class="search u-inline-0048">
+        <option>Dataset: Loads</option>
+        <option>Dataset: Invoices (A/R)</option>
+        <option>Dataset: Payables (A/P)</option>
+        <option>Dataset: Commissions</option>
+        <option>Dataset: Tracking</option>
+        <option>Dataset: Claims</option>
+        <option>Dataset: Compliance</option>
+        <option>Dataset: Public Requests</option>
+        <option>Dataset: Shippers</option>
+        <option>Dataset: Carriers</option>
+      </select>
+
+      <select class="search u-inline-0048">
+        <option>Date Range: Last 30 Days</option>
+        <option>Last 7 Days</option>
+        <option>MTD</option>
+        <option>QTD</option>
+        <option>YTD</option>
+        <option>Custom</option>
+      </select>
+
+      <input class="search u-inline-0077" type="date">
+      <input class="search u-inline-0077" type="date">
+
+      <!-- Column Picker -->
+      <div class="card u-inline-0042">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle u-inline-0035">Columns</div>
+            <div class="cardSub">Pick what appears in the table export + drilldown.</div>
+          </div>
+          <span class="badge">Column Set</span>
+        </div>
+
+        <div class="grid u-inline-0058">
+          <label class="u-inline-0111"><input type="checkbox" checked> <span>Load #</span></label>
+          <label class="u-inline-0111"><input type="checkbox" checked> <span>Status</span></label>
+          <label class="u-inline-0111"><input type="checkbox" checked> <span>Lane</span></label>
+
+          <label class="u-inline-0111"><input type="checkbox" checked> <span>Shipper</span></label>
+          <label class="u-inline-0111"><input type="checkbox" checked> <span>Carrier</span></label>
+          <label class="u-inline-0111"><input type="checkbox"> <span>Equipment</span></label>
+
+          <label class="u-inline-0111"><input type="checkbox"> <span>Pickup Date</span></label>
+          <label class="u-inline-0111"><input type="checkbox"> <span>Delivery Date</span></label>
+          <label class="u-inline-0111"><input type="checkbox" checked> <span>Revenue</span></label>
+
+          <label class="u-inline-0111"><input type="checkbox" checked> <span>Cost</span></label>
+          <label class="u-inline-0111"><input type="checkbox" checked> <span>Margin</span></label>
+          <label class="u-inline-0111"><input type="checkbox"> <span>Margin %</span></label>
+        </div>
+
+        <div class="u-inline-0009">
+          <button class="linkBtn">Select All</button>
+          <button class="linkBtn">Clear</button>
+          <button class="linkBtn">Save Column Preset</button>
+        </div>
+      </div>
+
+      <!-- Metrics + Grouping -->
+      <div class="card u-inline-0042">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle u-inline-0035">Metrics & Grouping</div>
+            <div class="cardSub">Build aggregations, pivots, and leaderboard views.</div>
+          </div>
+          <span class="badge">Pivot Ready</span>
+        </div>
+
+        <div class="grid u-inline-0058">
+          <select class="search u-inline-0050">
+            <option>Group By: Lane</option>
+            <option>Group By: Shipper</option>
+            <option>Group By: Carrier</option>
+            <option>Group By: Agent</option>
+            <option>Group By: Equipment</option>
+            <option>Group By: Status</option>
+            <option>None</option>
+          </select>
+
+          <select class="search u-inline-0050">
+            <option>Metric: Margin</option>
+            <option>Revenue</option>
+            <option>Cost</option>
+            <option>Count</option>
+            <option>Margin %</option>
+            <option>On-Time %</option>
+            <option>Avg Days to Pay</option>
+            <option>Claims Rate</option>
+            <option>Carrier Falloff %</option>
+          </select>
+
+          <select class="search u-inline-0050">
+            <option>Pivot: Off</option>
+            <option>Pivot: Monthly</option>
+            <option>Pivot: Weekly</option>
+            <option>Pivot: Status</option>
+          </select>
+
+          <select class="search u-inline-0050">
+            <option>Sort: Metric Desc</option>
+            <option>Metric Asc</option>
+            <option>Name Asc</option>
+            <option>Name Desc</option>
+          </select>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="grid u-inline-0064">
+          <input class="search u-inline-0048" placeholder="Computed Field Name (ex: RPM)">
+          <input class="search u-inline-0046" placeholder="Formula (ex: revenue / miles)">
+          <div class="u-inline-0066">
+            <button class="linkBtn">Add Computed Field</button>
+            <button class="linkBtn">Validate Formula</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters Builder -->
+      <div class="card u-inline-0051">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle u-inline-0035">Filters</div>
+            <div class="cardSub">Add rule groups (AND/OR), numeric ranges, contains, and null checks.</div>
+          </div>
+          <button class="linkBtn">+ Add Filter</button>
+        </div>
+
+        <div class="grid u-inline-0058">
+          <select class="search u-inline-0038">
+            <option>Field: Status</option>
+            <option>Carrier</option>
+            <option>Shipper</option>
+            <option>Lane</option>
+            <option>Equipment</option>
+            <option>Revenue</option>
+            <option>Margin</option>
+            <option>Created At</option>
+          </select>
+          <select class="search u-inline-0038">
+            <option>Operator: Equals</option>
+            <option>Contains</option>
+            <option>In</option>
+            <option>Not In</option>
+            <option>Greater Than</option>
+            <option>Less Than</option>
+            <option>Between</option>
+            <option>Is Empty</option>
+            <option>Is Not Empty</option>
+          </select>
+          <input class="search u-inline-0050" placeholder="Value (ex: DELIVERED)">
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="u-inline-0008">
+          <button class="linkBtn">Add AND Group</button>
+          <button class="linkBtn">Add OR Group</button>
+          <button class="linkBtn">Clear Filters</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="primaryBtn" id="rbRunBtn">Run</button>
+      <button class="linkBtn" id="rbSaveBtn">Save</button>
+      <button class="linkBtn" id="rbSaveAsBtn">Save As…</button>
+      <button class="linkBtn" id="rbPinBtn">Pin to Dashboard</button>
+      <button class="linkBtn" data-close="true">Close</button>
+    </div>
+
+    <div class="tmuted u-inline-0127">
+      Next: wire this to Firestore saved report templates + permission sets.
+    </div>
+  </div>
+</div>
+
+
+<!-- SCHEDULE MODAL -->
+<div class="modal hidden" id="scheduleModal">
+  <div class="modalBackdrop" data-close="true"></div>
+
+  <div class="modalCard u-inline-0113">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Schedule Report</div>
+        <div class="tmuted u-inline-0023">Auto-run reports and send exports to recipients with audit logging.</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+      <input class="search u-inline-0050" id="sch_name" placeholder="Schedule Name (ex: Weekly Margin Pack)">
+      <select class="search u-inline-0038" id="sch_frequency">
+        <option>Frequency: Weekly</option>
+        <option>Daily</option>
+        <option>Monthly</option>
+        <option>Custom</option>
+      </select>
+      <input class="search u-inline-0038" id="sch_time" type="time">
+
+      <select class="search u-inline-0038" id="sch_day">
+        <option>Day: Monday</option>
+        <option>Tuesday</option>
+        <option>Wednesday</option>
+        <option>Thursday</option>
+        <option>Friday</option>
+        <option>Saturday</option>
+        <option>Sunday</option>
+      </select>
+      <select class="search u-inline-0038" id="sch_timezone">
+        <option>Timezone: America/Chicago</option>
+        <option>UTC</option>
+      </select>
+      <select class="search u-inline-0038" id="sch_format">
+        <option>Format: PDF</option>
+        <option>CSV</option>
+        <option>Excel</option>
+      </select>
+      <select class="search u-inline-0038" id="sch_delivery">
+        <option>Delivery: Email</option>
+        <option>Webhook (future)</option>
+        <option>Drive (future)</option>
+      </select>
+
+      <input class="search u-inline-0020" id="sch_recipients" placeholder="Recipients (comma separated)">
+
+      <div class="card u-inline-0051">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle u-inline-0035">Permissions & Audit</div>
+            <div class="cardSub">Control who can edit schedules and track all runs.</div>
+          </div>
+          <span class="badge">Governed</span>
+        </div>
+
+        <div class="grid u-inline-0058">
+          <select class="search u-inline-0048" id="sch_visibility">
+            <option>Visibility: Internal</option>
+            <option>Finance Team</option>
+            <option>Ops Team</option>
+            <option>Executives</option>
+          </select>
+          <select class="search u-inline-0048" id="sch_editorRole">
+            <option>Editor Role: Admin</option>
+            <option>Ops Lead</option>
+            <option>Finance Lead</option>
+          </select>
+          <select class="search u-inline-0048" id="sch_status">
+            <option>Status: Active</option>
+            <option>Paused</option>
+          </select>
+
+          <textarea class="modalInput" id="sch_notes" rows="3" placeholder="Notes / SLA / escalation rules (optional)…"></textarea>
+        </div>
+      </div>
+
+      <div class="card u-inline-0051">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle u-inline-0035">Run History (Preview)</div>
+            <div class="cardSub">Last executions will appear here once wired to Firestore.</div>
+          </div>
+          <span class="badge">Audit</span>
+        </div>
+
+        <div class="tableWrap u-inline-0010">
+          <table>
+            <thead>
+              <tr>
+                <th>Run</th>
+                <th>When</th>
+                <th>Result</th>
+                <th>Rows</th>
+                <th>Export</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="schHistoryBody">
+              <tr>
+                <td>#12</td>
+                <td>Jan 25 • 09:00</td>
+                <td><span class="badge">Success</span></td>
+                <td>310</td>
+                <td>Weekly_Margin_Pack.pdf</td>
+                <td><button class="linkBtn">Open</button></td>
+              </tr>
+              <tr>
+                <td>#11</td>
+                <td>Jan 18 • 09:00</td>
+                <td><span class="badge">Success</span></td>
+                <td>298</td>
+                <td>Weekly_Margin_Pack.pdf</td>
+                <td><button class="linkBtn">Open</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="primaryBtn" id="schSaveBtn">Save Schedule</button>
+      <button class="linkBtn" id="schRunNowBtn">Run Now</button>
+      <button class="linkBtn" id="schPauseBtn">Pause</button>
+      <button class="linkBtn" data-close="true">Close</button>
+    </div>
+
+    <div class="tmuted u-inline-0127">
+      Next: wiring + cron runner (server) + export pipeline.
+    </div>
+  </div>
+</div>
+
+
+<div class="toastWrap" id="toastWrap"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script src="reports.js"></script>
+</body>
+</html>
+
+

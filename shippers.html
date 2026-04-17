@@ -1,0 +1,393 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brokerage OS — Shippers</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="global-shell.css" />
+<script type="module" src="global-auth.js"></script>
+<script type="module" src="global-nav.js"></script>
+  <link rel="stylesheet" href="broker-dashboard.css" />
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body data-page="shippers">
+  <div class="app" id="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brandMark">J&B</div>
+        <div class="brandText">
+          <div class="brandTitle">Brokerage OS</div>
+          <div class="brandSub">Enterprise Freight Platform</div>
+        </div>
+      </div>
+
+      <div class="sideSection">
+        <div class="sideLabel">Operations</div>
+        <nav class="nav" id="nav">
+          <a class="navItem" href="broker-dashboard.html"><span class="navIcon">📊</span><span>Dashboard</span></a>
+          <a class="navItem" href="loads.html"><span class="navIcon">🚚</span><span>Loads</span></a>
+          <a class="navItem" href="tracking.html"><span class="navIcon">🛰️</span><span>Tracking</span></a>
+          <a class="navItem" href="documents.html"><span class="navIcon">📁</span><span>Documents</span></a>
+          <a class="navItem active" href="shippers.html"><span class="navIcon">🏭</span><span>Shippers</span></a>
+          <a class="navItem" href="carriers.html"><span class="navIcon">🧾</span><span>Carriers</span></a>
+        </nav>
+      </div>
+
+      <div class="sideSection">
+        <div class="sideLabel">Finance</div>
+        <nav class="nav">
+          <a class="navItem" href="invoices.html"><span class="navIcon">💳</span><span>Invoices (A/R)</span></a>
+          <a class="navItem" href="payables.html"><span class="navIcon">🏦</span><span>Carrier Payables (A/P)</span></a>
+          <a class="navItem" href="commissions.html"><span class="navIcon">🧮</span><span>Agent Commissions</span></a>
+        </nav>
+      </div>
+
+      <div class="sideSection">
+        <div class="sideLabel">Governance</div>
+        <nav class="nav">
+          <a class="navItem" href="compliance.html"><span class="navIcon">✅</span><span>Compliance</span></a>
+          <a class="navItem" href="claims.html"><span class="navIcon">⚠️</span><span>Claims</span></a>
+          <a class="navItem" href="reports.html"><span class="navIcon">📈</span><span>Reports</span></a>
+          <a class="navItem" href="admin.html"><span class="navIcon">🛠️</span><span>Admin</span></a>
+        </nav>
+      </div>
+
+      <div class="sideFooter">
+        <div class="userCard">
+          <div class="avatar" id="userAvatar">JB</div>
+          <div class="userMeta">
+            <div class="userName" id="userName">J&B Ops</div>
+            <div class="userRole" id="userRole">Broker Admin</div>
+          </div>
+          <button class="ghost" id="logoutBtn" title="Logout">⎋</button>
+        </div>
+        <button class="collapseBtn" id="collapseBtn">Collapse</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="iconBtn mobileOnly" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+
+        <div class="topLeft">
+          <div class="pageTitle" id="pageTitle">Shippers</div>
+          <div class="crumbs" id="crumbs">CRM • Credit • Contacts • Lanes • Notes</div>
+        </div>
+
+        <div class="topRight">
+          <div class="pill" id="tenantPill">Tenant: J&B Investments</div>
+          <div class="pill subtle" id="timePill">Local: <span id="localTime">--</span></div>
+
+          <div class="searchWrap">
+            <input class="search" id="globalSearch" placeholder="Search shippers, contacts, lanes…" />
+            <div class="kbd">Ctrl K</div>
+          </div>
+
+          <button class="primaryBtn" id="newShipperBtn">+ New Shipper</button>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <section class="content">
+        <div class="grid">
+
+          <!-- Filters + KPIs -->
+          <div class="card u-inline-0020">
+            <div class="cardHead">
+              <div>
+                <div class="cardTitle">Shipper CRM Console</div>
+                <div class="cardSub">Track contracts, credit terms, contacts, lanes, volume, and risk.</div>
+              </div>
+              <div class="u-inline-0018">
+                <span class="badge" id="countBadge">0 Shippers</span>
+                <button class="linkBtn" id="resetBtn">Reset</button>
+              </div>
+            </div>
+
+            <div class="grid u-inline-0021">
+              <input class="search u-inline-0048" id="q" placeholder="Search: shipper, contact, email, phone, lane, ref">
+              <select class="search u-inline-0077" id="tier">
+                <option value="">All Tiers</option>
+                <option value="A">A (Top)</option>
+                <option value="B">B (Standard)</option>
+                <option value="C">C (Low)</option>
+                <option value="PROSPECT">Prospect</option>
+              </select>
+
+              <select class="search u-inline-0077" id="terms">
+                <option value="">All Terms</option>
+                <option value="DUE_ON_RECEIPT">Due on Receipt</option>
+                <option value="NET_7">Net 7</option>
+                <option value="NET_15">Net 15</option>
+                <option value="NET_30">Net 30</option>
+                <option value="NET_45">Net 45</option>
+              </select>
+
+              <select class="search u-inline-0077" id="risk">
+                <option value="">All Risk</option>
+                <option value="LOW">LOW</option>
+                <option value="MED">MED</option>
+                <option value="HIGH">HIGH</option>
+              </select>
+
+              <select class="search u-inline-0077" id="sort">
+                <option value="volume_desc">Sort: Volume (High)</option>
+                <option value="profit_desc">Sort: Profit (High)</option>
+                <option value="name_asc">Sort: Name (A–Z)</option>
+                <option value="ar_desc">Sort: A/R (High)</option>
+                <option value="recent_desc">Sort: Updated (Recent)</option>
+              </select>
+            </div>
+
+            <div class="grid u-inline-0025">
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">Active Shippers</div>
+                <div class="u-inline-0024" id="kpiActive">0</div>
+                <div class="tmuted u-inline-0023">Not prospects</div>
+              </div>
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">Total Open A/R</div>
+                <div class="u-inline-0024" id="kpiAR">$0</div>
+                <div class="tmuted u-inline-0023">Outstanding invoices</div>
+              </div>
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">30d Profit</div>
+                <div class="u-inline-0024" id="kpiProfit">$0</div>
+                <div class="tmuted u-inline-0023">Gross profit</div>
+              </div>
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">High Risk</div>
+                <div class="u-inline-0024" id="kpiRisk">0</div>
+                <div class="tmuted u-inline-0023">Payment/service issues</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- List -->
+          <div class="card u-inline-0040">
+            <div class="cardHead">
+              <div>
+                <div class="cardTitle">Shippers</div>
+                <div class="cardSub">Click a shipper to open the profile panel.</div>
+              </div>
+              <div class="u-inline-0018">
+                <span class="badge" id="rowsBadge">0 Results</span>
+              </div>
+            </div>
+
+            <div class="tableWrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Shipper</th>
+                    <th>Tier</th>
+                    <th>Terms</th>
+                    <th>Open A/R</th>
+                    <th>30d Volume</th>
+                    <th>30d Profit</th>
+                    <th>Risk</th>
+                    <th>Updated</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Profile Panel -->
+          <div class="card u-inline-0044">
+            <div class="cardHead">
+              <div>
+                <div class="cardTitle">Shipper Profile</div>
+                <div class="cardSub">Contacts + lanes + notes + credit terms</div>
+              </div>
+              <div class="u-inline-0094">
+                <button class="linkBtn" id="editBtn" disabled>Edit</button>
+                <button class="primaryBtn" id="openDrawerBtn" disabled>Open</button>
+              </div>
+            </div>
+
+            <div id="profileEmpty" class="tmuted u-inline-0095">
+              Select a shipper on the left to view details.
+            </div>
+
+            <div id="profile" class="hidden">
+              <div class="profileHeader">
+                <div class="avatarLg" id="pAvatar">S</div>
+                <div>
+                  <div class="profileName" id="pName">—</div>
+                  <div class="profileMeta" id="pMeta">—</div>
+                </div>
+              </div>
+
+              <div class="profileGrid u-inline-0141">
+                <div class="profileItem">
+                  <div class="tmuted">Tier</div>
+                  <div id="pTier">—</div>
+                </div>
+                <div class="profileItem">
+                  <div class="tmuted">Terms</div>
+                  <div id="pTerms">—</div>
+                </div>
+                <div class="profileItem">
+                  <div class="tmuted">Billing Email</div>
+                  <div id="pBilling">—</div>
+                </div>
+                <div class="profileItem">
+                  <div class="tmuted">Open A/R</div>
+                  <div id="pAR">—</div>
+                </div>
+                <div class="profileItem">
+                  <div class="tmuted">Top Lanes</div>
+                  <div id="pLanes">—</div>
+                </div>
+                <div class="profileItem">
+                  <div class="tmuted">Risk</div>
+                  <div><span class="badge" id="pRisk">—</span></div>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="stack">
+                <div class="stackHead">
+                  <div class="stackTitle">Contacts</div>
+                  <button class="linkBtn" id="addContactBtn">+ Add</button>
+                </div>
+                <div id="pContacts" class="noteList"></div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="stack">
+                <div class="stackHead">
+                  <div class="stackTitle">Notes</div>
+                  <button class="linkBtn" id="addNoteBtn">+ Add Note</button>
+                </div>
+                <div id="pNotes" class="noteList"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- New Shipper Modal -->
+  <div class="modal hidden" id="newShipperModal">
+    <div class="modalBackdrop" data-close="true"></div>
+    <div class="modalCard">
+      <div class="modalHead">
+        <div class="modalTitle">Add Shipper</div>
+        <button class="iconBtn" data-close="true">✕</button>
+      </div>
+
+      <div class="grid u-inline-0025">
+        <input class="search u-inline-0046" id="ns_name" placeholder="Shipper Name">
+        <select class="search u-inline-0048" id="ns_tier">
+          <option value="PROSPECT">Prospect</option>
+          <option value="C">C (Low)</option>
+          <option value="B">B (Standard)</option>
+          <option value="A">A (Top)</option>
+        </select>
+
+        <select class="search u-inline-0050" id="ns_terms">
+          <option value="NET_30">Net 30</option>
+          <option value="NET_15">Net 15</option>
+          <option value="NET_7">Net 7</option>
+          <option value="DUE_ON_RECEIPT">Due on Receipt</option>
+          <option value="NET_45">Net 45</option>
+        </select>
+
+        <select class="search u-inline-0050" id="ns_risk">
+          <option value="LOW">LOW</option>
+          <option value="MED">MED</option>
+          <option value="HIGH">HIGH</option>
+        </select>
+
+        <input class="search u-inline-0050" id="ns_billing" placeholder="Billing Email">
+        <input class="search u-inline-0050" id="ns_ref" placeholder="Customer/Reference ID (optional)">
+        <input class="search u-inline-0020" id="ns_lanes" placeholder="Main lanes (comma separated)">
+      </div>
+
+      <div class="u-inline-0096">
+        <button class="primaryBtn" id="saveShipperBtn">Save Shipper</button>
+        <button class="linkBtn" data-close="true">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Contact Modal -->
+  <div class="modal hidden" id="contactModal">
+    <div class="modalBackdrop" data-close="true"></div>
+    <div class="modalCard">
+      <div class="modalHead">
+        <div class="modalTitle">Add Contact</div>
+        <button class="iconBtn" data-close="true">✕</button>
+      </div>
+
+      <div class="grid u-inline-0025">
+        <input class="search u-inline-0050" id="c_name" placeholder="Full Name">
+        <input class="search u-inline-0050" id="c_role" placeholder="Role/Title">
+        <input class="search u-inline-0050" id="c_email" placeholder="Email">
+        <input class="search u-inline-0050" id="c_phone" placeholder="Phone">
+      </div>
+
+      <div class="u-inline-0096">
+        <button class="primaryBtn" id="saveContactBtn">Save Contact</button>
+        <button class="linkBtn" data-close="true">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Note Modal -->
+  <div class="modal hidden" id="noteModal">
+    <div class="modalBackdrop" data-close="true"></div>
+    <div class="modalCard">
+      <div class="modalHead">
+        <div class="modalTitle">Add Note</div>
+        <button class="iconBtn" data-close="true">✕</button>
+      </div>
+
+      <textarea class="modalInput" id="noteText" rows="5" placeholder="Type note..."></textarea>
+
+      <div class="u-inline-0096">
+        <button class="primaryBtn" id="saveNoteBtn">Save Note</button>
+        <button class="linkBtn" data-close="true">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer -->
+  <div class="modal hidden" id="drawer">
+    <div class="modalBackdrop" data-close="true"></div>
+    <div class="modalCard u-inline-0097">
+      <div class="modalHead">
+        <div class="modalTitle" id="drawerTitle">Shipper</div>
+        <button class="iconBtn" data-close="true">✕</button>
+      </div>
+      <div class="u-inline-0001" id="drawerContent"></div>
+    </div>
+  </div>
+
+  <div class="toastWrap" id="toastWrap"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="shippers.js"></script>
+</body>
+</html>
+
+

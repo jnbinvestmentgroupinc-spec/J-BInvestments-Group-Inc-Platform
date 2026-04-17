@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Startup Setup Application | J&B Investments Group Inc</title>
+  <meta name="description" content="Apply for J&B Carrier or Broker startup setup services." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="universal-ui.css" />
+  <link rel="stylesheet" href="sales.css" />
+  <link rel="stylesheet" href="startup-setup-application.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span class="badge">Startup Setup Application</span>
+        <span class="muted">Carrier and Broker Launch Services</span>
+      </div>
+      <div class="topbar-right">
+        <a href="sales.html#startup-packages" class="topbar-link">Back to Products</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="Index.html" aria-label="J&B Investments Group Inc Home">
+        <div class="brand-mark" aria-hidden="true">J&amp;B</div>
+        <div class="brand-text">
+          <div class="brand-name">J&amp;B Investments Group Inc</div>
+          <div class="brand-tag">Startup Setup Intake Portal</div>
+        </div>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="Index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="sales.html" class="nav-cta">Products</a>
+        <a href="marketplace.html">Marketplace</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="section startup-shell">
+    <div class="container startup-grid">
+      <aside class="card startup-card">
+        <span class="startup-kicker">Done-For-You Setup</span>
+        <h1 id="offerTitle">Startup Setup Application</h1>
+        <p class="muted" id="offerDescription">
+          Complete this intake so our team can scope your startup setup package and move you into onboarding.
+        </p>
+
+        <ul class="startup-list" id="offerChecklist">
+          <li>Business launch planning and startup sequence</li>
+          <li>Authority and compliance setup guidance</li>
+          <li>Portal onboarding and workflow implementation</li>
+          <li>Owner review and approval pipeline</li>
+        </ul>
+      </aside>
+
+      <article class="card startup-card">
+        <h2>Application Form</h2>
+        <p class="muted">Submit this once. Your request will be saved for owner/admin review.</p>
+
+        <form id="startupSetupForm" class="startup-form">
+          <div class="row">
+            <label>
+              Package Type
+              <select id="packageType" required>
+                <option value="CARRIER_STARTUP_SETUP">Carrier Startup Setup</option>
+                <option value="BROKER_STARTUP_SETUP">Broker Startup Setup</option>
+              </select>
+            </label>
+            <label>
+              Preferred Start Date
+              <input id="preferredStartDate" type="date" required />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              Legal Company Name
+              <input id="companyName" type="text" required />
+            </label>
+            <label>
+              DBA Name
+              <input id="dbaName" type="text" />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              Contact Full Name
+              <input id="contactName" type="text" required />
+            </label>
+            <label>
+              Contact Title
+              <input id="contactTitle" type="text" placeholder="Owner, Operations Manager, etc." />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              Contact Email
+              <input id="email" type="email" required />
+            </label>
+            <label>
+              Contact Phone
+              <input id="phone" type="tel" required />
+            </label>
+          </div>
+
+          <div class="row row-3">
+            <label>
+              City
+              <input id="city" type="text" required />
+            </label>
+            <label>
+              State
+              <select id="state" required>
+                <option value="">Select</option>
+              </select>
+            </label>
+            <label>
+              ZIP
+              <input id="zip" type="text" required />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              Company Website
+              <input id="website" type="text" placeholder="https://example.com" />
+            </label>
+            <label>
+              Current Business Stage
+              <select id="businessStage" required>
+                <option value="">Select</option>
+                <option value="just_starting">Just Starting</option>
+                <option value="forming_entity">Forming Entity</option>
+                <option value="authority_pending">Authority Pending</option>
+                <option value="operating_needs_structure">Operating but Needs Structure</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              USDOT Number
+              <input id="usdotNumber" type="text" />
+            </label>
+            <label>
+              MC Number
+              <input id="mcNumber" type="text" />
+            </label>
+          </div>
+
+          <div class="startup-check-wrap">
+            <strong>Services Needed</strong>
+            <div class="startup-check-grid">
+              <label><input type="checkbox" id="needAuthoritySetup" /> Authority Setup Guidance</label>
+              <label><input type="checkbox" id="needComplianceDocs" /> Compliance Document Setup</label>
+              <label><input type="checkbox" id="needInsuranceGuidance" /> Insurance Readiness Guidance</label>
+              <label><input type="checkbox" id="needPortalSetup" /> Platform/Portal Setup</label>
+              <label><input type="checkbox" id="needDispatchWorkflow" /> Dispatch Workflow Setup</label>
+              <label><input type="checkbox" id="needSalesProcess" /> Sales and Outreach Process</label>
+            </div>
+          </div>
+
+          <div class="row">
+            <label>
+              Optional Business Doc Upload
+              <input id="businessDoc" type="file" accept=".pdf,image/*" />
+            </label>
+            <label>
+              Optional Authority Doc Upload
+              <input id="authorityDoc" type="file" accept=".pdf,image/*" />
+            </label>
+          </div>
+
+          <label class="full">
+            Business Goals / Notes
+            <textarea id="notes" rows="4" placeholder="Tell us your launch goals, timeline, and biggest setup challenges."></textarea>
+          </label>
+
+          <label class="full">
+            <input id="agreeConsent" type="checkbox" required />
+            I confirm the submitted information is accurate and I want J&amp;B Investments Group Inc to contact me about startup setup services.
+          </label>
+
+          <div class="startup-actions">
+            <button type="submit" class="btn primary" id="submitBtn">Submit Application</button>
+            <a href="sales.html#startup-packages" class="btn ghost">Cancel</a>
+          </div>
+        </form>
+
+        <div id="formStatus" class="startup-status">Ready to submit.</div>
+      </article>
+    </div>
+  </section>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+  <script type="module" src="startup-setup-application.js"></script>
+</body>
+</html>

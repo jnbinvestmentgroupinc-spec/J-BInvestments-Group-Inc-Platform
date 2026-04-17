@@ -1,0 +1,242 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rentals | J&B Investments Group Inc</title>
+  <meta name="description" content="Rental requests by J&B Investments Group Inc — vehicle, equipment, and future property rentals." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body>
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span class="badge">Corporation</span>
+        <span class="muted">Trucking Authority • Rentals</span>
+      </div>
+      <div class="topbar-right">
+        <a href="index.html#contact" class="topbar-link">Request a Quote</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Nav -->
+  <header class="header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="J&B Investments Group Inc Home">
+        <div class="brand-mark" aria-hidden="true">J&B</div>
+        <div class="brand-text">
+          <div class="brand-name">J&amp;B Investments Group Inc</div>
+          <div class="brand-tag">Trucking Authority • Rentals</div>
+        </div>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="rentals.html" class="nav-cta">Rentals</a>
+        <a href="index.html#trucking">Logistics</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <h1>Rentals — simple requests, fast follow-up.</h1>
+        <p class="lead">
+          We’re expanding rentals under J&amp;B Investments Group Inc. Submit your request and we’ll confirm
+          availability, pricing, and next steps.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="#request">Request a Rental</a>
+          <a class="btn ghost" href="#categories">View Categories</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <div class="metric-num">Daily</div>
+            <div class="metric-label">Short-term</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">Weekly</div>
+            <div class="metric-label">Flexible</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">Business</div>
+            <div class="metric-label">Friendly</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card" role="region" aria-label="Rental Snapshot">
+        <h2>Rental Snapshot</h2>
+        <p class="muted">What this page does:</p>
+        <ul class="checklist">
+          <li>Collects rental dates + location</li>
+          <li>Captures rental type and details</li>
+          <li>Generates a ready-to-send email draft</li>
+        </ul>
+        <a class="btn ghost" href="#request">Start Request</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-head">
+        <h2>Rental Categories</h2>
+        <p class="muted">Start with request-based rentals now — add inventory and pricing later.</p>
+      </div>
+
+      <div class="grid cards">
+        <article class="card">
+          <h3>Vehicle Rentals</h3>
+          <p class="muted">Cars/SUVs/vans (availability-based). Great for business travel or temporary needs.</p>
+          <div class="tag-row">
+            <span class="tag">Daily</span>
+            <span class="tag">Weekly</span>
+            <span class="tag">Business</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Equipment Rentals</h3>
+          <p class="muted">Optional category if you plan to rent tools, trailers, or small equipment.</p>
+          <div class="tag-row">
+            <span class="tag">Coming Soon</span>
+            <span class="tag">Flexible</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Property Rentals</h3>
+          <p class="muted">Optional category for future expansion into housing/short stays.</p>
+          <div class="tag-row">
+            <span class="tag">Future</span>
+            <span class="tag">Managed</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rental Request -->
+  <section class="section alt" id="request">
+    <div class="container two-col">
+      <div>
+        <h2>Rental Request</h2>
+        <p class="muted">
+          Fill this out and we’ll confirm availability + pricing. If you don’t know something yet, just put “TBD”.
+        </p>
+
+        <div class="mini-grid">
+          <div class="mini">
+            <div class="mini-title">Fast response</div>
+            <div class="mini-body muted">We follow up quickly with pricing and availability.</div>
+          </div>
+          <div class="mini">
+            <div class="mini-title">Clear details</div>
+            <div class="mini-body muted">The more info you add, the faster we can approve the request.</div>
+          </div>
+          <div class="mini">
+            <div class="mini-title">Business-ready</div>
+            <div class="mini-body muted">Perfect for companies needing short-term rentals.</div>
+          </div>
+          <div class="mini">
+            <div class="mini-title">Expanding lineup</div>
+            <div class="mini-body muted">We’re actively growing this section under the corporation.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Generate Booking Email</h3>
+        <p class="muted">This creates a copyable email draft you can send instantly.</p>
+
+        <form id="rentalForm" class="form">
+          <label>
+            Rental Type
+            <select id="rentalType" required>
+              <option value="" selected disabled>Select rental type</option>
+              <option value="Vehicle Rental">Vehicle Rental</option>
+              <option value="Equipment Rental">Equipment Rental</option>
+              <option value="Property Rental">Property Rental</option>
+            </select>
+          </label>
+
+          <div class="row">
+            <label>
+              Start Date
+              <input id="startDate" type="date" required />
+            </label>
+            <label>
+              End Date
+              <input id="endDate" type="date" required />
+            </label>
+          </div>
+
+          <label>
+            City/State
+            <input id="rentalLocation" type="text" placeholder="Indianapolis, IN" required />
+          </label>
+
+          <label>
+            Contact (email/phone)
+            <input id="rentalContact" type="text" placeholder="email@domain.com or (###) ###-####" required />
+          </label>
+
+          <label>
+            Details (vehicle type, passengers, mileage needs, delivery, etc.)
+            <textarea id="rentalDetails" rows="4" placeholder="Example: SUV, airport pickup, 300 miles total, need child seat"></textarea>
+          </label>
+
+          <button class="btn primary" type="submit">Generate Booking Email</button>
+
+          <div class="output" id="rentalOutput" hidden>
+            <div class="output-head">
+              <strong>Email Draft</strong>
+              <button class="btn small" type="button" id="copyRentalBtn">Copy</button>
+            </div>
+            <pre id="rentalText"></pre>
+          </div>
+
+          <p class="tiny muted">
+            Tip: Later we can switch this from email drafts to a real booking pipeline (database + admin dashboard).
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div class="brand-name">J&amp;B Investments Group Inc</div>
+        <div class="muted">Trucking Authority • Rentals</div>
+      </div>
+      <div class="footer-right">
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
+

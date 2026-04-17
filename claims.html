@@ -1,0 +1,596 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Brokerage OS — Claims</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="global-shell.css" />
+<script type="module" src="global-auth.js"></script>
+<script type="module" src="global-nav.js"></script>
+  <link rel="stylesheet" href="broker-dashboard.css"/>
+  <link rel="stylesheet" href="claims.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body data-page="claims">
+<div class="app" id="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brandMark">J&B</div>
+      <div class="brandText">
+        <div class="brandTitle">Brokerage OS</div>
+        <div class="brandSub">Enterprise Freight Platform</div>
+      </div>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Operations</div>
+      <nav class="nav" id="nav">
+        <a class="navItem" href="broker-dashboard.html"><span class="navIcon">📊</span><span>Dashboard</span></a>
+        <a class="navItem" href="loads.html"><span class="navIcon">🚚</span><span>Loads</span></a>
+        <a class="navItem" href="tracking.html"><span class="navIcon">🛰️</span><span>Tracking</span></a>
+        <a class="navItem" href="documents.html"><span class="navIcon">📁</span><span>Documents</span></a>
+        <a class="navItem" href="shippers.html"><span class="navIcon">🏭</span><span>Shippers</span></a>
+        <a class="navItem" href="carriers.html"><span class="navIcon">🧾</span><span>Carriers</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Finance</div>
+      <nav class="nav">
+        <a class="navItem" href="invoices.html"><span class="navIcon">💳</span><span>Invoices (A/R)</span></a>
+        <a class="navItem" href="payables.html"><span class="navIcon">🏦</span><span>Carrier Payables (A/P)</span></a>
+        <a class="navItem" href="commissions.html"><span class="navIcon">🧮</span><span>Agent Commissions</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Governance</div>
+      <nav class="nav">
+        <a class="navItem" href="compliance.html"><span class="navIcon">✅</span><span>Compliance</span></a>
+        <a class="navItem active" href="claims.html"><span class="navIcon">⚠️</span><span>Claims</span></a>
+        <a class="navItem" href="reports.html"><span class="navIcon">📈</span><span>Reports</span></a>
+        <a class="navItem" href="admin.html"><span class="navIcon">🛠️</span><span>Admin</span></a>
+      </nav>
+    </div>
+
+    <div class="sideFooter">
+      <div class="userCard">
+        <div class="avatar" id="userAvatar">JB</div>
+        <div class="userMeta">
+          <div class="userName" id="userName">Loading...</div>
+          <div class="userRole" id="userRole">Broker User</div>
+        </div>
+        <button class="ghost" id="logoutBtn" title="Logout">⎋</button>
+      </div>
+      <button class="collapseBtn" id="collapseBtn">Collapse</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="iconBtn mobileOnly" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+
+      <div class="topLeft">
+        <div class="pageTitle" id="pageTitle">Claims</div>
+        <div class="crumbs" id="crumbs">Cargo Claims • OS&amp;D • Disputes • Chargebacks • Reserves • Evidence • Timelines</div>
+      </div>
+
+      <div class="topRight">
+        <div class="pill" id="tenantPill">Tenant: J&B Investments</div>
+        <div class="pill subtle" id="timePill">Local: <span id="localTime">--</span></div>
+
+        <div class="searchWrap u-inline-0037">
+          <input class="search" id="globalSearch" placeholder="Search claim #, load #, shipper, carrier, status…" />
+          <div class="kbd">Ctrl K</div>
+        </div>
+
+        <button class="linkBtn" id="exportBtn" type="button">Export</button>
+        <button class="primaryBtn" id="newClaimBtn" type="button">+ New Claim</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="grid">
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Claims Snapshot</div>
+              <div class="cardSub">Open cases, reserve exposure, aging, and recovery tracking.</div>
+            </div>
+            <div class="u-inline-0018">
+              <span class="badge">Live</span>
+              <button class="linkBtn" id="refreshBtn" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Open Claims</div>
+              <div class="u-inline-0024" id="kpiOpen">0</div>
+              <div class="tmuted u-inline-0023">Active casework</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Reserve Exposure</div>
+              <div class="u-inline-0024" id="kpiReserve">$0</div>
+              <div class="tmuted u-inline-0023">Total reserved</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Overdue Actions</div>
+              <div class="u-inline-0024" id="kpiOverdue">0</div>
+              <div class="tmuted u-inline-0023">Missing docs / follow-ups</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Recoveries</div>
+              <div class="u-inline-0024" id="kpiRecovery">$0</div>
+              <div class="tmuted u-inline-0023">Collected / credited</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Claims Filters</div>
+              <div class="cardSub">Filter across claim type, severity, carrier/shipper, and legal stage.</div>
+            </div>
+            <div class="u-inline-0074">
+              <span class="badge" id="resultsBadge">0 Results</span>
+              <button class="linkBtn" id="saveViewBtn" type="button">Save View</button>
+              <button class="linkBtn" id="resetBtn" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <input class="search u-inline-0038" id="f_claim" placeholder="Claim # / Load # / Invoice #">
+            <input class="search u-inline-0038" id="f_shipper" placeholder="Shipper / Customer">
+            <input class="search u-inline-0038" id="f_carrier" placeholder="Carrier">
+            <input class="search u-inline-0038" id="f_owner" placeholder="Owner / Adjuster">
+
+            <select class="search u-inline-0038" id="f_status">
+              <option value="">Status: Any</option>
+              <option>OPEN</option>
+              <option>INVESTIGATING</option>
+              <option>PENDING DOCS</option>
+              <option>NEGOTIATION</option>
+              <option>SUBROGATION</option>
+              <option>LITIGATION</option>
+              <option>SETTLED</option>
+              <option>DENIED</option>
+              <option>CLOSED</option>
+            </select>
+
+            <select class="search u-inline-0038" id="f_type">
+              <option value="">Type: Any</option>
+              <option>Cargo Damage</option>
+              <option>Shortage</option>
+              <option>OS&amp;D</option>
+              <option>Delay</option>
+              <option>Temp Abuse</option>
+              <option>Theft</option>
+              <option>Accident</option>
+              <option>Carrier Non-Performance</option>
+              <option>Chargeback / Deduction</option>
+            </select>
+
+            <select class="search u-inline-0038" id="f_severity">
+              <option value="">Severity: Any</option>
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+              <option>Critical</option>
+            </select>
+
+            <select class="search u-inline-0038" id="f_stage">
+              <option value="">Stage: Any</option>
+              <option>Pre-Claim</option>
+              <option>Filed</option>
+              <option>Carrier Response</option>
+              <option>Insurer Adjusting</option>
+              <option>Negotiation</option>
+              <option>Legal</option>
+              <option>Settlement</option>
+            </select>
+
+            <input class="search u-inline-0038" id="f_openStart" type="date">
+            <input class="search u-inline-0038" id="f_openEnd" type="date">
+            <input class="search u-inline-0038" id="f_min" placeholder="Min Reserve ($)">
+            <input class="search u-inline-0038" id="f_max" placeholder="Max Reserve ($)">
+
+            <div class="u-inline-0066">
+              <button class="linkBtn" id="quickOverdue" type="button">Quick: Overdue</button>
+              <button class="linkBtn" id="quickHighSeverity" type="button">Quick: High Severity</button>
+              <button class="linkBtn" id="quickPendingDocs" type="button">Quick: Pending Docs</button>
+              <button class="linkBtn" id="quickLitigation" type="button">Quick: Litigation</button>
+              <button class="linkBtn" id="quickThisMonth" type="button">Quick: This Month</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Claims Workspace</div>
+              <div class="cardSub">Bulk updates, reserves, evidence requests, and closure workflows.</div>
+            </div>
+
+            <div class="u-inline-0074">
+              <span class="badge" id="selectedBadge">Selected: 0</span>
+              <button class="linkBtn" id="bulkAssign" type="button">Bulk: Assign</button>
+              <button class="linkBtn" id="bulkReserve" type="button">Bulk: Set Reserve</button>
+              <button class="linkBtn" id="bulkRequestDocs" type="button">Bulk: Request Docs</button>
+              <button class="linkBtn" id="bulkClose" type="button">Bulk: Close</button>
+              <button class="linkBtn" id="bulkExport" type="button">Bulk: Export</button>
+            </div>
+          </div>
+
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><input type="checkbox" id="selectAllClaims"></th>
+                  <th>Claim</th>
+                  <th>Status</th>
+                  <th>Severity</th>
+                  <th>Type</th>
+                  <th>Load</th>
+                  <th>Invoice</th>
+                  <th>Shipper</th>
+                  <th>Carrier</th>
+                  <th>Filed</th>
+                  <th>Aging</th>
+                  <th>Reserve</th>
+                  <th>Recovery</th>
+                  <th>Stage</th>
+                  <th>Owner</th>
+                  <th>Last Activity</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="claimsTableBody">
+                <tr>
+                  <td colspan="17" class="tmuted u-inline-0047">Loading claims...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal hidden" id="claimDrawer">
+  <div class="modalBackdrop" data-close="true"></div>
+
+  <div class="modalCard u-inline-0105">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle" id="clmDrawerTitle">Claim</div>
+        <div class="tmuted u-inline-0023" id="clmDrawerSub">—</div>
+      </div>
+      <div class="u-inline-0018">
+        <span class="badge" id="clmDrawerStatus">OPEN</span>
+        <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+      </div>
+    </div>
+
+    <div class="u-inline-0106">
+      <button class="primaryBtn" id="drawerRequestDocsBtn" type="button">Request Docs</button>
+      <button class="linkBtn" id="drawerSetReserveBtn" type="button">Set Reserve</button>
+      <button class="linkBtn" id="drawerAssignOwnerBtn" type="button">Assign Owner</button>
+      <button class="linkBtn" id="drawerEscalateBtn" type="button">Escalate</button>
+      <button class="linkBtn" id="drawerDisputeBtn" type="button">Open Dispute</button>
+      <button class="linkBtn" id="drawerSendUpdateBtn" type="button">Send Update</button>
+      <button class="linkBtn" id="drawerSettledBtn" type="button">Mark Settled</button>
+      <button class="linkBtn" id="drawerCloseBtn" type="button">Close</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="u-inline-0107 claims-drawer-grid">
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Overview</div>
+            <div class="cardSub">Parties, claim summary, and current posture.</div>
+          </div>
+          <span class="badge" id="clmDrawerStageBadge">Stage: Filed</span>
+        </div>
+
+        <div class="profileGrid u-inline-0108" id="clmOverviewGrid"></div>
+
+        <div class="divider"></div>
+
+        <div class="profileGrid u-inline-0108" id="clmPartyGrid"></div>
+
+        <div class="divider"></div>
+
+        <textarea class="modalInput" id="clmSummaryText" rows="3" placeholder="Claim summary / allegations / what happened…"></textarea>
+
+        <div class="u-inline-0009">
+          <button class="primaryBtn" id="clmSaveSummaryBtn" type="button">Save Summary</button>
+          <button class="linkBtn" id="clmAddNoteBtn" type="button">Add Note</button>
+          <button class="linkBtn" id="clmGenerateDemandBtn" type="button">Generate Demand</button>
+        </div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Timeline</div>
+            <div class="cardSub">Key events.</div>
+          </div>
+          <button class="linkBtn" id="clmAddTimelineBtn" type="button">+ Add Event</button>
+        </div>
+        <div class="noteList u-inline-0010" id="clmTimelineBody"></div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Evidence</div>
+            <div class="cardSub">Photos, POD/BOL, invoices, inspection reports, emails.</div>
+          </div>
+          <button class="linkBtn" id="clmUploadEvidenceBtn" type="button">+ Upload</button>
+        </div>
+
+        <div class="tableWrap u-inline-0010">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Status</th>
+                <th>Filename</th>
+                <th>Source</th>
+                <th>Received</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="clmEvidenceBody"></tbody>
+          </table>
+        </div>
+
+        <div class="u-inline-0009">
+          <button class="primaryBtn" id="clmSendEvidenceRequestBtn" type="button">Send Evidence Request</button>
+          <button class="linkBtn" id="clmMarkEvidenceCompleteBtn" type="button">Mark Evidence Complete</button>
+          <button class="linkBtn" id="clmGenerateEvidencePacketBtn" type="button">Generate Evidence Packet</button>
+        </div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Reserves</div>
+            <div class="cardSub">Track exposure and reserve adjustments.</div>
+          </div>
+          <button class="linkBtn" id="clmAddReserveEntryBtn" type="button">+ Add Reserve Entry</button>
+        </div>
+
+        <div class="profileGrid u-inline-0109" id="clmReserveSummary"></div>
+
+        <div class="divider"></div>
+
+        <div class="tableWrap u-inline-0010">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Reason</th>
+                <th>Reserve</th>
+                <th>Owner</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="clmReserveBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Insurance</div>
+            <div class="cardSub">Carrier insurer, claim numbers, adjusters, and filings.</div>
+          </div>
+          <button class="linkBtn" id="clmAddInsurerBtn" type="button">+ Add Insurer</button>
+        </div>
+
+        <div class="profileGrid u-inline-0109" id="clmInsuranceGrid"></div>
+
+        <div class="divider"></div>
+        <div class="u-inline-0008">
+          <button class="primaryBtn" id="clmSendNoticeBtn" type="button">Send Notice to Insurer</button>
+          <button class="linkBtn" id="clmUploadClaimFormBtn" type="button">Upload Claim Form</button>
+          <button class="linkBtn" id="clmSetFollowupBtn" type="button">Set Follow-Up</button>
+        </div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Comms</div>
+            <div class="cardSub">Every email/call update logged for audit and escalation.</div>
+          </div>
+          <button class="linkBtn" id="clmAddCommsBtn" type="button">+ Log Entry</button>
+        </div>
+
+        <div class="noteList u-inline-0010" id="clmCommsBody"></div>
+
+        <div class="divider"></div>
+        <textarea class="modalInput" id="clmCommsText" rows="3" placeholder="Add comms note…"></textarea>
+        <div class="u-inline-0009">
+          <button class="primaryBtn" id="clmSaveCommsBtn" type="button">Save Log</button>
+          <button class="linkBtn" id="clmSendUpdateEmailBtn" type="button">Send Update Email</button>
+        </div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Tasks</div>
+            <div class="cardSub">Follow-ups, deadlines, and legal escalation with SLAs.</div>
+          </div>
+          <button class="linkBtn" id="clmCreateTaskBtn" type="button">+ New Task</button>
+        </div>
+
+        <div class="tableWrap u-inline-0010">
+          <table>
+            <thead>
+              <tr>
+                <th>Task</th>
+                <th>Priority</th>
+                <th>Due</th>
+                <th>Owner</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="clmTasksBody"></tbody>
+          </table>
+        </div>
+
+        <div class="u-inline-0009">
+          <button class="primaryBtn" id="clmCreateTaskBtn2" type="button">Create Task</button>
+          <button class="linkBtn" id="clmMarkTaskCompleteBtn" type="button">Mark Complete</button>
+          <button class="linkBtn" id="clmEscalateTaskBtn" type="button">Escalate</button>
+        </div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Audit</div>
+            <div class="cardSub">Immutable history of updates, reserves, and status changes.</div>
+          </div>
+          <span class="badge">Immutable</span>
+        </div>
+        <div class="noteList u-inline-0010" id="clmAuditBody"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="newClaimModal">
+  <div class="modalBackdrop" data-close="true"></div>
+
+  <div class="modalCard u-inline-0110 claims-new-modal">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Create New Claim</div>
+        <div class="tmuted u-inline-0023">Link to load/invoice • capture allegation • set reserve • request evidence.</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025 claims-new-grid">
+      <input class="search u-inline-0038" id="nc_claimNumber" placeholder="Claim # (auto later)">
+      <select class="search u-inline-0038" id="nc_status">
+        <option>OPEN</option>
+        <option>INVESTIGATING</option>
+        <option>PENDING DOCS</option>
+        <option>NEGOTIATION</option>
+        <option>SUBROGATION</option>
+        <option>LITIGATION</option>
+      </select>
+      <select class="search u-inline-0038" id="nc_severity">
+        <option>Low</option>
+        <option selected>Medium</option>
+        <option>High</option>
+        <option>Critical</option>
+      </select>
+      <select class="search u-inline-0038" id="nc_type">
+        <option>Cargo Damage</option>
+        <option>Shortage</option>
+        <option>OS&amp;D</option>
+        <option>Delay</option>
+        <option>Temp Abuse</option>
+        <option>Theft</option>
+        <option>Accident</option>
+        <option>Carrier Non-Performance</option>
+        <option>Chargeback / Deduction</option>
+      </select>
+
+      <input class="search u-inline-0038" id="nc_loadId" placeholder="Load # (exact Firestore doc ID or visible ID)">
+      <input class="search u-inline-0038" id="nc_invoiceId" placeholder="Invoice # (optional)">
+      <input class="search u-inline-0038" id="nc_shipper" placeholder="Shipper / Customer">
+      <input class="search u-inline-0038" id="nc_carrier" placeholder="Carrier">
+
+      <input class="search u-inline-0038" id="nc_filedDate" type="date">
+      <input class="search u-inline-0038" id="nc_reserve" placeholder="Reserve Amount ($)">
+      <select class="search u-inline-0038" id="nc_stage">
+        <option>Filed</option>
+        <option>Pre-Claim</option>
+        <option>Carrier Response</option>
+        <option>Insurer Adjusting</option>
+        <option>Negotiation</option>
+        <option>Legal</option>
+        <option>Settlement</option>
+      </select>
+      <input class="search u-inline-0038" id="nc_owner" placeholder="Owner: House / Agent">
+
+      <textarea class="modalInput u-inline-0020" id="nc_summary" rows="4" placeholder="Describe what happened..."></textarea>
+
+      <div class="card u-inline-0051">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle u-inline-0035">Evidence Checklist</div>
+            <div class="cardSub">Check what you already have. The rest becomes auto tasks.</div>
+          </div>
+          <span class="badge">Automation Ready</span>
+        </div>
+
+        <div class="grid u-inline-0064 claims-evidence-grid">
+          <label class="u-inline-0111">
+            <input type="checkbox" id="nc_hasPod"> <span>POD</span>
+          </label>
+          <label class="u-inline-0111">
+            <input type="checkbox" id="nc_hasBol"> <span>BOL</span>
+          </label>
+          <label class="u-inline-0111">
+            <input type="checkbox" id="nc_hasDamagePhotos"> <span>Damage Photos</span>
+          </label>
+          <label class="u-inline-0111">
+            <input type="checkbox" id="nc_hasInvoiceValue"> <span>Invoice / Value Proof</span>
+          </label>
+          <label class="u-inline-0111">
+            <input type="checkbox" id="nc_hasCarrierResponse"> <span>Carrier Response</span>
+          </label>
+          <label class="u-inline-0111">
+            <input type="checkbox" id="nc_hasInspectionReport"> <span>Inspection Report</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="primaryBtn" id="nc_create" type="button">Create Claim</button>
+      <button class="linkBtn" id="nc_createRequestDocs" type="button">Create + Request Missing Docs</button>
+      <button class="linkBtn" id="nc_attachEvidence" type="button">Attach Evidence</button>
+      <button class="linkBtn" data-close="true" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toastWrap" id="toastWrap"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script src="claims.js"></script>
+</body>
+</html>
+

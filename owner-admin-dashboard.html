@@ -1,0 +1,1235 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J&B Logistics | Owner Admin Dashboard</title>
+    <link rel="stylesheet" href="owner-admin-dashboard.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>J&B Logistics OS</h1>
+        <p>Owner Admin Control Center</p>
+      </div>
+
+      <div class="owner-card">
+        <h3 id="ownerName">Owner</h3>
+        <p id="ownerMeta">Platform-level visibility across users, brokers, carriers, loads, dispatch, compliance, and finance.</p>
+      </div>
+
+      <div>
+        <div class="nav-section-title">Control Center</div>
+        <div class="nav-links">
+          <button class="nav-btn active" data-view="overview">Dashboard Overview</button>
+          <button class="nav-btn" data-view="users">Users</button>
+          <button class="nav-btn" data-view="brokers">Brokers</button>
+          <button class="nav-btn" data-view="agents">Agents</button>
+          <button class="nav-btn" data-view="carriers">Carriers</button>
+          <button class="nav-btn" data-view="shippers">Shippers</button>
+          <button class="nav-btn" data-view="loads">Loads</button>
+          <button class="nav-btn" data-view="dispatch">Dispatch</button>
+          <button class="nav-btn" data-view="finance">Finance</button>
+          <button class="nav-btn" data-view="compliance">Compliance</button>
+          <button class="nav-btn" data-view="reports">Reports</button>
+          <button class="nav-btn" data-view="settings">Settings</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="topbar-left">
+          <h2 id="pageTitle">Platform Overview</h2>
+          <p id="pageSubtitle">Monitor and manage the full J&B logistics ecosystem from one place.</p>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-box">
+            <input type="text" id="globalSearch" placeholder="Search user, broker, carrier, shipper, load, dispatch..." />
+          </div>
+          <button class="action-btn secondary" id="refreshBtn">Refresh</button>
+          <button class="action-btn" id="exportBtn">Export Snapshot</button>
+        </div>
+      </div>
+
+      <!-- OVERVIEW -->
+      <section id="view-overview" class="view-section">
+        <div class="kpi-grid">
+          <div class="card kpi-card">
+            <h4>Total Users</h4>
+            <div class="kpi-value" id="kpiUsers">0</div>
+            <div class="kpi-meta">All accounts on the platform</div>
+          </div>
+
+          <div class="card kpi-card">
+            <h4>Total Brokers</h4>
+            <div class="kpi-value" id="kpiBrokers">0</div>
+            <div class="kpi-meta">Broker companies onboarded</div>
+          </div>
+
+          <div class="card kpi-card">
+            <h4>Total Carriers</h4>
+            <div class="kpi-value" id="kpiCarriers">0</div>
+            <div class="kpi-meta">Carrier companies in the system</div>
+          </div>
+
+          <div class="card kpi-card">
+            <h4>Total Shippers</h4>
+            <div class="kpi-value" id="kpiShippers">0</div>
+            <div class="kpi-meta">Shipper accounts managed</div>
+          </div>
+
+          <div class="card kpi-card">
+            <h4>Active Loads</h4>
+            <div class="kpi-value" id="kpiLoads">0</div>
+            <div class="kpi-meta">Loads currently in motion</div>
+          </div>
+
+          <div class="card kpi-card">
+            <h4>Active Dispatches</h4>
+            <div class="kpi-value" id="kpiDispatches">0</div>
+            <div class="kpi-meta">Primary operational command objects</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="panel-title-row">
+              <div>
+                <h3>Active Dispatch Monitor</h3>
+                <div class="muted">Global dispatch command view</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Dispatch ID</th>
+                    <th>Load</th>
+                    <th>Broker</th>
+                    <th>Carrier</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Updated</th>
+                  </tr>
+                </thead>
+                <tbody id="dispatchTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="panel-title-row">
+              <div>
+                <h3>Needs Attention</h3>
+                <div class="muted">Compliance, finance, and operations</div>
+              </div>
+            </div>
+            <div class="list" id="attentionList"></div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="panel-title-row">
+              <div>
+                <h3>Recent Users</h3>
+                <div class="muted">Newest platform accounts</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Plan</th>
+                    <th>Last Active</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="panel-title-row">
+              <div>
+                <h3>Quick Actions</h3>
+                <div class="muted">Owner-level platform controls</div>
+              </div>
+            </div>
+
+            <div class="quick-actions">
+              <button class="quick-btn" id="qaCreateBroker">
+                <strong>Create Broker</strong>
+                <span>Add a new broker account and base company profile.</span>
+              </button>
+
+              <button class="quick-btn" id="qaCreateCarrier">
+                <strong>Create Carrier</strong>
+                <span>Add a new carrier and start compliance onboarding.</span>
+              </button>
+
+              <button class="quick-btn" id="qaCreateShipper">
+                <strong>Create Shipper</strong>
+                <span>Create shipper profile, contacts, and service lanes.</span>
+              </button>
+
+              <button class="quick-btn" id="qaViewDispatch">
+                <strong>Open Dispatch Center</strong>
+                <span>Go straight to the live dispatch command view.</span>
+              </button>
+
+              <button class="quick-btn" id="qaBrokerDashboard">
+                <strong>Broker Dashboard</strong>
+                <span>Open the broker operations dashboard in platform admin mode.</span>
+              </button>
+
+              <button class="quick-btn" id="qaDispatcherDashboard">
+                <strong>Dispatcher Dashboard</strong>
+                <span>Open the dispatch workspace and monitor dispatcher operations.</span>
+              </button>
+
+              <button class="quick-btn" id="qaCarrierDashboard">
+                <strong>Carrier Dashboard</strong>
+                <span>Open the carrier operations dashboard for cross-platform review.</span>
+              </button>
+
+              <button class="quick-btn" id="qaAgentDashboard">
+                <strong>Agent Dashboard</strong>
+                <span>Open the freight agent workspace and onboarding view.</span>
+              </button>
+
+              <button class="quick-btn" id="qaOwnerDashboard">
+                <strong>Owner Dashboard</strong>
+                <span>Return to the owner command center view at any time.</span>
+              </button>
+
+              <button class="quick-btn" id="qaPublicSite">
+                <strong>Open Public Site</strong>
+                <span>Jump to the public website and intake side of the platform.</span>
+              </button>
+            </div>
+
+          <div class="footer-note">
+              This dashboard is wired to your Firestore platform structure so the owner can manage users, brokerage ops, carrier ops, finance, compliance, and reporting from one place.
+          </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="panel-title-row">
+            <div>
+              <h3>Access Approvals</h3>
+              <div class="muted">Approve or deny broker, carrier, freight agent, and dispatcher platform access.</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Name</th>
+                  <th>Email / ID</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="accessApprovalsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- USERS -->
+      <section id="view-users" class="view-section hidden">
+        <div class="card">
+          <div class="panel-title-row">
+            <div>
+              <h3>User Management</h3>
+              <div class="muted">Manage roles, plans, status, and activity</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>UID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Plan</th>
+                  <th>Dashboard</th>
+                  <th>Access</th>
+                </tr>
+              </thead>
+              <tbody id="fullUsersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- BROKERS -->
+      <section id="view-brokers" class="view-section hidden">
+        <div class="card">
+          <div class="panel-title-row">
+            <div>
+              <h3>Broker Management</h3>
+              <div class="muted">Company records, plans, teams, and financial modules</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Broker ID</th>
+                  <th>Company</th>
+                  <th>MC</th>
+                  <th>Status</th>
+                  <th>Plan</th>
+                  <th>Max Users</th>
+                  <th>Max Loads</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="brokersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- AGENTS -->
+      <section id="view-agents" class="view-section hidden">
+        <div class="card">
+          <div class="panel-title-row">
+            <div>
+              <h3>Freight Agent Applications</h3>
+              <div class="muted">Agent onboarding, review status, and broker assignment across the platform</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Application</th>
+                  <th>Applicant</th>
+                  <th>Email</th>
+                  <th>Broker</th>
+                  <th>Status</th>
+                  <th>Review</th>
+                  <th>Submitted</th>
+                  <th>Updated</th>
+                  <th>Access</th>
+                </tr>
+              </thead>
+              <tbody id="agentApplicationsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARRIERS -->
+      <section id="view-carriers" class="view-section hidden">
+        <div class="card">
+          <div class="panel-title-row">
+            <div>
+              <h3>Carrier Management</h3>
+              <div class="muted">Carrier roster, status, safety, and onboarding review</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Carrier ID</th>
+                  <th>Company</th>
+                  <th>MC</th>
+                  <th>DOT</th>
+                  <th>Status</th>
+                  <th>Contact</th>
+                  <th>Email</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="carriersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHIPPERS -->
+      <section id="view-shippers" class="view-section hidden">
+        <div class="card">
+          <div class="panel-title-row">
+            <div>
+              <h3>Shipper Management</h3>
+              <div class="muted">Manage shipper accounts, contacts, and service lanes</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Shipper ID</th>
+                  <th>Company</th>
+                  <th>Industry</th>
+                  <th>Status</th>
+                  <th>Broker ID</th>
+                  <th>Contact</th>
+                  <th>Email</th>
+                </tr>
+              </thead>
+              <tbody id="shippersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOADS -->
+      <section id="view-loads" class="view-section hidden">
+        <div class="card">
+          <div class="panel-title-row">
+            <div>
+              <h3>Load Command Center</h3>
+              <div class="muted">Master loads across the full logistics core</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Load ID</th>
+                  <th>Reference</th>
+                  <th>Status</th>
+                  <th>Broker</th>
+                  <th>Carrier</th>
+                  <th>Shipper</th>
+                  <th>Rate</th>
+                </tr>
+              </thead>
+              <tbody id="loadsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- DISPATCH -->
+      <section id="view-dispatch" class="view-section hidden">
+        <div class="card">
+          <div class="panel-title-row">
+            <div>
+              <h3>Dispatch Command Center</h3>
+              <div class="muted">Single source of truth for operational dispatch management</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dispatch ID</th>
+                  <th>Load ID</th>
+                  <th>Status</th>
+                  <th>Service Type</th>
+                  <th>Priority</th>
+                  <th>Carrier</th>
+                  <th>Driver</th>
+                  <th>Unit</th>
+                </tr>
+              </thead>
+              <tbody id="fullDispatchTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINANCE -->
+      <section id="view-finance" class="view-section hidden">
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="panel-title-row">
+              <div>
+                <h3>Finance Snapshot</h3>
+                <div class="muted">Margin and money movement overview</div>
+              </div>
+            </div>
+            <div class="list" id="financeList"></div>
+          </div>
+
+          <div class="card">
+            <div class="panel-title-row">
+              <div>
+                <h3>Owner Finance Notes</h3>
+                <div class="muted">Important financial follow-up items</div>
+              </div>
+            </div>
+            <div class="list">
+              <div class="list-item">
+                <h4>Invoice Aging</h4>
+                <p>Track overdue broker invoices and customer payment delays.</p>
+              </div>
+              <div class="list-item">
+                <h4>Carrier Payables</h4>
+                <p>Watch due dates and prevent late settlement issues.</p>
+              </div>
+              <div class="list-item">
+                <h4>Gross Margin Review</h4>
+                <p>Review thin-margin loads and dispatches with repeated exceptions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPLIANCE -->
+      <section id="view-compliance" class="view-section hidden">
+        <div class="card">
+          <div class="panel-title-row">
+            <div>
+              <h3>Compliance Watch Center</h3>
+              <div class="muted">Insurance, qualification, and operational risk monitoring</div>
+            </div>
+          </div>
+          <div class="list" id="complianceList"></div>
+        </div>
+      </section>
+
+      <!-- REPORTS -->
+      <section id="view-reports" class="view-section hidden">
+        <div class="card">
+          <div class="panel-title-row">
+            <div>
+              <h3>Reports</h3>
+              <div class="muted">Export and reporting hub</div>
+            </div>
+          </div>
+          <div class="list" id="reportsList">
+            <div class="list-item">
+              <h4>Operational Report</h4>
+              <p>Loads, dispatch velocity, check-call compliance, and exception trends.</p>
+            </div>
+            <div class="list-item">
+              <h4>Carrier Report</h4>
+              <p>Carrier onboarding, document status, insurance review, and safety profile.</p>
+            </div>
+            <div class="list-item">
+              <h4>Finance Report</h4>
+              <p>Invoice aging, payables, settlements, commissions, and margin breakdown.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="view-settings" class="view-section hidden">
+        <div class="card">
+          <div class="panel-title-row">
+            <div>
+              <h3>Platform Settings</h3>
+              <div class="muted">Owner-only global controls</div>
+            </div>
+          </div>
+          <div class="list" id="settingsList">
+            <div class="list-item">
+              <h4>Role Controls</h4>
+              <p>Define owner, admin, broker, dispatcher, carrier admin, and other permissions.</p>
+            </div>
+            <div class="list-item">
+              <h4>Thresholds</h4>
+              <p>Set overdue finance thresholds, compliance warning windows, and alert levels.</p>
+            </div>
+            <div class="list-item">
+              <h4>Global Defaults</h4>
+              <p>Configure default dashboard behavior, status labels, and company-wide settings.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Firebase -->
+  <script type="module" src="owner-admin-dashboard.js">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      query,
+      orderBy,
+      limit
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getAuth,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    /*
+      Replace this config with your live Firebase config.
+    */
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_AUTH_DOMAIN",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_STORAGE_BUCKET",
+      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const TENANT_ID = "jnb_platform";
+    const CORE_BASE = `tenants/${TENANT_ID}/logistics/core`;
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    const pageTitle = document.getElementById("pageTitle");
+    const pageSubtitle = document.getElementById("pageSubtitle");
+
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const viewSections = document.querySelectorAll(".view-section");
+
+    const els = {
+      ownerName: document.getElementById("ownerName"),
+
+      kpiUsers: document.getElementById("kpiUsers"),
+      kpiBrokers: document.getElementById("kpiBrokers"),
+      kpiCarriers: document.getElementById("kpiCarriers"),
+      kpiShippers: document.getElementById("kpiShippers"),
+      kpiLoads: document.getElementById("kpiLoads"),
+      kpiDispatches: document.getElementById("kpiDispatches"),
+
+      usersTableBody: document.getElementById("usersTableBody"),
+      fullUsersTableBody: document.getElementById("fullUsersTableBody"),
+      brokersTableBody: document.getElementById("brokersTableBody"),
+      carriersTableBody: document.getElementById("carriersTableBody"),
+      shippersTableBody: document.getElementById("shippersTableBody"),
+      loadsTableBody: document.getElementById("loadsTableBody"),
+      dispatchTableBody: document.getElementById("dispatchTableBody"),
+      fullDispatchTableBody: document.getElementById("fullDispatchTableBody"),
+      attentionList: document.getElementById("attentionList"),
+      financeList: document.getElementById("financeList"),
+      complianceList: document.getElementById("complianceList"),
+
+      refreshBtn: document.getElementById("refreshBtn"),
+      exportBtn: document.getElementById("exportBtn"),
+      globalSearch: document.getElementById("globalSearch"),
+
+      qaCreateBroker: document.getElementById("qaCreateBroker"),
+      qaCreateCarrier: document.getElementById("qaCreateCarrier"),
+      qaCreateShipper: document.getElementById("qaCreateShipper"),
+      qaViewDispatch: document.getElementById("qaViewDispatch")
+    };
+
+    const dashboardState = {
+      users: [],
+      brokers: [],
+      carriers: [],
+      shippers: [],
+      loads: [],
+      dispatches: []
+    };
+
+    function setView(view) {
+      navButtons.forEach(btn => btn.classList.toggle("active", btn.dataset.view === view));
+      viewSections.forEach(section => {
+        section.classList.toggle("hidden", section.id !== `view-${view}`);
+      });
+
+      const labels = {
+        overview: {
+          title: "Platform Overview",
+          subtitle: "Monitor and manage the full J&B logistics ecosystem from one place."
+        },
+        users: {
+          title: "User Management",
+          subtitle: "Review user roles, statuses, plan types, and dashboard access."
+        },
+        brokers: {
+          title: "Broker Management",
+          subtitle: "Manage broker companies, teams, plans, queue flow, and financial modules."
+        },
+        carriers: {
+          title: "Carrier Management",
+          subtitle: "Review carriers, units, drivers, compliance, and onboarding status."
+        },
+        shippers: {
+          title: "Shipper Management",
+          subtitle: "Track shipper accounts, contacts, pricing profiles, and relationship health."
+        },
+        loads: {
+          title: "Load Command Center",
+          subtitle: "Search and monitor master load records across the platform."
+        },
+        dispatch: {
+          title: "Dispatch Command Center",
+          subtitle: "Use dispatch as the operational source of truth for execution and live monitoring."
+        },
+        finance: {
+          title: "Finance Control",
+          subtitle: "Track invoice exposure, payables, settlements, and margin health."
+        },
+        compliance: {
+          title: "Compliance Watch Center",
+          subtitle: "Watch for expiring insurance, blocked carriers, and unresolved compliance risk."
+        },
+        reports: {
+          title: "Reporting Hub",
+          subtitle: "Generate owner-level operational, financial, and carrier reporting snapshots."
+        },
+        settings: {
+          title: "Global Settings",
+          subtitle: "Manage owner-level defaults, roles, and platform-wide controls."
+        }
+      };
+
+      pageTitle.textContent = labels[view]?.title || "Dashboard";
+      pageSubtitle.textContent = labels[view]?.subtitle || "";
+    }
+
+    navButtons.forEach(btn => {
+      btn.addEventListener("click", () => setView(btn.dataset.view));
+    });
+
+    function safe(val, fallback = "—") {
+      return val !== undefined && val !== null && val !== "" ? val : fallback;
+    }
+
+    function formatCurrency(value) {
+      const number = Number(value || 0);
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 0
+      }).format(number);
+    }
+
+    function formatDate(value) {
+      if (!value) return "—";
+
+      try {
+        let dateObj = value?.toDate ? value.toDate() : new Date(value);
+        if (isNaN(dateObj.getTime())) return "—";
+
+        return new Intl.DateTimeFormat("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric"
+        }).format(dateObj);
+      } catch {
+        return "—";
+      }
+    }
+
+    function statusClass(status) {
+      const s = String(status || "").toLowerCase();
+
+      if (["active", "completed", "paid", "verified", "approved", "open"].includes(s)) return "status-active";
+      if (["pending", "in_progress", "scheduled", "review", "processing"].includes(s)) return "status-pending";
+      if (["warning", "expired", "blocked", "late", "overdue", "failed", "issue"].includes(s)) return "status-warning";
+      if (["assigned", "dispatched", "in_transit", "info"].includes(s)) return "status-info";
+      return "status-dark";
+    }
+
+    function makeStatusPill(status) {
+      return `<span class="status-pill ${statusClass(status)}">${safe(status, "Unknown")}</span>`;
+    }
+
+    function clearTables() {
+      els.usersTableBody.innerHTML = "";
+      els.fullUsersTableBody.innerHTML = "";
+      els.brokersTableBody.innerHTML = "";
+      els.carriersTableBody.innerHTML = "";
+      els.shippersTableBody.innerHTML = "";
+      els.loadsTableBody.innerHTML = "";
+      els.dispatchTableBody.innerHTML = "";
+      els.fullDispatchTableBody.innerHTML = "";
+      els.attentionList.innerHTML = "";
+      els.financeList.innerHTML = "";
+      els.complianceList.innerHTML = "";
+    }
+
+    function renderDashboard() {
+      clearTables();
+
+      els.kpiUsers.textContent = dashboardState.users.length;
+      els.kpiBrokers.textContent = dashboardState.brokers.length;
+      els.kpiCarriers.textContent = dashboardState.carriers.length;
+      els.kpiShippers.textContent = dashboardState.shippers.length;
+
+      const activeLoads = dashboardState.loads.filter(load =>
+        ["active", "assigned", "booked", "in_transit", "dispatched"].includes(String(load.status || "").toLowerCase())
+      );
+      els.kpiLoads.textContent = activeLoads.length;
+
+      const activeDispatches = dashboardState.dispatches.filter(d =>
+        ["active", "assigned", "in_progress", "dispatched", "tracking"].includes(String(d.status || "").toLowerCase())
+      );
+      els.kpiDispatches.textContent = activeDispatches.length;
+
+      dashboardState.users
+        .slice(0, 8)
+        .forEach(user => {
+          els.usersTableBody.innerHTML += `
+            <tr>
+              <td>${safe(user.fullName || user.displayName || `${safe(user.firstName, "")} ${safe(user.lastName, "")}`.trim())}</td>
+              <td>${safe(user.email)}</td>
+              <td>${safe(user.role)}</td>
+              <td>${makeStatusPill(user.status)}</td>
+              <td>${safe(user.planType)}</td>
+              <td>${formatDate(user.lastActiveAt || user.lastLoginAt || user.createdAt)}</td>
+            </tr>
+          `;
+        });
+
+      dashboardState.users.forEach(user => {
+        els.fullUsersTableBody.innerHTML += `
+          <tr>
+            <td>${safe(user.uid)}</td>
+            <td>${safe(user.fullName || user.displayName || `${safe(user.firstName, "")} ${safe(user.lastName, "")}`.trim())}</td>
+            <td>${safe(user.email)}</td>
+            <td>${safe(user.role)}</td>
+            <td>${makeStatusPill(user.status)}</td>
+            <td>${safe(user.planType)}</td>
+            <td>${safe(user.defaultDashboard)}</td>
+          </tr>
+        `;
+      });
+
+      dashboardState.brokers.forEach(broker => {
+        els.brokersTableBody.innerHTML += `
+          <tr>
+            <td>${safe(broker.brokerId)}</td>
+            <td>${safe(broker.companyName)}</td>
+            <td>${safe(broker.mcNumber)}</td>
+            <td>${makeStatusPill(broker.status)}</td>
+            <td>${safe(broker.planType)}</td>
+            <td>${safe(broker.maxUsers)}</td>
+            <td>${safe(broker.maxLoadsPerMonth)}</td>
+          </tr>
+        `;
+      });
+
+      dashboardState.carriers.forEach(carrier => {
+        els.carriersTableBody.innerHTML += `
+          <tr>
+            <td>${safe(carrier.carrierId)}</td>
+            <td>${safe(carrier.companyName)}</td>
+            <td>${safe(carrier.mcNumber)}</td>
+            <td>${safe(carrier.dotNumber)}</td>
+            <td>${makeStatusPill(carrier.status)}</td>
+            <td>${safe(carrier.contactName)}</td>
+            <td>${safe(carrier.email)}</td>
+          </tr>
+        `;
+      });
+
+      dashboardState.shippers.forEach(shipper => {
+        els.shippersTableBody.innerHTML += `
+          <tr>
+            <td>${safe(shipper.shipperId)}</td>
+            <td>${safe(shipper.companyName)}</td>
+            <td>${safe(shipper.industry)}</td>
+            <td>${makeStatusPill(shipper.status)}</td>
+            <td>${safe(shipper.brokerId)}</td>
+            <td>${safe(shipper.contactName)}</td>
+            <td>${safe(shipper.email)}</td>
+          </tr>
+        `;
+      });
+
+      dashboardState.loads.forEach(load => {
+        els.loadsTableBody.innerHTML += `
+          <tr>
+            <td>${safe(load.loadId)}</td>
+            <td>${safe(load.referenceNumber)}</td>
+            <td>${makeStatusPill(load.status)}</td>
+            <td>${safe(load.brokerId)}</td>
+            <td>${safe(load.carrierId)}</td>
+            <td>${safe(load.shipperId)}</td>
+            <td>${formatCurrency(load.rate)}</td>
+          </tr>
+        `;
+      });
+
+      dashboardState.dispatches.slice(0, 8).forEach(dispatch => {
+        els.dispatchTableBody.innerHTML += `
+          <tr>
+            <td>${safe(dispatch.dispatchId)}</td>
+            <td>${safe(dispatch.loadId)}</td>
+            <td>${safe(dispatch.brokerId)}</td>
+            <td>${safe(dispatch.carrierId)}</td>
+            <td>${makeStatusPill(dispatch.status)}</td>
+            <td>${safe(dispatch.priority)}</td>
+            <td>${formatDate(dispatch.updatedAt || dispatch.createdAt)}</td>
+          </tr>
+        `;
+      });
+
+      dashboardState.dispatches.forEach(dispatch => {
+        els.fullDispatchTableBody.innerHTML += `
+          <tr>
+            <td>${safe(dispatch.dispatchId)}</td>
+            <td>${safe(dispatch.loadId)}</td>
+            <td>${makeStatusPill(dispatch.status)}</td>
+            <td>${safe(dispatch.serviceType)}</td>
+            <td>${safe(dispatch.priority)}</td>
+            <td>${safe(dispatch.carrierId)}</td>
+            <td>${safe(dispatch.driverId)}</td>
+            <td>${safe(dispatch.unitId)}</td>
+          </tr>
+        `;
+      });
+
+      const inactiveUsers = dashboardState.users.filter(user =>
+        ["inactive", "suspended", "blocked"].includes(String(user.status || "").toLowerCase())
+      ).length;
+
+      const pendingCarriers = dashboardState.carriers.filter(carrier =>
+        ["pending", "review", "onboarding"].includes(String(carrier.status || "").toLowerCase())
+      ).length;
+
+      const delayedDispatches = dashboardState.dispatches.filter(dispatch =>
+        ["late", "warning", "issue", "delayed"].includes(String(dispatch.status || "").toLowerCase())
+      ).length;
+
+      const highPriorityDispatches = dashboardState.dispatches.filter(dispatch =>
+        ["high", "urgent", "critical"].includes(String(dispatch.priority || "").toLowerCase())
+      ).length;
+
+      const thinMarginLoads = dashboardState.loads.filter(load => {
+        const rate = Number(load.rate || 0);
+        const carrierPay = Number(load.carrierPay || 0);
+        if (!rate || !carrierPay) return false;
+        const marginPercent = ((rate - carrierPay) / rate) * 100;
+        return marginPercent < 10;
+      }).length;
+
+      const attentionItems = [
+        {
+          title: "Inactive or Suspended Users",
+          body: `${inactiveUsers} account(s) need review for platform access, role control, or reactivation.`,
+          status: inactiveUsers > 0 ? "warning" : "active"
+        },
+        {
+          title: "Carrier Onboarding Queue",
+          body: `${pendingCarriers} carrier record(s) appear to still be in pending review or onboarding status.`,
+          status: pendingCarriers > 0 ? "pending" : "active"
+        },
+        {
+          title: "Delayed Dispatch Watch",
+          body: `${delayedDispatches} dispatch record(s) appear to be late, delayed, or flagged with an issue state.`,
+          status: delayedDispatches > 0 ? "warning" : "active"
+        },
+        {
+          title: "High Priority Dispatches",
+          body: `${highPriorityDispatches} dispatch record(s) are currently marked high priority or urgent.`,
+          status: highPriorityDispatches > 0 ? "pending" : "active"
+        }
+      ];
+
+      attentionItems.forEach(item => {
+        els.attentionList.innerHTML += `
+          <div class="list-item">
+            <div class="list-item-top">
+              <h4>${item.title}</h4>
+              ${makeStatusPill(item.status)}
+            </div>
+            <p>${item.body}</p>
+          </div>
+        `;
+      });
+
+      const totalLoadRevenue = dashboardState.loads.reduce((sum, load) => sum + Number(load.rate || 0), 0);
+      const totalCarrierPay = dashboardState.loads.reduce((sum, load) => sum + Number(load.carrierPay || 0), 0);
+      const totalMargin = totalLoadRevenue - totalCarrierPay;
+
+      const financeItems = [
+        {
+          title: "Projected Platform Revenue",
+          body: `Combined load revenue currently shown in master load records: ${formatCurrency(totalLoadRevenue)}.`
+        },
+        {
+          title: "Projected Carrier Pay Exposure",
+          body: `Combined carrier pay currently shown across load records: ${formatCurrency(totalCarrierPay)}.`
+        },
+        {
+          title: "Estimated Gross Margin",
+          body: `Current spread from total rate minus carrier pay: ${formatCurrency(totalMargin)}.`
+        },
+        {
+          title: "Thin Margin Loads",
+          body: `${thinMarginLoads} load(s) appear to be below a 10% estimated margin threshold.`
+        }
+      ];
+
+      financeItems.forEach(item => {
+        els.financeList.innerHTML += `
+          <div class="list-item">
+            <h4>${item.title}</h4>
+            <p>${item.body}</p>
+          </div>
+        `;
+      });
+
+      const expiringComplianceCarriers = dashboardState.carriers.filter(carrier => {
+        const summary = carrier.complianceSummary || {};
+        return summary.expiresSoon === true || summary.hasWarnings === true || summary.status === "warning";
+      });
+
+      if (expiringComplianceCarriers.length === 0) {
+        els.complianceList.innerHTML = `
+          <div class="list-item">
+            <h4>No Current Compliance Alerts</h4>
+            <p>No carrier compliance summary warnings were found in the loaded carrier records.</p>
+          </div>
+        `;
+      } else {
+        expiringComplianceCarriers.forEach(carrier => {
+          els.complianceList.innerHTML += `
+            <div class="list-item">
+              <div class="list-item-top">
+                <h4>${safe(carrier.companyName)}</h4>
+                ${makeStatusPill("warning")}
+              </div>
+              <p>
+                Carrier ID: ${safe(carrier.carrierId)} |
+                MC: ${safe(carrier.mcNumber)} |
+                Contact: ${safe(carrier.contactName)} |
+                Review this carrier’s compliance summary, insurance, and qualification items.
+              </p>
+            </div>
+          `;
+        });
+      }
+    }
+
+    async function fetchCollectionDocs(path) {
+      const snapshot = await getDocs(collection(db, path));
+      return snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
+    }
+
+    async function fetchUsers() {
+      const usersSnap = await getDocs(query(collection(db, "users"), limit(100)));
+      return usersSnap.docs.map(doc => ({ uid: doc.id, ...doc.data() }));
+    }
+
+    async function loadDashboardData() {
+      try {
+        dashboardState.users = await fetchUsers();
+        dashboardState.brokers = await fetchCollectionDocs(`${CORE_BASE}/brokers`);
+        dashboardState.carriers = await fetchCollectionDocs(`${CORE_BASE}/carriers`);
+        dashboardState.shippers = await fetchCollectionDocs(`${CORE_BASE}/shippers`);
+        dashboardState.loads = await fetchCollectionDocs(`${CORE_BASE}/loads`);
+        dashboardState.dispatches = await fetchCollectionDocs(`${CORE_BASE}/dispatch`);
+
+        renderDashboard();
+      } catch (error) {
+        console.error("Dashboard load error:", error);
+        alert("There was a problem loading the owner dashboard data. Check your Firebase config, permissions, and collection paths.");
+      }
+    }
+
+    function filterAcrossDashboard(term) {
+      const q = String(term || "").trim().toLowerCase();
+
+      if (!q) {
+        renderDashboard();
+        return;
+      }
+
+      clearTables();
+
+      const filteredUsers = dashboardState.users.filter(user =>
+        JSON.stringify(user).toLowerCase().includes(q)
+      );
+      const filteredBrokers = dashboardState.brokers.filter(item =>
+        JSON.stringify(item).toLowerCase().includes(q)
+      );
+      const filteredCarriers = dashboardState.carriers.filter(item =>
+        JSON.stringify(item).toLowerCase().includes(q)
+      );
+      const filteredShippers = dashboardState.shippers.filter(item =>
+        JSON.stringify(item).toLowerCase().includes(q)
+      );
+      const filteredLoads = dashboardState.loads.filter(item =>
+        JSON.stringify(item).toLowerCase().includes(q)
+      );
+      const filteredDispatches = dashboardState.dispatches.filter(item =>
+        JSON.stringify(item).toLowerCase().includes(q)
+      );
+
+      filteredUsers.forEach(user => {
+        els.fullUsersTableBody.innerHTML += `
+          <tr>
+            <td>${safe(user.uid)}</td>
+            <td>${safe(user.fullName || user.displayName || `${safe(user.firstName, "")} ${safe(user.lastName, "")}`.trim())}</td>
+            <td>${safe(user.email)}</td>
+            <td>${safe(user.role)}</td>
+            <td>${makeStatusPill(user.status)}</td>
+            <td>${safe(user.planType)}</td>
+            <td>${safe(user.defaultDashboard)}</td>
+          </tr>
+        `;
+      });
+
+      filteredBrokers.forEach(broker => {
+        els.brokersTableBody.innerHTML += `
+          <tr>
+            <td>${safe(broker.brokerId)}</td>
+            <td>${safe(broker.companyName)}</td>
+            <td>${safe(broker.mcNumber)}</td>
+            <td>${makeStatusPill(broker.status)}</td>
+            <td>${safe(broker.planType)}</td>
+            <td>${safe(broker.maxUsers)}</td>
+            <td>${safe(broker.maxLoadsPerMonth)}</td>
+          </tr>
+        `;
+      });
+
+      filteredCarriers.forEach(carrier => {
+        els.carriersTableBody.innerHTML += `
+          <tr>
+            <td>${safe(carrier.carrierId)}</td>
+            <td>${safe(carrier.companyName)}</td>
+            <td>${safe(carrier.mcNumber)}</td>
+            <td>${safe(carrier.dotNumber)}</td>
+            <td>${makeStatusPill(carrier.status)}</td>
+            <td>${safe(carrier.contactName)}</td>
+            <td>${safe(carrier.email)}</td>
+          </tr>
+        `;
+      });
+
+      filteredShippers.forEach(shipper => {
+        els.shippersTableBody.innerHTML += `
+          <tr>
+            <td>${safe(shipper.shipperId)}</td>
+            <td>${safe(shipper.companyName)}</td>
+            <td>${safe(shipper.industry)}</td>
+            <td>${makeStatusPill(shipper.status)}</td>
+            <td>${safe(shipper.brokerId)}</td>
+            <td>${safe(shipper.contactName)}</td>
+            <td>${safe(shipper.email)}</td>
+          </tr>
+        `;
+      });
+
+      filteredLoads.forEach(load => {
+        els.loadsTableBody.innerHTML += `
+          <tr>
+            <td>${safe(load.loadId)}</td>
+            <td>${safe(load.referenceNumber)}</td>
+            <td>${makeStatusPill(load.status)}</td>
+            <td>${safe(load.brokerId)}</td>
+            <td>${safe(load.carrierId)}</td>
+            <td>${safe(load.shipperId)}</td>
+            <td>${formatCurrency(load.rate)}</td>
+          </tr>
+        `;
+      });
+
+      filteredDispatches.forEach(dispatch => {
+        els.fullDispatchTableBody.innerHTML += `
+          <tr>
+            <td>${safe(dispatch.dispatchId)}</td>
+            <td>${safe(dispatch.loadId)}</td>
+            <td>${makeStatusPill(dispatch.status)}</td>
+            <td>${safe(dispatch.serviceType)}</td>
+            <td>${safe(dispatch.priority)}</td>
+            <td>${safe(dispatch.carrierId)}</td>
+            <td>${safe(dispatch.driverId)}</td>
+            <td>${safe(dispatch.unitId)}</td>
+          </tr>
+        `;
+      });
+    }
+
+    function exportSnapshot() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        totals: {
+          users: dashboardState.users.length,
+          brokers: dashboardState.brokers.length,
+          carriers: dashboardState.carriers.length,
+          shippers: dashboardState.shippers.length,
+          loads: dashboardState.loads.length,
+          dispatches: dashboardState.dispatches.length
+        },
+        users: dashboardState.users,
+        brokers: dashboardState.brokers,
+        carriers: dashboardState.carriers,
+        shippers: dashboardState.shippers,
+        loads: dashboardState.loads,
+        dispatches: dashboardState.dispatches
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "owner-dashboard-snapshot.json";
+      link.click();
+
+      URL.revokeObjectURL(url);
+    }
+
+    function wireActions() {
+      els.refreshBtn.addEventListener("click", loadDashboardData);
+      els.exportBtn.addEventListener("click", exportSnapshot);
+
+      els.globalSearch.addEventListener("input", (e) => {
+        filterAcrossDashboard(e.target.value);
+      });
+
+      els.qaCreateBroker.addEventListener("click", () => {
+        alert("Next step: connect this button to your broker onboarding modal or broker-create page.");
+      });
+
+      els.qaCreateCarrier.addEventListener("click", () => {
+        alert("Next step: connect this button to your carrier onboarding modal or carrier-create page.");
+      });
+
+      els.qaCreateShipper.addEventListener("click", () => {
+        alert("Next step: connect this button to your shipper-create workflow.");
+      });
+
+      els.qaViewDispatch.addEventListener("click", () => {
+        setView("dispatch");
+      });
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        alert("You must be logged in to access the owner admin dashboard.");
+        return;
+      }
+
+      const ownerUser = dashboardState.users.find(u => u.uid === user.uid);
+      els.ownerName.textContent = ownerUser?.fullName || ownerUser?.displayName || user.email || "Owner";
+
+      await loadDashboardData();
+
+      const loadedOwner = dashboardState.users.find(u => u.uid === user.uid);
+      els.ownerName.textContent = loadedOwner?.fullName || loadedOwner?.displayName || user.email || "Owner";
+    });
+
+    wireActions();
+    setView("overview");
+  </script>
+</body>
+</html>
+
+
+

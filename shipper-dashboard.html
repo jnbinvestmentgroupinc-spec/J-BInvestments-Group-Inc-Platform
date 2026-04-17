@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shipper Dashboard | J&B Investments Group Inc</title>
+  <link rel="stylesheet" href="global-shell.css" />
+  <link rel="stylesheet" href="agent-dashboard.css" />
+  <link rel="stylesheet" href="universal-ui.css" />
+</head>
+<body>
+  <div id="authLoadingScreen">Loading secure session...</div>
+
+  <div class="u-inline-0013" id="authReadyContent">
+    <div class="jnb-app u-inline-0013" id="jnbAppShell">
+      <aside class="jnb-sidebar">
+        <div class="jnb-brand">
+          <div class="jnb-brand-mark">J&amp;B</div>
+          <div class="jnb-brand-copy">
+            <strong>J&amp;B Investments Group Inc</strong>
+            <span>Shipper Workspace</span>
+          </div>
+        </div>
+
+        <div class="jnb-user-card">
+          <h3 id="sidebarUserName">User</h3>
+          <p id="sidebarUserEmail">email@example.com</p>
+          <div class="jnb-role-badge" id="sidebarUserRole">Shipper</div>
+        </div>
+
+        <div id="jnbSidebarNav"></div>
+      </aside>
+
+      <main class="jnb-main">
+        <div class="jnb-topbar">
+          <div class="jnb-topbar-left">
+            <h1 id="jnbPageTitle">Shipper Dashboard</h1>
+            <p id="jnbPageSubtitle">Post loads directly and manage your shipment requests.</p>
+          </div>
+
+          <div class="jnb-topbar-right">
+            <div class="jnb-chip" id="navUserName">User</div>
+            <div class="jnb-chip jnb-role-badge" id="navUserRole">Shipper</div>
+            <button class="jnb-btn jnb-btn-secondary" data-logout>Logout</button>
+          </div>
+        </div>
+
+        <div class="jnb-content">
+          <div class="jnb-grid">
+            <div class="jnb-panel hero-panel">
+              <h2>Direct shipper load posting for <span id="shipperUserName">User</span></h2>
+              <p>
+                Use this dashboard to create freight requests directly. Your load posts are written to Firestore
+                without requiring a broker link, so your team can start posting and tracking immediately.
+              </p>
+            </div>
+
+            <div class="jnb-grid jnb-grid-3">
+              <div class="metric-card">
+                <div class="label">Company</div>
+                <div class="value" id="shipperCompanyName">-</div>
+                <div class="sub">Your shipper profile name.</div>
+              </div>
+              <div class="metric-card">
+                <div class="label">Loads Posted</div>
+                <div class="value" id="shipperLoadsCount">0</div>
+                <div class="sub">Total requests posted from this dashboard.</div>
+              </div>
+              <div class="metric-card">
+                <div class="label">Open Requests</div>
+                <div class="value" id="shipperOpenCount">0</div>
+                <div class="sub">Requests currently open or pending match.</div>
+              </div>
+            </div>
+
+            <div class="jnb-grid jnb-grid-2">
+              <div class="jnb-panel">
+                <h3 class="section-title">Post New Load</h3>
+                <p class="section-sub">Create a shipper-side request without routing through a broker.</p>
+                <form id="shipperLoadForm" class="mini-list">
+                  <div class="profile-grid">
+                    <div class="profile-stat">
+                      <label for="slCommodity">Commodity</label>
+                      <input id="slCommodity" type="text" class="search" placeholder="Palletized freight" required />
+                    </div>
+                    <div class="profile-stat">
+                      <label for="slEquipment">Equipment</label>
+                      <select id="slEquipment" class="search" required>
+                        <option value="VAN">Dry Van</option>
+                        <option value="REEFER">Reefer</option>
+                        <option value="FLATBED">Flatbed</option>
+                        <option value="STEP_DECK">Step Deck</option>
+                        <option value="POWER_ONLY">Power Only</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="profile-grid">
+                    <div class="profile-stat">
+                      <label for="slWeight">Weight (lbs)</label>
+                      <input id="slWeight" type="number" class="search" min="1" placeholder="42000" required />
+                    </div>
+                    <div class="profile-stat">
+                      <label for="slPickupDate">Pickup Date</label>
+                      <input id="slPickupDate" type="date" class="search" required />
+                    </div>
+                  </div>
+                  <div class="profile-grid">
+                    <div class="profile-stat">
+                      <label for="slOriginCity">Origin City, ST</label>
+                      <input id="slOriginCity" type="text" class="search" placeholder="Indianapolis, IN" required />
+                    </div>
+                    <div class="profile-stat">
+                      <label for="slDestinationCity">Destination City, ST</label>
+                      <input id="slDestinationCity" type="text" class="search" placeholder="Atlanta, GA" required />
+                    </div>
+                  </div>
+                  <div class="profile-grid">
+                    <div class="profile-stat">
+                      <label for="slBudget">Budget ($)</label>
+                      <input id="slBudget" type="number" class="search" min="0" step="0.01" placeholder="2850" />
+                    </div>
+                    <div class="profile-stat">
+                      <label for="slReference">Reference #</label>
+                      <input id="slReference" type="text" class="search" placeholder="PO-1048" />
+                    </div>
+                  </div>
+                  <div class="profile-stat">
+                    <label for="slNotes">Load Notes</label>
+                    <textarea id="slNotes" class="search" rows="4" placeholder="Special handling, appointment details, dock notes, etc."></textarea>
+                  </div>
+                  <button type="submit" class="jnb-btn jnb-btn-primary">Post Load Request</button>
+                </form>
+              </div>
+
+              <div class="jnb-panel">
+                <h3 class="section-title">Shipper Profile</h3>
+                <p class="section-sub">Account and contact information used on your posted loads.</p>
+                <div class="profile-grid">
+                  <div class="profile-stat">
+                    <label>Shipper ID</label>
+                    <div id="shipperIdText">-</div>
+                  </div>
+                  <div class="profile-stat">
+                    <label>Contact</label>
+                    <div id="shipperContactText">-</div>
+                  </div>
+                  <div class="profile-stat">
+                    <label>Email</label>
+                    <div id="shipperEmailText">-</div>
+                  </div>
+                  <div class="profile-stat">
+                    <label>Status</label>
+                    <div id="shipperStatusText">-</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="jnb-panel">
+              <h3 class="section-title">Recent Posted Loads</h3>
+              <p class="section-sub">Latest shipper requests created from your dashboard.</p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Request ID</th>
+                      <th>Route</th>
+                      <th>Commodity</th>
+                      <th>Pickup</th>
+                      <th>Status</th>
+                      <th>Created</th>
+                    </tr>
+                  </thead>
+                  <tbody id="shipperLoadsTableBody">
+                    <tr>
+                      <td colspan="6" class="jnb-empty">Loading posted loads...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="dashboardStatus" class="jnb-status"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="global-auth.js"></script>
+  <script type="module" src="global-nav.js"></script>
+  <script type="module" src="shipper-dashboard.js"></script>
+</body>
+</html>

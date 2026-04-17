@@ -1,0 +1,319 @@
+:root{
+  --bg:#060606;
+  --bg2:#100c05;
+  --panel:#130f08;
+  --panel2:#0b0907;
+  --line:#ffd100;
+  --text:#f8f1d4;
+  --muted:#e2c85e;
+  --red:#ffe100;
+  --red2:#ffd100;
+  --gold:#ffe100;
+  --green:#ffd100;
+  --blue:#ffe766;
+  --shadow:0 20px 60px rgba(0,0,0,.5);
+  --radius:22px;
+  --site-bg-image: url("images/Modern cityscape with J&B Investments logo.png");
+}
+
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  padding:0;
+  font-family:Inter,Arial,Helvetica,sans-serif;
+  background:
+    linear-gradient(rgba(0,0,0,.84), rgba(0,0,0,.9)),
+    var(--site-bg-image) center/cover fixed no-repeat,
+    #050505;
+  color:var(--text);
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+#authLoadingScreen{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:30px;
+  color:var(--muted);
+  font-size:1rem;
+}
+
+.jnb-public-wrap{
+  min-height:100vh;
+}
+
+.jnb-app{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:300px minmax(0,1fr);
+}
+
+.jnb-sidebar{
+  background:rgba(9,9,9,.84);
+  border-right:1px solid var(--line);
+  padding:20px;
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow:auto;
+}
+
+.jnb-brand{
+  display:flex;
+  gap:14px;
+  align-items:center;
+  margin-bottom:24px;
+}
+
+.jnb-brand-mark{
+  width:56px;
+  height:56px;
+  border-radius:16px;
+  background:#d4af37;
+  color:#090909;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  box-shadow:var(--shadow);
+}
+
+.jnb-brand-copy strong{
+  display:block;
+  font-size:1rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+
+.jnb-brand-copy span{
+  display:block;
+  color:var(--muted);
+  font-size:.87rem;
+  margin-top:4px;
+}
+
+.jnb-user-card{
+  border:1px solid var(--line);
+  background:#111111;
+  border-radius:18px;
+  padding:16px;
+  margin-bottom:18px;
+}
+
+.jnb-user-card h3{
+  margin:0 0 6px;
+  font-size:1rem;
+}
+
+.jnb-user-card p{
+  margin:0;
+  color:var(--muted);
+  line-height:1.6;
+  font-size:.9rem;
+}
+
+.jnb-role-badge{
+  display:inline-block;
+  margin-top:10px;
+  padding:8px 12px;
+  border-radius:999px;
+  background:#161616;
+  border:1px solid var(--line);
+  color:var(--gold);
+  font-size:.82rem;
+  font-weight:700;
+}
+
+.jnb-nav-section{
+  margin-top:20px;
+}
+
+.jnb-nav-title{
+  font-size:.78rem;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  margin:0 0 12px;
+}
+
+.jnb-nav-list{
+  display:grid;
+  gap:8px;
+}
+
+.jnb-nav-link{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 14px;
+  border-radius:14px;
+  border:1px solid transparent;
+  background:#111111;
+  color:#e8eef7;
+  transition:.2s ease;
+}
+
+.jnb-nav-link:hover{
+  border-color:var(--line);
+  background:#171717;
+}
+
+.jnb-nav-link.active{
+  background:#221905;
+  border-color:#d4af37;
+}
+
+.jnb-main{
+  min-width:0;
+}
+
+.jnb-topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  backdrop-filter:none;
+  background:rgba(9,9,9,.8);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:16px 22px;
+}
+
+.jnb-topbar-left h1{
+  margin:0;
+  font-size:1.3rem;
+}
+
+.jnb-topbar-left p{
+  margin:5px 0 0;
+  color:var(--muted);
+  font-size:.9rem;
+}
+
+.jnb-topbar-right{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.jnb-chip{
+  padding:9px 12px;
+  border-radius:999px;
+  background:#121212;
+  border:1px solid var(--line);
+  color:#fff;
+  font-size:.85rem;
+}
+
+.jnb-btn{
+  border:none;
+  border-radius:14px;
+  padding:12px 16px;
+  font-weight:800;
+  font-size:.92rem;
+  cursor:pointer;
+}
+
+.jnb-btn-primary{
+  background:#d4af37;
+  color:#090909;
+}
+
+.jnb-btn-secondary{
+  background:#141414;
+  color:#fff;
+  border:1px solid var(--line);
+}
+
+.jnb-content{
+  padding:22px;
+}
+
+.jnb-panel{
+  border:1px solid var(--line);
+  background:#111111;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:22px;
+}
+
+.jnb-grid{
+  display:grid;
+  gap:16px;
+}
+
+.jnb-grid-2{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+.jnb-grid-3{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+.jnb-empty{
+  color:var(--muted);
+}
+
+.jnb-status{
+  display:none;
+  margin-top:16px;
+  padding:14px 16px;
+  border-radius:14px;
+  line-height:1.6;
+}
+
+.jnb-status.show{
+  display:block;
+}
+
+.jnb-status.success{
+  background:rgba(31,157,97,.14);
+  border:1px solid rgba(31,157,97,.3);
+}
+
+.jnb-status.error{
+  background:rgba(217,107,69,.12);
+  border:1px solid rgba(217,107,69,.28);
+}
+
+.jnb-status.info{
+  background:rgba(245,215,110,.1);
+  border:1px solid rgba(245,215,110,.24);
+}
+
+@media (max-width:1080px){
+  .jnb-app{
+    grid-template-columns:1fr;
+  }
+
+  .jnb-sidebar{
+    position:relative;
+    height:auto;
+    border-right:none;
+    border-bottom:1px solid var(--line);
+  }
+}
+
+@media (max-width:760px){
+  .jnb-grid-2,.jnb-grid-3{
+    grid-template-columns:1fr;
+  }
+
+  .jnb-topbar{
+    padding:14px 16px;
+  }
+
+  .jnb-content{
+    padding:16px;
+  }
+}

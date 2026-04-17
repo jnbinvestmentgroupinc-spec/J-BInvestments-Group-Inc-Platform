@@ -1,0 +1,472 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Carrier Portal — Invoices</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="broker-dashboard.css"/>
+  <link rel="stylesheet" href="carrier-invoices.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body data-page="carrier-invoices">
+<div class="app" id="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brandMark">J&amp;B</div>
+      <div class="brandText">
+        <div class="brandTitle">Carrier Portal</div>
+        <div class="brandSub">Billing • Factoring • QuickPay</div>
+      </div>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Carrier Ops</div>
+      <nav class="nav" id="nav">
+        <a class="navItem" href="carrier-dashboard.html"><span class="navIcon">📊</span><span>Dashboard</span></a>
+        <a class="navItem" href="carrier-loads.html"><span class="navIcon">🚚</span><span>Find Loads</span></a>
+        <a class="navItem" href="carrier-dispatch.html"><span class="navIcon">🧠</span><span>Dispatch Center</span></a>
+        <a class="navItem" href="carrier-tracking.html"><span class="navIcon">🛰️</span><span>Tracking</span></a>
+        <a class="navItem" href="carrier-documents.html"><span class="navIcon">📁</span><span>Documents</span></a>
+        <a class="navItem" href="carrier-messages.html"><span class="navIcon">💬</span><span>Messages</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Money</div>
+      <nav class="nav">
+        <a class="navItem active" href="carrier-invoices.html"><span class="navIcon">💳</span><span>Invoices</span></a>
+        <a class="navItem" href="carrier-settlements.html"><span class="navIcon">🏦</span><span>Settlements</span></a>
+        <a class="navItem" href="carrier-analytics.html"><span class="navIcon">📈</span><span>Analytics</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Compliance</div>
+      <nav class="nav">
+        <a class="navItem" href="carrier-compliance.html"><span class="navIcon">✅</span><span>Compliance</span></a>
+        <a class="navItem" href="carrier-claims.html"><span class="navIcon">⚠️</span><span>Claims</span></a>
+        <a class="navItem" href="carrier-fleet.html"><span class="navIcon">🚛</span><span>Fleet &amp; Drivers</span></a>
+        <a class="navItem" href="carrier-settings.html"><span class="navIcon">⚙️</span><span>Settings</span></a>
+      </nav>
+    </div>
+
+    <div class="sideFooter">
+      <div class="userCard">
+        <div class="avatar" id="userAvatar">CP</div>
+        <div class="userMeta">
+          <div class="userName" id="userName">Carrier Ops</div>
+          <div class="userRole" id="userRole">Billing</div>
+        </div>
+        <button class="ghost" id="logoutBtn" title="Logout" type="button">⎋</button>
+      </div>
+      <button class="collapseBtn" id="collapseBtn" type="button">Collapse</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="iconBtn mobileOnly" id="mobileMenuBtn" aria-label="Open menu" type="button">☰</button>
+
+      <div class="topLeft">
+        <div class="pageTitle" id="pageTitle">Invoices</div>
+        <div class="crumbs" id="crumbs">Create • Submit • Track • QuickPay</div>
+      </div>
+
+      <div class="topRight">
+        <div class="pill" id="tenantPill">Carrier: <span id="carrierName">Your Company</span></div>
+        <div class="pill subtle" id="timePill">Local: <span id="localTime">--</span></div>
+
+        <div class="searchWrap u-inline-0053">
+          <input class="search" id="globalSearch" placeholder="Search invoice #, load #, broker, status…" />
+          <div class="kbd">Ctrl K</div>
+        </div>
+
+        <button class="linkBtn" id="exportBtn" type="button">Export</button>
+        <button class="primaryBtn" id="newInvoiceBtn" type="button">+ New Invoice</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="grid carrier-invoices-layout">
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Billing Snapshot</div>
+              <div class="cardSub">Track cashflow, missing docs, and submission status.</div>
+            </div>
+            <div class="u-inline-0054">
+              <span class="badge">A/R</span>
+              <button class="linkBtn" id="refreshBtn" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Outstanding</div>
+              <div class="u-inline-0039" id="outstandingValue">—</div>
+              <div class="tmuted u-inline-0023">Unpaid invoices</div>
+            </div>
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Ready to Submit</div>
+              <div class="u-inline-0039" id="readyValue">—</div>
+              <div class="tmuted u-inline-0023">All docs attached</div>
+            </div>
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Missing Docs</div>
+              <div class="u-inline-0039" id="missingDocsValue">—</div>
+              <div class="tmuted u-inline-0023">POD / BOL / receipts</div>
+            </div>
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">QuickPay Eligible</div>
+              <div class="u-inline-0039" id="quickPayEligibleValue">—</div>
+              <div class="tmuted u-inline-0023">Based on broker terms</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0044 carrier-invoices-builder">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Invoice Builder</div>
+              <div class="cardSub">Build invoice from delivered load + accessorials.</div>
+            </div>
+            <span class="badge">Create</span>
+          </div>
+
+          <div class="grid u-inline-0055">
+            <select class="search u-inline-0050" id="builderLoadSelect"></select>
+
+            <select class="search u-inline-0050" id="builderBrokerSelect">
+              <option value="">Broker / Customer</option>
+            </select>
+
+            <input class="search u-inline-0050" id="builderInvoiceNumber" placeholder="Invoice #">
+            <input class="search u-inline-0050" id="builderInvoiceDate" type="date">
+
+            <input class="search u-inline-0050" id="builderLinehaul" placeholder="Linehaul Amount">
+            <select class="search u-inline-0050" id="builderTerms">
+              <option value="Net 30">Terms: Net 30</option>
+              <option value="QuickPay 2%">Terms: QuickPay 2%</option>
+              <option value="Net 15">Terms: Net 15</option>
+              <option value="Net 45">Terms: Net 45</option>
+            </select>
+
+            <div class="card u-inline-0051">
+              <strong>Accessorials</strong>
+              <div class="tmuted u-inline-0043">Add detention, lumper, layover, TONU, etc.</div>
+
+              <div class="grid u-inline-0058">
+                <select class="search u-inline-0050" id="builderAccessorialType">
+                  <option value="Detention">Add: Detention</option>
+                  <option value="Lumper">Lumper</option>
+                  <option value="Layover">Layover</option>
+                  <option value="TONU">TONU</option>
+                  <option value="Stop Off">Stop Off</option>
+                  <option value="Reefer Fuel">Reefer Fuel</option>
+                  <option value="Scale Ticket">Scale Ticket</option>
+                  <option value="Other">Other</option>
+                </select>
+                <input class="search u-inline-0050" id="builderAccessorialAmount" placeholder="$ Amount">
+                <input class="search u-inline-0020" id="builderAccessorialNotes" placeholder="Notes / reference (optional)">
+              </div>
+
+              <div class="u-inline-0009">
+                <button class="linkBtn" id="addAccessorialBtn" type="button">+ Add Accessorial</button>
+                <button class="linkBtn" id="attachReceiptBtn" type="button">Attach Receipt</button>
+              </div>
+
+              <div class="tableWrap u-inline-0010">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Type</th>
+                      <th>Amount</th>
+                      <th>Notes</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="accessorialTableBody">
+                    <tr>
+                      <td colspan="4" class="tmuted u-inline-0047">No accessorials added.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card u-inline-0051">
+              <strong>Totals</strong>
+              <div class="grid u-inline-0058">
+                <div class="card u-inline-0075">
+                  <div class="tmuted u-inline-0023">Linehaul</div>
+                  <div class="u-inline-0065" id="totalLinehaulValue">—</div>
+                </div>
+                <div class="card u-inline-0075">
+                  <div class="tmuted u-inline-0023">Accessorials</div>
+                  <div class="u-inline-0065" id="totalAccessorialsValue">—</div>
+                </div>
+                <div class="card u-inline-0075">
+                  <div class="tmuted u-inline-0023">Total</div>
+                  <div class="u-inline-0065" id="totalInvoiceValue">—</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="u-inline-0066">
+              <button class="primaryBtn" id="saveDraftBtn" type="button">Save Draft</button>
+              <button class="linkBtn" id="previewBtn" type="button">Preview</button>
+              <button class="linkBtn" id="submitBtn" type="button">Submit</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0040 carrier-invoices-queue">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Invoice Work Queue</div>
+              <div class="cardSub">Everything you need to get paid: docs, status, factoring, quickpay.</div>
+            </div>
+            <div class="u-inline-0008">
+              <button class="linkBtn" id="quickPayBtn" type="button">QuickPay</button>
+              <button class="linkBtn" id="factoringBtn" type="button">Factoring</button>
+              <button class="linkBtn" id="bulkBtn" type="button">Bulk</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0055">
+            <select class="search u-inline-0038" id="queueStatusFilter">
+              <option value="">Status: Any</option>
+              <option value="Draft">Draft</option>
+              <option value="Ready">Ready</option>
+              <option value="Submitted">Submitted</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Paid">Paid</option>
+            </select>
+            <select class="search u-inline-0038" id="queueDocsFilter">
+              <option value="">Docs: Any</option>
+              <option value="Complete">Complete</option>
+              <option value="Missing POD">Missing POD</option>
+              <option value="Missing BOL">Missing BOL</option>
+              <option value="Missing Receipts">Missing Receipts</option>
+            </select>
+            <select class="search u-inline-0038" id="queueTermsFilter">
+              <option value="">Terms: Any</option>
+              <option value="Net 30">Net 30</option>
+              <option value="Net 15">Net 15</option>
+              <option value="QuickPay 2%">QuickPay</option>
+            </select>
+            <select class="search u-inline-0038" id="queueSortFilter">
+              <option value="newest">Sort: Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="amount_desc">Amount High → Low</option>
+              <option value="amount_asc">Amount Low → High</option>
+              <option value="due">Due Soon</option>
+            </select>
+          </div>
+
+          <div class="tableWrap u-inline-0010">
+            <table>
+              <thead>
+              <tr>
+                <th><input type="checkbox" aria-label="select all" id="selectAllInvoices"></th>
+                <th>Invoice</th>
+                <th>Load</th>
+                <th>Broker</th>
+                <th>Amount</th>
+                <th>Docs</th>
+                <th>Status</th>
+                <th>Terms</th>
+                <th>Due</th>
+                <th>Actions</th>
+              </tr>
+              </thead>
+              <tbody id="invoiceTableBody">
+                <tr>
+                  <td colspan="10" class="tmuted u-inline-0047">Loading invoices...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="u-inline-0056 carrier-invoices-pagination">
+            <div class="tmuted">Tip: Create invoice-ready sets per load in Documents to submit faster.</div>
+            <div class="u-inline-0008">
+              <button class="linkBtn" type="button">Prev</button>
+              <button class="linkBtn" type="button">1</button>
+              <button class="linkBtn" type="button">2</button>
+              <button class="linkBtn" type="button">Next</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Get Paid Faster</div>
+              <div class="cardSub">Enable QuickPay or connect factoring (visual-only for now).</div>
+            </div>
+            <div class="u-inline-0008">
+              <button class="linkBtn" id="connectFactorBtn" type="button">Connect Factor</button>
+              <button class="linkBtn" id="quickPayRulesBtn" type="button">QuickPay Rules</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <div class="card u-inline-0075">
+              <strong>QuickPay</strong>
+              <div class="tmuted u-inline-0043">Offer discount for faster payout.</div>
+              <div class="u-inline-0009">
+                <button class="linkBtn" id="enableQuickPayBtn" type="button">Enable</button>
+                <button class="linkBtn" id="configureQuickPayBtn" type="button">Configure</button>
+              </div>
+            </div>
+
+            <div class="card u-inline-0075">
+              <strong>Factoring</strong>
+              <div class="tmuted u-inline-0043">Assign invoices to factoring company.</div>
+              <div class="u-inline-0009">
+                <button class="linkBtn" id="connectFactoringBtn2" type="button">Connect</button>
+                <button class="linkBtn" id="assignFactoringBtn" type="button">Assign</button>
+              </div>
+            </div>
+
+            <div class="card u-inline-0075">
+              <strong>Disputes &amp; Rejections</strong>
+              <div class="tmuted u-inline-0043">Track rejections, fix docs, resubmit.</div>
+              <div class="u-inline-0009">
+                <button class="linkBtn" id="viewDisputesBtn" type="button">View Disputes</button>
+                <button class="linkBtn" id="resubmitBtn" type="button">Resubmit</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal hidden" id="newInvoiceModal">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard u-inline-0049 carrier-invoices-modal">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">New Invoice</div>
+        <div class="tmuted u-inline-0023">Create an invoice for a delivered load with required docs.</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+      <select class="search u-inline-0048" id="modalLoadSelect"></select>
+      <input class="search u-inline-0048" id="modalInvoiceNumber" placeholder="Invoice #">
+      <input class="search u-inline-0048" id="modalInvoiceDate" type="date">
+
+      <input class="search u-inline-0050" id="modalBillTo" placeholder="Bill To (Broker/Shipper)">
+      <select class="search u-inline-0050" id="modalTerms">
+        <option value="Net 30">Terms: Net 30</option>
+        <option value="Net 15">Terms: Net 15</option>
+        <option value="QuickPay 2%">Terms: QuickPay</option>
+      </select>
+
+      <input class="search u-inline-0048" id="modalLinehaul" placeholder="Linehaul Amount">
+      <input class="search u-inline-0048" id="modalFuel" placeholder="Fuel Surcharge (optional)">
+      <input class="search u-inline-0048" id="modalOther" placeholder="Other charges (optional)">
+
+      <div class="card u-inline-0051">
+        <strong>Required Documents</strong>
+        <div class="tmuted u-inline-0043">Attach before submission: POD + BOL (+ receipts).</div>
+        <div class="u-inline-0009">
+          <button class="linkBtn" type="button">Attach POD</button>
+          <button class="linkBtn" type="button">Attach BOL</button>
+          <button class="linkBtn" type="button">Attach Receipts</button>
+          <button class="linkBtn" type="button">Open Vault</button>
+        </div>
+      </div>
+
+      <input class="search u-inline-0020" id="modalNotes" placeholder="Notes (optional)">
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="primaryBtn" id="createDraftModalBtn" type="button">Create Draft</button>
+      <button class="linkBtn" data-close="true" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="invoiceDrawer">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard u-inline-0057">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle" id="drawerTitle">Invoice —</div>
+        <div class="tmuted u-inline-0023" id="drawerSub">Load • Broker • Terms</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="u-inline-0001">
+      <div class="grid u-inline-0021">
+
+        <div class="card u-inline-0051">
+          <strong>Status</strong>
+          <div class="tmuted u-inline-0043">Track submission and payment.</div>
+          <div class="u-inline-0009" id="drawerStatusBadges"></div>
+          <div class="u-inline-0028">
+            <button class="primaryBtn" id="drawerSubmitBtn" type="button">Submit</button>
+            <button class="linkBtn" id="drawerPdfBtn" type="button">Generate PDF</button>
+            <button class="linkBtn" id="drawerEmailBtn" type="button">Send Email</button>
+            <button class="linkBtn" id="drawerPaidBtn" type="button">Mark Paid</button>
+          </div>
+        </div>
+
+        <div class="card u-inline-0051">
+          <strong>Documents</strong>
+          <div class="tmuted u-inline-0043">POD + BOL required.</div>
+          <div class="u-inline-0009">
+            <button class="linkBtn" id="drawerAttachPodBtn" type="button">Attach POD</button>
+            <button class="linkBtn" id="drawerAttachBolBtn" type="button">Attach BOL</button>
+            <button class="linkBtn" id="drawerOpenVaultBtn" type="button">Open Vault</button>
+          </div>
+        </div>
+
+        <div class="card u-inline-0051">
+          <strong>Line Items</strong>
+          <div class="tableWrap u-inline-0010">
+            <table>
+              <thead>
+              <tr>
+                <th>Item</th>
+                <th>Amount</th>
+              </tr>
+              </thead>
+              <tbody id="drawerLineItemsBody"></tbody>
+            </table>
+          </div>
+          <div class="u-inline-0009">
+            <button class="linkBtn" id="drawerAddAccessorialBtn" type="button">Add Accessorial</button>
+            <button class="linkBtn" id="drawerEditBtn" type="button">Edit</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toastWrap" id="toastWrap"></div>
+
+<script type="module" src="carrier-invoices.js"></script>
+</body>
+</html>
+

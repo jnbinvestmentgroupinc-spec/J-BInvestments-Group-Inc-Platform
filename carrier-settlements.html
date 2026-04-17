@@ -1,0 +1,413 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Carrier Portal — Settlements</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="broker-dashboard.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body data-page="carrier-settlements">
+<div class="app" id="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brandMark">J&amp;B</div>
+      <div class="brandText">
+        <div class="brandTitle">Carrier Portal</div>
+        <div class="brandSub">Settlements • Payouts • Statements</div>
+      </div>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Carrier Ops</div>
+      <nav class="nav" id="nav">
+        <a class="navItem" href="carrier-dashboard.html"><span class="navIcon">📊</span><span>Dashboard</span></a>
+        <a class="navItem" href="carrier-loads.html"><span class="navIcon">🚚</span><span>Find Loads</span></a>
+        <a class="navItem" href="carrier-dispatch.html"><span class="navIcon">🧠</span><span>Dispatch Center</span></a>
+        <a class="navItem" href="carrier-tracking.html"><span class="navIcon">🛰️</span><span>Tracking</span></a>
+        <a class="navItem" href="carrier-documents.html"><span class="navIcon">📁</span><span>Documents</span></a>
+        <a class="navItem" href="carrier-messages.html"><span class="navIcon">💬</span><span>Messages</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Money</div>
+      <nav class="nav">
+        <a class="navItem" href="carrier-invoices.html"><span class="navIcon">💳</span><span>Invoices</span></a>
+        <a class="navItem active" href="carrier-settlements.html"><span class="navIcon">🏦</span><span>Settlements</span></a>
+        <a class="navItem" href="carrier-analytics.html"><span class="navIcon">📈</span><span>Analytics</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Compliance</div>
+      <nav class="nav">
+        <a class="navItem" href="carrier-compliance.html"><span class="navIcon">✅</span><span>Compliance</span></a>
+        <a class="navItem" href="carrier-claims.html"><span class="navIcon">⚠️</span><span>Claims</span></a>
+        <a class="navItem" href="carrier-fleet.html"><span class="navIcon">🚛</span><span>Fleet &amp; Drivers</span></a>
+        <a class="navItem" href="carrier-settings.html"><span class="navIcon">⚙️</span><span>Settings</span></a>
+      </nav>
+    </div>
+
+    <div class="sideFooter">
+      <div class="userCard">
+        <div class="avatar" id="userAvatar">CP</div>
+        <div class="userMeta">
+          <div class="userName" id="userName">Carrier Ops</div>
+          <div class="userRole" id="userRole">Settlements</div>
+        </div>
+        <button class="ghost" id="logoutBtn" title="Logout" type="button">⎋</button>
+      </div>
+      <button class="collapseBtn" id="collapseBtn" type="button">Collapse</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="iconBtn mobileOnly" id="mobileMenuBtn" aria-label="Open menu" type="button">☰</button>
+
+      <div class="topLeft">
+        <div class="pageTitle" id="pageTitle">Settlements</div>
+        <div class="crumbs" id="crumbs">Payouts • Remittance • Deductions • Statements</div>
+      </div>
+
+      <div class="topRight">
+        <div class="pill" id="tenantPill">Carrier: <span id="carrierName">Your Company</span></div>
+        <div class="pill subtle" id="timePill">Local: <span id="localTime">--</span></div>
+
+        <div class="searchWrap u-inline-0053">
+          <input class="search" id="globalSearch" placeholder="Search settlement #, invoice #, load #, date…" />
+          <div class="kbd">Ctrl K</div>
+        </div>
+
+        <button class="linkBtn" id="downloadAllBtn" type="button">Download</button>
+        <button class="primaryBtn" id="requestPayoutBtn" type="button">Request Payout</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="grid">
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Payout Snapshot</div>
+              <div class="cardSub">Know what’s paid, pending, and held for missing docs/disputes.</div>
+            </div>
+            <div class="u-inline-0054">
+              <span class="badge">Cashflow</span>
+              <button class="linkBtn" id="refreshBtn" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Paid (30 days)</div>
+              <div class="u-inline-0039" id="paid30Value">—</div>
+              <div class="tmuted u-inline-0023">Deposited</div>
+            </div>
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Pending</div>
+              <div class="u-inline-0039" id="pendingValue">—</div>
+              <div class="tmuted u-inline-0023">Scheduled payouts</div>
+            </div>
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">On Hold</div>
+              <div class="u-inline-0039" id="onHoldValue">—</div>
+              <div class="tmuted u-inline-0023">Docs/disputes</div>
+            </div>
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Fees (30 days)</div>
+              <div class="u-inline-0039" id="fees30Value">—</div>
+              <div class="tmuted u-inline-0023">QuickPay/factoring</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0040">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Settlement Timeline</div>
+              <div class="cardSub">Weekly/bi-weekly remittance with downloadable statements.</div>
+            </div>
+            <div class="u-inline-0008">
+              <button class="linkBtn" id="exportBtn" type="button">Export</button>
+              <button class="linkBtn" id="filtersBtn" type="button">Filters</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0055">
+            <select class="search u-inline-0038" id="statusFilter">
+              <option value="">Status: Any</option>
+              <option value="Paid">Paid</option>
+              <option value="Pending">Pending</option>
+              <option value="On Hold">On Hold</option>
+            </select>
+            <select class="search u-inline-0038" id="methodFilter">
+              <option value="">Method: Any</option>
+              <option value="ACH">ACH</option>
+              <option value="Wire">Wire</option>
+              <option value="QuickPay">QuickPay</option>
+              <option value="Factoring">Factoring</option>
+            </select>
+            <input class="search u-inline-0038" id="dateFilter" type="date">
+            <select class="search u-inline-0038" id="sortFilter">
+              <option value="newest">Sort: Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="net_desc">Amount High → Low</option>
+              <option value="net_asc">Amount Low → High</option>
+            </select>
+          </div>
+
+          <div class="tableWrap u-inline-0010">
+            <table>
+              <thead>
+              <tr>
+                <th>Settlement</th>
+                <th>Period</th>
+                <th>Method</th>
+                <th>Gross</th>
+                <th>Fees</th>
+                <th>Deductions</th>
+                <th>Net</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+              </thead>
+              <tbody id="settlementsTableBody">
+                <tr>
+                  <td colspan="9" class="tmuted u-inline-0047">Loading settlements...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="u-inline-0056">
+            <div class="tmuted">Tip: Missing POD/BOL will hold settlement. Keep invoice-ready sets in Documents.</div>
+            <div class="u-inline-0008">
+              <button class="linkBtn" type="button">Prev</button>
+              <button class="linkBtn" type="button">1</button>
+              <button class="linkBtn" type="button">2</button>
+              <button class="linkBtn" type="button">Next</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0044">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Banking &amp; Deductions</div>
+              <div class="cardSub">Track fees and deductions by settlement.</div>
+            </div>
+            <span class="badge">Finance</span>
+          </div>
+
+          <div class="noteList u-inline-0010">
+            <div class="noteItem">
+              <div class="noteTop">
+                <strong>Bank Account</strong>
+                <span class="badge" id="bankMethodBadge">ACH</span>
+              </div>
+              <div class="noteBody" id="bankAccountNote">Routing/Account saved in Settings (masked).</div>
+              <div class="u-inline-0060">
+                <button class="linkBtn" id="manageBankBtn" type="button">Manage</button>
+                <button class="linkBtn" id="bankVerifyBtn" type="button">Verification</button>
+              </div>
+            </div>
+
+            <div class="noteItem">
+              <div class="noteTop">
+                <strong>QuickPay Fees</strong>
+                <span class="badge" id="quickPayFeeBadge">2%</span>
+              </div>
+              <div class="noteBody">Fees depend on broker terms and program rules.</div>
+              <div class="u-inline-0060">
+                <button class="linkBtn" id="quickPayRulesBtn" type="button">Rules</button>
+                <button class="linkBtn" id="eligibleInvoicesBtn" type="button">Eligible Invoices</button>
+              </div>
+            </div>
+
+            <div class="noteItem">
+              <div class="noteTop">
+                <strong>Deductions</strong>
+                <span class="badge">Ops</span>
+              </div>
+              <div class="noteBody">Chargebacks, claims offsets, fuel advances, escrow, etc.</div>
+              <div class="u-inline-0060">
+                <button class="linkBtn" id="viewDeductionsBtn" type="button">View</button>
+                <button class="linkBtn" id="disputeDeductionBtn" type="button">Dispute</button>
+              </div>
+            </div>
+
+            <div class="noteItem">
+              <div class="noteTop">
+                <strong>Statements</strong>
+                <span class="badge">PDF</span>
+              </div>
+              <div class="noteBody">Download settlement PDFs for bookkeeping/taxes.</div>
+              <div class="u-inline-0060">
+                <button class="linkBtn" id="downloadStatementsBtn" type="button">Download</button>
+                <button class="linkBtn" id="emailStatementsBtn" type="button">Send to Email</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Deductions &amp; Fees Ledger</div>
+              <div class="cardSub">Line-item ledger for transparency.</div>
+            </div>
+            <button class="linkBtn" id="exportLedgerBtn" type="button">Export</button>
+          </div>
+
+          <div class="tableWrap">
+            <table>
+              <thead>
+              <tr>
+                <th>Date</th>
+                <th>Settlement</th>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Reference</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+              </thead>
+              <tbody id="ledgerTableBody">
+                <tr>
+                  <td colspan="7" class="tmuted u-inline-0047">Loading ledger...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal hidden" id="payoutModal">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard u-inline-0049">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Request Payout</div>
+        <div class="tmuted u-inline-0023">Request early payout for eligible invoices.</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+      <select class="search u-inline-0048" id="payoutMethodSelect">
+        <option value="ACH">Method: ACH</option>
+        <option value="QuickPay">Method: QuickPay</option>
+        <option value="Wire">Method: Wire</option>
+      </select>
+
+      <select class="search u-inline-0048" id="payoutInvoiceSelect"></select>
+
+      <input class="search u-inline-0048" id="payoutAmountInput" placeholder="Requested Amount">
+
+      <div class="card u-inline-0051">
+        <strong>Eligibility Rules</strong>
+        <div class="tmuted u-inline-0043">
+          Requires: invoice submitted + docs complete + broker-approved terms.
+        </div>
+        <div class="u-inline-0009">
+          <button class="linkBtn" id="checkEligibilityBtn" type="button">Check Eligibility</button>
+          <button class="linkBtn" id="viewTermsBtn" type="button">View Terms</button>
+        </div>
+      </div>
+
+      <input class="search u-inline-0020" id="payoutNotesInput" placeholder="Notes (optional)">
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="primaryBtn" id="submitPayoutRequestBtn" type="button">Submit Request</button>
+      <button class="linkBtn" data-close="true" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="settlementDrawer">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard u-inline-0057">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle" id="drawerTitle">Settlement —</div>
+        <div class="tmuted u-inline-0023" id="drawerSub">Period • Method • Status</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="u-inline-0001">
+      <div class="grid u-inline-0021">
+
+        <div class="card u-inline-0051">
+          <strong>Summary</strong>
+          <div class="grid u-inline-0058">
+            <div class="card u-inline-0042">
+              <div class="tmuted u-inline-0023">Gross</div>
+              <div class="u-inline-0065" id="drawerGrossValue">$—</div>
+            </div>
+            <div class="card u-inline-0042">
+              <div class="tmuted u-inline-0023">Net</div>
+              <div class="u-inline-0065" id="drawerNetValue">$—</div>
+            </div>
+            <div class="card u-inline-0042">
+              <div class="tmuted u-inline-0023">Fees</div>
+              <div class="u-inline-0065" id="drawerFeesValue">$—</div>
+            </div>
+            <div class="card u-inline-0042">
+              <div class="tmuted u-inline-0023">Deductions</div>
+              <div class="u-inline-0065" id="drawerDeductionsValue">$—</div>
+            </div>
+          </div>
+
+          <div class="u-inline-0028">
+            <button class="primaryBtn" id="drawerDownloadStatementBtn" type="button">Download Statement</button>
+            <button class="linkBtn" id="drawerEmailBtn" type="button">Send Email</button>
+            <button class="linkBtn" id="drawerDisputeBtn" type="button">Dispute Line</button>
+          </div>
+        </div>
+
+        <div class="card u-inline-0051">
+          <strong>Invoices Included</strong>
+          <div class="tableWrap u-inline-0010">
+            <table>
+              <thead>
+              <tr>
+                <th>Invoice</th>
+                <th>Load</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+              </thead>
+              <tbody id="drawerInvoicesBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toastWrap" id="toastWrap"></div>
+
+<script type="module" src="carrier-settlements.js"></script>
+</body>
+</html>
+

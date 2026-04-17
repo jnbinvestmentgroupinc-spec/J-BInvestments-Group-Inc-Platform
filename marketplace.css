@@ -1,0 +1,187 @@
+.marketplace-hero .hero-copy h1 {
+  max-width: 920px;
+}
+
+.market-kicker {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 225, 0, 0.45);
+  border-radius: 999px;
+  font-size: 12px;
+  color: #ffe100;
+}
+
+.fee-grid {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.fee-grid div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid rgba(255, 225, 0, 0.18);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.marketplace-form-panel {
+  padding: 20px;
+}
+
+.fee-preview {
+  border: 1px solid rgba(255, 225, 0, 0.25);
+  background: rgba(255, 225, 0, 0.08);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #fff8d7;
+}
+
+.marketplace-filters {
+  margin-bottom: 14px;
+}
+
+.listing-feed {
+  display: grid;
+  gap: 14px;
+}
+
+.listing-card {
+  border: 1px solid rgba(255, 225, 0, 0.16);
+  border-radius: 18px;
+  background: rgba(8, 8, 8, 0.72);
+  padding: 16px;
+}
+
+.listing-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.listing-title {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.listing-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: #ffe100;
+  font-size: 13px;
+}
+
+.listing-route {
+  margin-top: 10px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.listing-description {
+  margin-top: 10px;
+  color: #ffefad;
+  line-height: 1.45;
+}
+
+.listing-stats {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.listing-stat {
+  border: 1px solid rgba(255, 225, 0, 0.14);
+  border-radius: 12px;
+  padding: 10px;
+  background: rgba(255, 225, 0, 0.05);
+}
+
+.listing-stat strong {
+  display: block;
+  font-size: 12px;
+  color: #ffe100;
+  margin-bottom: 6px;
+}
+
+.listing-stat span {
+  color: #fff;
+  font-size: 14px;
+}
+
+.listing-photos {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.listing-photos img {
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 225, 0, 0.24);
+}
+
+.bid-wrap {
+  margin-top: 14px;
+}
+
+.bid-wrap summary {
+  cursor: pointer;
+  color: #ffe100;
+  font-weight: 700;
+}
+
+.bid-form-grid {
+  margin-top: 10px;
+  display: grid;
+  gap: 10px;
+}
+
+.bid-fee-preview {
+  border: 1px solid rgba(255, 225, 0, 0.25);
+  background: rgba(255, 225, 0, 0.08);
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 13px;
+}
+
+.listing-bids {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.bid-item {
+  border: 1px solid rgba(255, 225, 0, 0.14);
+  border-radius: 10px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.bid-item-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.listing-empty {
+  padding: 20px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .listing-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

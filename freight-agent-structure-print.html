@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freight Agent Data Structure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="freight-agent-structure-print.css">
+</head>
+<body>
+  <main class="page">
+    <h1>Freight Agent Data Structure</h1>
+    <p class="lead">Printable Firestore structure for freight-agent signup, application review, onboarding, and dashboard records.</p>
+
+    <div class="callout">
+      <strong>Recommended model:</strong>
+      applicants begin as application records under the broker, then convert into live platform users with role <code>FREIGHT_AGENT</code> after approval.
+    </div>
+
+    <h2>1. Minimum Working Structure</h2>
+    <pre>users/{uid}
+tenants/jnb_platform/auth_registry/{uid}
+tenants/jnb_platform/logistics/core/brokers/{brokerId}/agent_applications/{applicationId}
+tenants/jnb_platform/logistics/core/brokers/{brokerId}/agent_applications/{applicationId}/activity/{activityId}
+tenants/jnb_platform/logistics/core/brokers/{brokerId}/agent_applications/{applicationId}/documents/{documentId}
+tenants/jnb_platform/logistics/core/brokers/{brokerId}/agent_applications/{applicationId}/status_history/{historyId}
+tenants/jnb_platform/logistics/core/brokers/{brokerId}/commissions/{commissionId}</pre>
+
+    <h2>2. Status Flow</h2>
+    <pre>Application statuses:
+"draft"
+"in_progress"
+"submitted"
+"under_review"
+"approved"
+"rejected"
+
+Approval statuses:
+"pending"
+"approved"
+"rejected"
+
+Live user statuses:
+"PENDING_REVIEW"
+"ACTIVE"
+"REJECTED"</pre>
+
+    <h2>3. users/{uid}</h2>
+    <h3>Purpose</h3>
+    <p>Main live account record used by login, auth guards, dashboards, and page routing after the freight agent is approved.</p>
+    <h3>Suggested structure</h3>
+    <pre>{
+  "uid": "auth_uid",
+  "email": "agent@email.com",
+  "fullName": "Jane Agent",
+  "firstName": "Jane",
+  "lastName": "Agent",
+  "displayName": "Jane Agent",
+  "phone": "3170000000",
+  "photoURL": "",
+  "role": "FREIGHT_AGENT",
+  "accountType": "platform_user",
+  "primaryModule": "logistics",
+  "status": "ACTIVE",
+  "planType": "standard",
+  "brokerId": "broker_doc_id",
+  "carrierId": "",
+  "businessId": "broker_doc_id",
+  "defaultDashboard": "agent-dashboard.html",
+  "lastLoginAt": null,
+  "lastActiveAt": null,
+  "createdAt": "timestamp",
+  "updatedAt": "timestamp",
+  "createdBy": "auth_uid",
+  "permissions": {
+    "canViewOwnProfile": true,
+    "canSubmitApplications": true,
+    "canAccessBrokerAdmin": false,
+    "canAccessDispatch": false,
+    "canAccessCommissions": false,
+    "canAccessCarrierPortal": false,
+    "canAccessReports": false
+  },
+  "profile": {
+    "dob": "1993-04-26",
+    "secondaryPhone": "",
+    "title": "Freight Agent",
+    "companyName": "",
+    "dbaName": "",
+    "usdotNumber": "",
+    "mcNumber": "",
+    "companyWebsite": "",
+    "experienceLevel": "experienced",
+    "territory": "Midwest",
+    "professionalSummary": "Freight sales and lane development background",
+    "onboardingComplete": false
+  },
+  "address": {
+    "address1": "3102 Radford Dr",
+    "address2": "",
+    "city": "Indianapolis",
+    "state": "IN",
+    "zip": "46226",
+    "country": "USA"
+  },
+  "contactPreferences": {
+    "email": true,
+    "sms": true,
+    "phone": true
+  },
+  "uiPreferences": {
+    "theme": "dark"
+  },
+  "activitySummary": {
+    "loginCount": 0
+  }
+}</pre>
+
+    <h3>Applicant version</h3>
+    <p>Before approval, the account can stay as:</p>
+    <pre>{
+  "role": "APPLICANT",
+  "accountType": "application_user",
+  "status": "PENDING_REVIEW"
+}</pre>
+
+    <h2>4. tenants/jnb_platform/auth_registry/{uid}</h2>
+    <h3>Purpose</h3>
+    <p>Lightweight auth mirror used by shared session logic and recovery when the full user document is incomplete.</p>
+    <h3>Suggested structure</h3>
+    <pre>{
+  "uid": "auth_uid",
+  "email": "agent@email.com",
+  "fullName": "Jane Agent",
+  "role": "FREIGHT_AGENT",
+  "brokerId": "broker_doc_id",
+  "carrierId": "",
+  "businessId": "broker_doc_id",
+  "status": "ACTIVE",
+  "defaultDashboard": "agent-dashboard.html",
+  "updatedAt": "timestamp",
+  "createdAt": "timestamp"
+}</pre>
+
+    <h2>5. agent_applications/{applicationId}</h2>
+    <h3>Path</h3>
+    <pre>tenants/jnb_platform/logistics/core/brokers/{brokerId}/agent_applications/{applicationId}</pre>
+    <h3>Purpose</h3>
+    <p>Main onboarding and review record for a freight-agent applicant.</p>
+    <h3>Suggested structure</h3>
+    <pre>{
+  "applicationId": "application_doc_id",
+  "brokerId": "broker_doc_id",
+  "applicationNumber": "JNB-AGT-1712345678901",
+  "status": "draft",
+  "reviewStatus": "pending",
+  "approvalStatus": "pending",
+  "currentStep": 1,
+  "completionPercent": 0,
+  "submitted": false,
+  "submittedAt": null,
+  "startedAt": "timestamp",
+  "updatedAt": "timestamp",
+  "reviewedAt": null,
+  "reviewedBy": "",
+  "approvedAt": null,
+  "approvedBy": "",
+  "rejectedAt": null,
+  "rejectedBy": "",
+  "source": "website",
+  "sourceDetails": "",
+  "positionTitle": "Freight Agent",
+  "roleTarget": "FREIGHT_AGENT",
+  "department": "sales",
+  "workerType": "1099",
+  "priority": "normal",
+  "createdBy": "public_portal",
+  "updatedBy": "public_portal",
+  "brandingSnapshot": {
+    "companyName": "J&B Investments Group Inc",
+    "division": "Logistics",
+    "portalType": "Freight Agent Application",
+    "version": "v1"
+  },
+  "personalInfo": {
+    "firstName": "Jane",
+    "lastName": "Agent",
+    "fullName": "Jane Agent",
+    "displayName": "Jane Agent",
+    "email": "agent@email.com",
+    "phone": "3170000000",
+    "secondaryPhone": "",
+    "dob": "1993-04-26",
+    "ssnLast4": "1234",
+    "photoURL": ""
+  },
+  "addressInfo": {
+    "address1": "3102 Radford Dr",
+    "address2": "",
+    "city": "Indianapolis",
+    "state": "IN",
+    "zip": "46226",
+    "country": "USA"
+  },
+  "professionalInfo": {
+    "yearsExperience": 5,
+    "experienceLevel": "experienced",
+    "territory": "Midwest",
+    "currentOccupation": "Independent Freight Agent",
+    "currentlyInLogistics": true,
+    "hasBrokerExperience": true,
+    "hasDispatchExperience": true,
+    "hasSalesExperience": true,
+    "hasCustomerServiceExperience": true,
+    "summary": "Built carrier and shipper relationships across Midwest lanes",
+    "whyJoinJNB": "Grow under a larger platform",
+    "goals90Days": "Build book of business and lane coverage"
+  },
+  "platformExperience": {
+    "usedShiply": false,
+    "usedDAT": true,
+    "usedTruckstop": true,
+    "usedSylectus": false,
+    "usedLoadlink": false,
+    "usedTMS": true,
+    "otherPlatforms": [],
+    "equipmentKnowledge": ["Dry Van", "Reefer", "Flatbed"],
+    "laneKnowledge": ["CHI-ATL", "IND-DFW"],
+    "commodityKnowledge": [],
+    "customerAcquisitionMethods": ["Direct outreach"]
+  },
+  "complianceInfo": {
+    "workerType": "1099",
+    "taxFormType": "W9",
+    "taxFormSubmitted": true,
+    "canLegallyWork": true,
+    "hasReliablePhone": true,
+    "hasReliableInternet": true,
+    "availableHours": "Full Time",
+    "preferredSchedule": "Weekdays",
+    "agreeIndependentContractor": true,
+    "agreeCommissionPolicy": true,
+    "agreeBrokerControl": true,
+    "agreeTruthfulInfo": true,
+    "agreeCommunications": true,
+    "agreeConfidentiality": true,
+    "agreeNonSolicit": true
+  },
+  "paymentInfo": {
+    "preferredPaymentMethod": "ACH",
+    "paymentEmail": "agent@email.com",
+    "paymentPhone": "3170000000",
+    "cashAppTag": "",
+    "paypalEmail": "",
+    "zelleEmail": "",
+    "zellePhone": ""
+  },
+  "documentsInfo": {
+    "hasGovernmentId": true,
+    "hasW9": true,
+    "hasResume": true,
+    "hasSignedAgreement": false,
+    "hasReferencesFile": false,
+    "documentCount": 3
+  },
+  "referencesInfo": {
+    "reference1Name": "John Smith",
+    "reference1Relationship": "Broker Manager",
+    "reference1Phone": "3170001111",
+    "reference1Email": "john@example.com",
+    "reference2Name": "Alicia Brown",
+    "reference2Relationship": "Customer",
+    "reference2Phone": "3170002222",
+    "reference2Email": "alicia@example.com"
+  },
+  "finalReviewInfo": {
+    "signatureName": "Jane Agent",
+    "signatureDate": "2026-04-05",
+    "confirmationChecked": true,
+    "finalStatement": "All information is accurate."
+  },
+  "reviewFlags": {
+    "needsManualReview": true,
+    "missingRequiredDocuments": false,
+    "duplicateCandidateCheckComplete": false,
+    "complianceReviewComplete": false,
+    "interviewRequired": false,
+    "priorityReview": false
+  },
+  "decision": {
+    "decisionNotes": "",
+    "rejectionReason": "",
+    "approvedRole": "FREIGHT_AGENT",
+    "approvedDepartment": "sales",
+    "approvedCommissionRate": 10,
+    "approvedCommissionType": "gross_margin_percent",
+    "approvedDefaultQueue": "agent_submissions"
+  },
+  "convertedRecords": {
+    "authUid": "",
+    "teamUserId": "",
+    "usersDocCreated": false,
+    "teamDocCreated": false,
+    "convertedAt": null,
+    "convertedBy": ""
+  },
+  "metrics": {
+    "timeSpentMinutes": 0,
+    "saveCount": 0,
+    "lastSavedStep": 1
+  }
+}</pre>
+
+    <h2>6. Application Subcollections</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Subcollection</th>
+          <th>Purpose</th>
+          <th>Key Fields</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>activity/{activityId}</code></td>
+          <td>Timeline and audit events for the application lifecycle.</td>
+          <td><code>type</code>, <code>message</code>, <code>actorId</code>, <code>actorName</code>, <code>actorRole</code>, <code>createdAt</code></td>
+        </tr>
+        <tr>
+          <td><code>documents/{documentId}</code></td>
+          <td>Uploaded onboarding files like ID, W9, resume, and agreements.</td>
+          <td><code>kind</code>, <code>name</code>, <code>storagePath</code>, <code>downloadURL</code>, <code>uploadedBy</code>, <code>uploadedAt</code>, <code>contentType</code>, <code>size</code></td>
+        </tr>
+        <tr>
+          <td><code>status_history/{historyId}</code></td>
+          <td>Review-state transitions and status changes.</td>
+          <td><code>fromStatus</code>, <code>toStatus</code>, <code>changedBy</code>, <code>changedByRole</code>, <code>notes</code>, <code>createdAt</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>activity/{activityId} example</h3>
+    <pre>{
+  "activityId": "auto_id",
+  "type": "DRAFT_SAVED",
+  "message": "Application draft saved",
+  "actorId": "public_applicant",
+  "actorName": "Jane Agent",
+  "actorRole": "APPLICANT",
+  "createdAt": "timestamp"
+}</pre>
+
+    <p>Common activity values:</p>
+    <ul>
+      <li><code>APPLICATION_STARTED</code></li>
+      <li><code>DRAFT_SAVED</code></li>
+      <li><code>SUBMITTED</code></li>
+      <li><code>UNDER_REVIEW</code></li>
+      <li><code>APPROVED</code></li>
+      <li><code>REJECTED</code></li>
+      <li><code>DOCUMENT_UPLOADED</code></li>
+    </ul>
+
+    <h3>documents/{documentId} example</h3>
+    <pre>{
+  "documentId": "auto_id",
+  "kind": "resume",
+  "name": "resume.pdf",
+  "storagePath": "tenants/jnb_platform/logistics/core/brokers/broker_doc_id/agent_applications/app_id/documents/resume_1712345678_resume.pdf",
+  "downloadURL": "https://...",
+  "uploadedBy": "agent@email.com",
+  "uploadedAt": "timestamp",
+  "contentType": "application/pdf",
+  "size": 248392
+}</pre>
+
+    <p>Suggested document kinds:</p>
+    <ul>
+      <li><code>government_id</code></li>
+      <li><code>w9</code></li>
+      <li><code>resume</code></li>
+      <li><code>signed_agreement</code></li>
+      <li><code>references_file</code></li>
+      <li><code>other</code></li>
+    </ul>
+
+    <h3>status_history/{historyId} example</h3>
+    <pre>{
+  "historyId": "auto_id",
+  "fromStatus": "draft",
+  "toStatus": "submitted",
+  "changedBy": "agent@email.com",
+  "changedByRole": "APPLICANT",
+  "notes": "Application submitted for review",
+  "createdAt": "timestamp"
+}</pre>
+
+    <h2>7. Broker Team Link After Approval</h2>
+    <h3>Path</h3>
+    <pre>tenants/jnb_platform/logistics/core/brokers/{brokerId}/team/{uid}</pre>
+    <h3>Purpose</h3>
+    <p>Optional but strongly recommended live broker-team linkage for approved freight agents.</p>
+    <h3>Suggested structure</h3>
+    <pre>{
+  "teamMemberId": "uid",
+  "userId": "uid",
+  "brokerId": "broker_doc_id",
+  "fullName": "Jane Agent",
+  "email": "agent@email.com",
+  "phone": "3170000000",
+  "title": "Freight Agent",
+  "role": "FREIGHT_AGENT",
+  "status": "ACTIVE",
+  "permissions": {
+    "canViewOwnProfile": true,
+    "canSubmitApplications": true
+  },
+  "createdAt": "timestamp",
+  "updatedAt": "timestamp"
+}</pre>
+
+    <h2>8. Commission Records Used By Agent Dashboard</h2>
+    <h3>Path</h3>
+    <pre>tenants/jnb_platform/logistics/core/brokers/{brokerId}/commissions/{commissionId}</pre>
+    <h3>Suggested structure</h3>
+    <pre>{
+  "commissionId": "commission_doc_id",
+  "brokerId": "broker_doc_id",
+  "agentName": "Jane Agent",
+  "agentEmail": "agent@email.com",
+  "loadId": "JB-240101",
+  "invoiceId": "INV-240101",
+  "status": "approved",
+  "commissionAmount": 1250,
+  "amount": 1250,
+  "createdAt": "timestamp",
+  "updatedAt": "timestamp"
+}</pre>
+
+    <p>Suggested commission subcollections:</p>
+    <pre>payments/{paymentId}
+documents/{documentId}
+audit/{auditId}</pre>
+
+    <h2>9. Storage Path For Application Files</h2>
+    <pre>tenants/jnb_platform/logistics/core/brokers/{brokerId}/agent_applications/{applicationId}/documents/{kind}_{timestamp}_{fileName}</pre>
+
+    <h2>10. Conversion Checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>What Gets Updated</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Approve application</td>
+          <td>Set application <code>status</code>, <code>reviewStatus</code>, and <code>approvalStatus</code> to approved values.</td>
+        </tr>
+        <tr>
+          <td>Create live user</td>
+          <td>Write <code>users/{uid}</code> with role <code>FREIGHT_AGENT</code> and status <code>ACTIVE</code>.</td>
+        </tr>
+        <tr>
+          <td>Mirror auth registry</td>
+          <td>Write <code>tenants/jnb_platform/auth_registry/{uid}</code> with matching broker link and dashboard.</td>
+        </tr>
+        <tr>
+          <td>Attach to broker team</td>
+          <td>Create <code>brokers/{brokerId}/team/{uid}</code> for permissions and shared access.</td>
+        </tr>
+        <tr>
+          <td>Track conversion</td>
+          <td>Update <code>convertedRecords</code> on the application and log <code>activity</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

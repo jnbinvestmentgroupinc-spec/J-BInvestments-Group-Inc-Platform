@@ -1,0 +1,442 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J&B Investments Group Inc | Freight Agent Application Portal</title>
+    <link rel="stylesheet" href="agent-application.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">J&B</div>
+          <div class="brand-copy">
+            <h1>J&B Investments Group Inc</h1>
+            <p>Logistics Division • Freight Agent Application Portal</p>
+          </div>
+        </div>
+        <div class="topbar-meta">
+          <div class="chip">Enterprise Recruiting Workflow</div>
+          <div class="chip">Approval Required</div>
+          <div class="chip">Commission-Based Agent Network</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="progress-wrap">
+          <h3>Application Progress</h3>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-copy" id="progressText">Step 1 of 6 • 0% complete</div>
+        </div>
+
+        <div class="step-list" id="stepList">
+          <div class="step-item active" data-step="1">
+            <div class="step-num">1</div>
+            <strong>Overview & Intent</strong>
+            <span>Role introduction, expectations, compensation model, and applicant intent.</span>
+          </div>
+          <div class="step-item" data-step="2">
+            <div class="step-num">2</div>
+            <strong>Personal Information</strong>
+            <span>Legal identity, contact details, and residential address.</span>
+          </div>
+          <div class="step-item" data-step="3">
+            <div class="step-num">3</div>
+            <strong>Professional Background</strong>
+            <span>Sales, logistics, dispatch, customer acquisition, and lane experience.</span>
+          </div>
+          <div class="step-item" data-step="4">
+            <div class="step-num">4</div>
+            <strong>Compliance & Operations</strong>
+            <span>1099 acknowledgments, readiness, communications, and operational fit.</span>
+          </div>
+          <div class="step-item" data-step="5">
+            <div class="step-num">5</div>
+            <strong>Documents & References</strong>
+            <span>Identity, W-9, resume, references, and supporting files.</span>
+          </div>
+          <div class="step-item" data-step="6">
+            <div class="step-num">6</div>
+            <strong>Final Review & Signature</strong>
+            <span>Review summary, attestations, digital signature, and final submission.</span>
+          </div>
+        </div>
+      </aside>
+
+      <section class="content-panel">
+        <div class="hero">
+          <span class="eyebrow">National Agent Network</span>
+          <h2>Join the J&B Freight Agent Network</h2>
+          <p>
+            This application is designed for professionals and high-potential candidates who want
+            to help source shipment opportunities, build customer relationships, and grow inside a
+            structured logistics organization. J&B Investments Group Inc maintains broker-controlled
+            approval, operational oversight, and compliance-driven onboarding.
+          </p>
+          <div class="hero-grid">
+            <div class="hero-stat"><strong>Structured Review</strong><span>Every application is evaluated before portal access is granted.</span></div>
+            <div class="hero-stat"><strong>Broker-Controlled Ops</strong><span>Our team manages final approval, load handling, and operational control.</span></div>
+            <div class="hero-stat"><strong>Commission Opportunity</strong><span>Approved agents can participate in performance-based compensation.</span></div>
+            <div class="hero-stat"><strong>Enterprise Intake</strong><span>Drafts save as you go so your application can be reviewed correctly.</span></div>
+          </div>
+        </div>
+
+        <form id="agentApplicationForm" class="main-form">
+          <input type="hidden" id="applicationId" />
+          <input type="hidden" id="currentStep" value="1" />
+
+          <div class="step-page active" data-step="1">
+            <h3 class="page-title">Overview & Intent</h3>
+            <p class="page-desc">
+              Start by confirming your interest, fit, and intent. This lets us qualify the right type of freight agent candidates before deeper review.
+            </p>
+
+            <div class="card-grid">
+              <div class="card">
+                <h4>Position Summary</h4>
+                <p>This role is designed for commission-based freight agents who will help source shipping opportunities and customer relationships under the J&B brokerage structure.</p>
+                <div class="grid grid-3">
+                  <div class="field">
+                    <label for="positionTitle">Position</label>
+                    <input id="positionTitle" value="Freight Agent" readonly />
+                  </div>
+                  <div class="field">
+                    <label for="roleTarget">System Role</label>
+                    <input id="roleTarget" value="FREIGHT_AGENT" readonly />
+                  </div>
+                  <div class="field">
+                    <label for="workerType">Worker Type</label>
+                    <select id="workerType">
+                      <option value="1099" selected>1099 Independent Contractor</option>
+                      <option value="contractor">Contractor</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <h4>Applicant Intent</h4>
+                <p>Help us understand your current interest level and business intent.</p>
+                <div class="grid grid-2">
+                  <div class="field">
+                    <label for="interestLevel">Interest Level</label>
+                    <select id="interestLevel">
+                      <option value="">Select</option>
+                      <option value="exploring">Exploring Opportunity</option>
+                      <option value="serious">Serious About Joining</option>
+                      <option value="ready_now">Ready to Start Immediately</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="source">How did you hear about J&B?</label>
+                    <select id="source">
+                      <option value="">Select</option>
+                      <option value="facebook">Facebook</option>
+                      <option value="indeed">Indeed</option>
+                      <option value="instagram">Instagram</option>
+                      <option value="referral">Referral</option>
+                      <option value="website">Company Website</option>
+                      <option value="direct_outreach">Direct Outreach</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="sourceDetails">Source Details</label>
+                  <input id="sourceDetails" placeholder="Referral name, group name, recruiter name, or other details" />
+                </div>
+                <div class="field">
+                  <label for="whyJoinJNB">Why do you want to join J&B Investments Group Inc?</label>
+                  <textarea id="whyJoinJNB" placeholder="Tell us why this opportunity fits you and what you hope to build with us."></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-page" data-step="2">
+            <h3 class="page-title">Personal Information</h3>
+            <p class="page-desc">Provide your legal identity and primary contact information exactly as it should be stored in your records.</p>
+
+            <div class="card-grid">
+              <div class="card">
+                <h4>Identity</h4>
+                <div class="grid grid-3">
+                  <div class="field"><label for="firstName">First Name</label><input id="firstName" required /></div>
+                  <div class="field"><label for="lastName">Last Name</label><input id="lastName" required /></div>
+                  <div class="field"><label for="displayName">Display Name</label><input id="displayName" /></div>
+                </div>
+                <div class="grid grid-3">
+                  <div class="field"><label for="email">Email</label><input id="email" type="email" required /></div>
+                  <div class="field"><label for="phone">Phone</label><input id="phone" type="tel" required /></div>
+                  <div class="field"><label for="secondaryPhone">Secondary Phone</label><input id="secondaryPhone" type="tel" /></div>
+                </div>
+                <div class="grid grid-2">
+                  <div class="field"><label for="dob">Date of Birth</label><input id="dob" type="date" /></div>
+                  <div class="field"><label for="ssnLast4">SSN Last 4</label><input id="ssnLast4" maxlength="4" /></div>
+                </div>
+              </div>
+
+              <div class="card">
+                <h4>Residential Address</h4>
+                <div class="grid grid-2">
+                  <div class="field"><label for="address1">Address Line 1</label><input id="address1" required /></div>
+                  <div class="field"><label for="address2">Address Line 2</label><input id="address2" /></div>
+                </div>
+                <div class="grid grid-3">
+                  <div class="field"><label for="city">City</label><input id="city" required /></div>
+                  <div class="field">
+                    <label for="state">State</label>
+                    <select id="state" required>
+                      <option value="">Select State</option>
+                    </select>
+                  </div>
+                  <div class="field"><label for="zip">ZIP</label><input id="zip" required /></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-page" data-step="3">
+            <h3 class="page-title">Professional Background</h3>
+            <p class="page-desc">This section helps us evaluate your sales ability, logistics awareness, platform familiarity, and commercial potential.</p>
+
+            <div class="card-grid">
+              <div class="card">
+                <h4>Experience Summary</h4>
+                <div class="grid grid-3">
+                  <div class="field">
+                    <label for="experienceLevel">Experience Level</label>
+                    <select id="experienceLevel">
+                      <option value="">Select</option>
+                      <option value="entry">Entry Level</option>
+                      <option value="some_experience">Some Experience</option>
+                      <option value="experienced">Experienced</option>
+                      <option value="advanced">Advanced</option>
+                    </select>
+                  </div>
+                  <div class="field"><label for="yearsExperience">Years of Experience</label><input id="yearsExperience" type="number" min="0" step="1" /></div>
+                  <div class="field"><label for="territory">Territory / Region</label><input id="territory" placeholder="Midwest, Southeast, National" /></div>
+                </div>
+                <div class="grid grid-2">
+                  <div class="field"><label for="currentOccupation">Current Occupation</label><input id="currentOccupation" /></div>
+                  <div class="field"><label for="goals90Days">90-Day Goal</label><input id="goals90Days" placeholder="What do you want to accomplish in your first 90 days?" /></div>
+                </div>
+                <div class="field">
+                  <label for="experienceSummary">Professional Summary</label>
+                  <textarea id="experienceSummary" placeholder="Summarize your background in sales, logistics, customer acquisition, transportation, or related work."></textarea>
+                </div>
+              </div>
+
+              <div class="card">
+                <h4>Operational Familiarity</h4>
+                <div class="option-grid">
+                  <label class="check-card"><input type="checkbox" id="hasBrokerExperience"><div><strong>Brokerage Exposure</strong><span>Worked with or around freight brokerage operations.</span></div></label>
+                  <label class="check-card"><input type="checkbox" id="hasDispatchExperience"><div><strong>Dispatching Experience</strong><span>Coordinated loads, routes, carriers, or operational updates.</span></div></label>
+                  <label class="check-card"><input type="checkbox" id="hasSalesExperience"><div><strong>Sales Background</strong><span>Experience prospecting, closing, and handling customer relationships.</span></div></label>
+                  <label class="check-card"><input type="checkbox" id="hasCustomerServiceExperience"><div><strong>Customer Service</strong><span>Handled customer communication professionally and consistently.</span></div></label>
+                  <label class="check-card"><input type="checkbox" id="usedShiply"><div><strong>Shiply</strong><span>Used Shiply or similar marketplaces to source opportunities.</span></div></label>
+                  <label class="check-card"><input type="checkbox" id="usedDAT"><div><strong>DAT</strong><span>Familiar with DAT load board or similar logistics tools.</span></div></label>
+                  <label class="check-card"><input type="checkbox" id="usedTruckstop"><div><strong>Truckstop</strong><span>Familiar with Truckstop or equivalent tools.</span></div></label>
+                  <label class="check-card"><input type="checkbox" id="usedTMS"><div><strong>TMS / CRM Systems</strong><span>Worked in transportation management or CRM platforms.</span></div></label>
+                </div>
+                <div class="grid grid-2 u-inline-0012">
+                  <div class="field"><label for="laneKnowledge">Lane Knowledge</label><input id="laneKnowledge" placeholder="Regional, long haul, Midwest, Southeast, etc." /></div>
+                  <div class="field"><label for="equipmentKnowledge">Equipment Knowledge</label><input id="equipmentKnowledge" placeholder="Sprinter van, box truck, hotshot, reefer, etc." /></div>
+                </div>
+                <div class="field">
+                  <label for="customerAcquisitionMethods">How would you find customers?</label>
+                  <textarea id="customerAcquisitionMethods" placeholder="Explain how you would find and secure shipping opportunities for the company."></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-page" data-step="4">
+            <h3 class="page-title">Compliance & Operational Readiness</h3>
+            <p class="page-desc">This step establishes your readiness to work inside a broker-controlled, compliance-conscious environment.</p>
+
+            <div class="card-grid">
+              <div class="card">
+                <h4>Operational Readiness</h4>
+                <div class="grid grid-2">
+                  <div class="field"><label for="availableHours">Availability</label><input id="availableHours" placeholder="Weekdays, evenings, weekends, etc." /></div>
+                  <div class="field"><label for="preferredSchedule">Preferred Schedule</label><input id="preferredSchedule" placeholder="Part-time, full-time, flexible, etc." /></div>
+                </div>
+                <div class="option-grid">
+                  <label class="check-card"><input type="checkbox" id="canLegallyWork" checked><div><strong>Work Eligibility</strong><span>I am legally able to perform this type of contractor work.</span></div></label>
+                  <label class="check-card"><input type="checkbox" id="hasReliablePhone" checked><div><strong>Reliable Phone</strong><span>I have consistent phone access for business communication.</span></div></label>
+                  <label class="check-card"><input type="checkbox" id="hasReliableInternet" checked><div><strong>Reliable Internet</strong><span>I have consistent internet access for remote work.</span></div></label>
+                  <label class="check-card"><input type="checkbox" id="taxFormSubmitted"><div><strong>Tax Form Ready</strong><span>I can provide a W-9 or equivalent tax form during onboarding.</span></div></label>
+                </div>
+              </div>
+
+              <div class="card">
+                <h4>Required Acknowledgments</h4>
+                <div class="option-grid">
+                  <label class="check-card"><input type="checkbox" id="agreeIndependentContractor"><div><strong>Independent Contractor</strong><span>I understand this is not hourly or salaried employment.</span></div></label>
+                  <label class="check-card"><input type="checkbox" id="agreeCommissionPolicy"><div><strong>Commission Policy</strong><span>I understand compensation is based on approved company terms.</span></div></label>
+                  <label class="check-card"><input type="checkbox" id="agreeBrokerControl"><div><strong>Broker Control</strong><span>I understand J&B controls final operational decisions.</span></div></label>
+                  <label class="check-card"><input type="checkbox" id="agreeTruthfulInfo"><div><strong>Truthful Information</strong><span>I certify my information is complete and accurate.</span></div></label>
+                  <label class="check-card"><input type="checkbox" id="agreeCommunications"><div><strong>Communications Consent</strong><span>I consent to onboarding and application-related communications.</span></div></label>
+                  <label class="check-card"><input type="checkbox" id="agreeConfidentiality"><div><strong>Confidentiality</strong><span>I understand business and customer information must be protected.</span></div></label>
+                  <label class="check-card"><input type="checkbox" id="agreeNonSolicit"><div><strong>Non-Solicit</strong><span>I understand company relationships and customers are protected.</span></div></label>
+                </div>
+              </div>
+
+              <div class="card">
+                <h4>Payment Setup</h4>
+                <div class="grid grid-3">
+                  <div class="field">
+                    <label for="preferredPaymentMethod">Preferred Payment Method</label>
+                    <select id="preferredPaymentMethod">
+                      <option value="">Select</option>
+                      <option value="zelle">Zelle</option>
+                      <option value="cashapp">Cash App</option>
+                      <option value="paypal">PayPal</option>
+                      <option value="bank_transfer">Bank Transfer</option>
+                      <option value="check">Check</option>
+                    </select>
+                  </div>
+                  <div class="field"><label for="paymentEmail">Payment Email</label><input id="paymentEmail" type="email" /></div>
+                  <div class="field"><label for="paymentPhone">Payment Phone</label><input id="paymentPhone" type="tel" /></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-page" data-step="5">
+            <h3 class="page-title">Documents & References</h3>
+            <p class="page-desc">Upload the documents that support your review and give us business references when available.</p>
+
+            <div class="card-grid">
+              <div class="card">
+                <h4>Required / Recommended Files</h4>
+                <div class="grid grid-2">
+                  <div class="file-row field">
+                    <label for="idUpload">Government ID</label>
+                    <input type="file" id="idUpload" />
+                    <small>Recommended for identity review.</small>
+                  </div>
+                  <div class="file-row field">
+                    <label for="w9Upload">W-9</label>
+                    <input type="file" id="w9Upload" />
+                    <small>Recommended for faster contractor onboarding.</small>
+                  </div>
+                </div>
+                <div class="grid grid-2 u-inline-0012">
+                  <div class="file-row field">
+                    <label for="resumeUpload">Resume</label>
+                    <input type="file" id="resumeUpload" />
+                    <small>Helpful for evaluating commercial and logistics background.</small>
+                  </div>
+                  <div class="file-row field">
+                    <label for="agreementUpload">Signed Agreement</label>
+                    <input type="file" id="agreementUpload" />
+                    <small>Optional at this stage if you have already signed a draft copy.</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <h4>References</h4>
+                <div class="grid grid-2">
+                  <div class="field"><label for="reference1Name">Reference 1 Name</label><input id="reference1Name" /></div>
+                  <div class="field"><label for="reference1Relationship">Reference 1 Relationship</label><input id="reference1Relationship" /></div>
+                </div>
+                <div class="grid grid-2">
+                  <div class="field"><label for="reference1Phone">Reference 1 Phone</label><input id="reference1Phone" /></div>
+                  <div class="field"><label for="reference1Email">Reference 1 Email</label><input id="reference1Email" type="email" /></div>
+                </div>
+
+                <div class="grid grid-2 u-inline-0012">
+                  <div class="field"><label for="reference2Name">Reference 2 Name</label><input id="reference2Name" /></div>
+                  <div class="field"><label for="reference2Relationship">Reference 2 Relationship</label><input id="reference2Relationship" /></div>
+                </div>
+                <div class="grid grid-2">
+                  <div class="field"><label for="reference2Phone">Reference 2 Phone</label><input id="reference2Phone" /></div>
+                  <div class="field"><label for="reference2Email">Reference 2 Email</label><input id="reference2Email" type="email" /></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-page" data-step="6">
+            <h3 class="page-title">Final Review & Submission</h3>
+            <p class="page-desc">Review your application details, confirm accuracy, and submit your application for broker review.</p>
+
+            <div class="card-grid">
+              <div class="card">
+                <h4>Application Summary</h4>
+                <div class="review-grid">
+                  <div class="review-box">
+                    <h5>Personal</h5>
+                    <pre id="reviewPersonal">—</pre>
+                  </div>
+                  <div class="review-box">
+                    <h5>Professional</h5>
+                    <pre id="reviewProfessional">—</pre>
+                  </div>
+                  <div class="review-box">
+                    <h5>Compliance</h5>
+                    <pre id="reviewCompliance">—</pre>
+                  </div>
+                  <div class="review-box">
+                    <h5>Documents & References</h5>
+                    <pre id="reviewDocuments">—</pre>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <h4>Attestation & Signature</h4>
+                <div class="field">
+                  <label for="signatureName">Digital Signature / Full Legal Name</label>
+                  <input id="signatureName" />
+                </div>
+                <div class="field">
+                  <label for="finalStatement">Final Statement</label>
+                  <textarea id="finalStatement" placeholder="Optional final note to the reviewing team."></textarea>
+                </div>
+                <label class="check-card">
+                  <input type="checkbox" id="confirmationChecked">
+                  <div>
+                    <strong>Final Confirmation</strong>
+                    <span>I confirm this application is accurate, complete, and ready for formal review by J&B Investments Group Inc.</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="actionbar">
+            <div class="left-actions">
+              <button type="button" class="btn-ghost" id="prevBtn">Previous</button>
+              <button type="button" class="btn-secondary" id="saveDraftBtn">Save Draft</button>
+            </div>
+            <div class="right-actions">
+              <button type="button" class="btn-secondary" id="nextBtn">Next Step</button>
+              <button type="submit" class="btn-primary" id="submitBtn">Submit Application</button>
+            </div>
+          </div>
+
+          <div id="statusBox" class="status"></div>
+        </form>
+      </section>
+    </div>
+
+    <div class="footer-note">
+      This application portal is intended to support structured, approval-based freight agent onboarding.
+      Submission does not automatically create a user login or activate platform access.
+    </div>
+  </div>
+
+  <script type="module" src="agent-application.js"></script>
+</body>
+</html>
+
+

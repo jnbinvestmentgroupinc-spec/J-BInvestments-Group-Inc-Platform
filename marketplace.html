@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shipment Marketplace | J&B Investments Group Inc</title>
+  <meta
+    name="description"
+    content="Post shipments, upload photos, and receive competitive transport bids. J&B platform marketplace."
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="universal-ui.css" />
+  <link rel="stylesheet" href="marketplace.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span class="badge">Marketplace</span>
+        <span class="muted">Customers post. Carriers and brokers bid. 20% platform fee each side.</span>
+      </div>
+      <div class="topbar-right">
+        <a href="#postShipment" class="topbar-link">Post Shipment</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="Index.html" aria-label="J&B Investments Group Inc Home">
+        <div class="brand-mark" aria-hidden="true">J&amp;B</div>
+        <div class="brand-text">
+          <div class="brand-name">J&amp;B Investments Group Inc</div>
+          <div class="brand-tag">Public Shipping Marketplace</div>
+        </div>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="Index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="sales.html">Products</a>
+        <a href="marketplace.html" class="nav-cta">Marketplace</a>
+        <a href="broker-login.html">Brokers</a>
+        <a href="carrier-login.html">Carriers</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero marketplace-hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="market-kicker">Shiply-Style Marketplace</span>
+        <h1>Post almost anything and let transport providers compete to move it.</h1>
+        <p class="lead">
+          Customers can post shipments with photos and route details. Brokers, carriers, and dispatch teams
+          can submit bids. The platform automatically calculates your <strong>20% service fee</strong> for both
+          the customer and the transporter side.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="#postShipment">Post a Shipment</a>
+          <a class="btn ghost" href="#liveListings">View Live Listings</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <div class="metric-num">20%</div>
+            <div class="metric-label">Customer fee</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">20%</div>
+            <div class="metric-label">Provider fee</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">Multi</div>
+            <div class="metric-label">Product categories</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Fee Model">
+        <h2>Fee model example</h2>
+        <div class="fee-grid">
+          <div>
+            <strong>Bid amount</strong>
+            <span>$1,000.00</span>
+          </div>
+          <div>
+            <strong>Customer fee (20%)</strong>
+            <span>$200.00</span>
+          </div>
+          <div>
+            <strong>Customer total</strong>
+            <span>$1,200.00</span>
+          </div>
+          <div>
+            <strong>Provider fee (20%)</strong>
+            <span>$200.00</span>
+          </div>
+          <div>
+            <strong>Provider net payout</strong>
+            <span>$800.00</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="postShipment">
+    <div class="container">
+      <div class="section-head">
+        <h2>Post a Shipment Request</h2>
+        <p class="muted">Customers can post a wide range of products and upload photos before bids begin.</p>
+      </div>
+
+      <div class="panel marketplace-form-panel">
+        <form id="shipmentPostForm" class="form">
+          <div class="row">
+            <label>
+              Shipment Title
+              <input id="shipmentTitle" type="text" placeholder="Move my 2-bedroom apartment contents" required />
+            </label>
+            <label>
+              Product Category
+              <select id="shipmentCategory" required>
+                <option value="" selected disabled>Select one</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Shipment Description
+            <textarea id="shipmentDescription" rows="4" placeholder="Describe what is being shipped, handling instructions, and any special requirements." required></textarea>
+          </label>
+
+          <div class="row">
+            <label>
+              Origin (City, State)
+              <input id="originCity" type="text" placeholder="Indianapolis, IN" required />
+            </label>
+            <label>
+              Destination (City, State)
+              <input id="destinationCity" type="text" placeholder="Nashville, TN" required />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              Pickup Date
+              <input id="pickupDate" type="date" required />
+            </label>
+            <label>
+              Delivery Date (optional)
+              <input id="deliveryDate" type="date" />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              Weight (lbs, optional)
+              <input id="weightLbs" type="number" min="0" step="1" placeholder="3200" />
+            </label>
+            <label>
+              Dimensions (optional)
+              <input id="dimensions" type="text" placeholder="120 x 48 x 72 in" />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              Customer Name
+              <input id="customerName" type="text" placeholder="Full name" required />
+            </label>
+            <label>
+              Customer Email
+              <input id="customerEmail" type="email" placeholder="name@email.com" required />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              Customer Phone
+              <input id="customerPhone" type="text" placeholder="(317) 555-1212" required />
+            </label>
+            <label>
+              Budget Target (optional)
+              <input id="budgetTarget" type="number" min="0" step="0.01" placeholder="1800" />
+            </label>
+          </div>
+
+          <label>
+            Product Photos (up to 8)
+            <input id="shipmentPhotos" type="file" accept="image/*" multiple />
+          </label>
+          <p class="tiny muted" id="photoSelectionMsg">No photos selected yet.</p>
+
+          <div class="fee-preview" id="postFeePreview">
+            Enter a budget to preview the 20% customer fee and estimated total.
+          </div>
+
+          <button class="btn primary" id="postShipmentBtn" type="submit">Publish Shipment Request</button>
+          <p class="tiny muted" id="postShipmentMsg" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="liveListings">
+    <div class="container">
+      <div class="section-head">
+        <h2>Live Shipment Listings</h2>
+        <p class="muted">Transport providers can review listings and place bids directly on each request.</p>
+      </div>
+
+      <div class="row marketplace-filters">
+        <label>
+          Category Filter
+          <select id="listingCategoryFilter">
+            <option value="">All Categories</option>
+          </select>
+        </label>
+        <label>
+          Search Listings
+          <input id="listingSearch" type="text" placeholder="Search route, product, title..." />
+        </label>
+      </div>
+
+      <div id="listingFeed" class="listing-feed">
+        <div class="card listing-empty">Loading shipment listings...</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div class="brand-name">J&amp;B Investments Group Inc</div>
+        <div class="muted">Shipment marketplace with customer posting and provider bidding.</div>
+      </div>
+      <div class="footer-right">
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="marketplace.js"></script>
+</body>
+</html>

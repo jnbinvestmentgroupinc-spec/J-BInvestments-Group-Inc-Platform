@@ -1,0 +1,515 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>J&amp;B Firestore Field Schema</title>
+    <link rel="stylesheet" href="firestore-field-schema-print.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+<body>
+  <main class="page">
+    <h1>J&amp;B Firestore Field Schema</h1>
+    <p class="lead">Complete field-level data structure for the current J&amp;B platform pages. Use this together with the collection blueprint PDF to set up consistent Firestore documents and subcollections.</p>
+
+    <div class="callout">
+      <strong>Type legend:</strong>
+      <span class="tag">string</span>
+      <span class="tag">number</span>
+      <span class="tag">boolean</span>
+      <span class="tag">timestamp</span>
+      <span class="tag">map/object</span>
+      <span class="tag">array&lt;string&gt;</span>
+      <span class="tag">array&lt;object&gt;</span>
+    </div>
+
+    <h2>1. Shared Reusable Objects</h2>
+    <h3>Address object</h3>
+    <pre>{
+  "address1": "string",
+  "address2": "string",
+  "city": "string",
+  "state": "string",
+  "zip": "string",
+  "country": "string"
+}</pre>
+
+    <h3>Activity summary object</h3>
+    <pre>{
+  "lastViewedModule": "string",
+  "lastViewedPage": "string",
+  "loginCount": "number"
+}</pre>
+
+    <h3>Contact preferences object</h3>
+    <pre>{
+  "email": "boolean",
+  "sms": "boolean",
+  "phone": "boolean"
+}</pre>
+
+    <h3>UI preferences object</h3>
+    <pre>{
+  "theme": "string"
+}</pre>
+
+    <h2>2. users/{uid}</h2>
+    <table>
+      <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+      <tr><td>uid</td><td>string</td><td>Yes</td><td>Firebase Auth uid</td></tr>
+      <tr><td>email</td><td>string</td><td>Yes</td><td>Lowercase preferred</td></tr>
+      <tr><td>fullName</td><td>string</td><td>Yes</td><td>Display-ready full name</td></tr>
+      <tr><td>firstName</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>lastName</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>displayName</td><td>string</td><td>No</td><td>Used in UI</td></tr>
+      <tr><td>phone</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>photoURL</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>role</td><td>string</td><td>Yes</td><td>`BROKER`, `DISPATCHER`, `CARRIER_ADMIN`, `DRIVER`, `APPLICANT`, `FREIGHT_AGENT`, `ADMIN`, `PLATFORM_ADMIN`</td></tr>
+      <tr><td>accountType</td><td>string</td><td>Yes</td><td>`platform_user`, `carrier_user`, `application_user`, etc.</td></tr>
+      <tr><td>primaryModule</td><td>string</td><td>Yes</td><td>Usually `logistics`</td></tr>
+      <tr><td>status</td><td>string</td><td>Yes</td><td>Usually `ACTIVE`, `pending_review`, `ONBOARDING`</td></tr>
+      <tr><td>planType</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>brokerId</td><td>string</td><td>Broker roles</td><td>Required for broker portal login</td></tr>
+      <tr><td>carrierId</td><td>string</td><td>Carrier roles</td><td>Required for carrier portal pages</td></tr>
+      <tr><td>businessId</td><td>string</td><td>No</td><td>Usually brokerId or carrierId</td></tr>
+      <tr><td>staffingAgencyId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>preparerFirmId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>documentAccountId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>defaultDashboard</td><td>string</td><td>Yes</td><td>Ex: `broker-dashboard.html`</td></tr>
+      <tr><td>permissions</td><td>map/object</td><td>Yes</td><td>Boolean flags used by UI</td></tr>
+      <tr><td>profile</td><td>map/object</td><td>Yes</td><td>User-specific profile metadata</td></tr>
+      <tr><td>address</td><td>map/object</td><td>No</td><td>Address object</td></tr>
+      <tr><td>contactPreferences</td><td>map/object</td><td>No</td><td>Email/SMS/phone toggles</td></tr>
+      <tr><td>uiPreferences</td><td>map/object</td><td>No</td><td>Theme etc.</td></tr>
+      <tr><td>activitySummary</td><td>map/object</td><td>No</td><td>Last viewed page/module</td></tr>
+      <tr><td>createdBy</td><td>string</td><td>No</td><td>Usually uid for self-signup</td></tr>
+      <tr><td>createdAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+      <tr><td>updatedAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+      <tr><td>lastLoginAt</td><td>timestamp</td><td>No</td><td></td></tr>
+      <tr><td>lastActiveAt</td><td>timestamp</td><td>No</td><td></td></tr>
+    </table>
+
+    <h3>profile object suggestion</h3>
+    <pre>{
+  "dob": "string",
+  "secondaryPhone": "string",
+  "title": "string",
+  "companyName": "string",
+  "experienceLevel": "string",
+  "territory": "string",
+  "professionalSummary": "string",
+  "onboardingComplete": "boolean"
+}</pre>
+
+    <h2>3. tenants/jnb_platform/auth_registry/{uid}</h2>
+    <table>
+      <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+      <tr><td>uid</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>email</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>fullName</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>role</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>brokerId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>carrierId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>status</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>defaultDashboard</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>createdAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+      <tr><td>updatedAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+    </table>
+
+    <h2>4. brokers/{brokerId}</h2>
+    <table>
+      <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+      <tr><td>brokerId</td><td>string</td><td>Yes</td><td>Doc id mirrored</td></tr>
+      <tr><td>companyName</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>dbaName</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>contactName</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>email</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>phone</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>status</td><td>string</td><td>Yes</td><td>`ACTIVE` recommended</td></tr>
+      <tr><td>address</td><td>map/object</td><td>No</td><td>Address object</td></tr>
+      <tr><td>territory</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>createdBy</td><td>string</td><td>No</td><td>uid</td></tr>
+      <tr><td>createdAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+      <tr><td>updatedAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+    </table>
+
+    <h3>brokers/{brokerId}/team/{uid}</h3>
+    <table>
+      <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+      <tr><td>teamMemberId</td><td>string</td><td>Yes</td><td>Usually uid</td></tr>
+      <tr><td>userId</td><td>string</td><td>Yes</td><td>uid</td></tr>
+      <tr><td>brokerId</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>fullName</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>email</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>phone</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>title</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>role</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>status</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>permissions</td><td>map/object</td><td>No</td><td></td></tr>
+      <tr><td>createdAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+      <tr><td>updatedAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+    </table>
+
+    <h2>5. carriers/{carrierId}</h2>
+    <table>
+      <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+      <tr><td>carrierId</td><td>string</td><td>Yes</td><td>Doc id mirrored</td></tr>
+      <tr><td>companyName</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>dbaName</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>mcNumber</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>dotNumber</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>scacCode</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>contactName</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>email</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>phone</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>secondaryPhone</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>status</td><td>string</td><td>Yes</td><td>`ONBOARDING`, `ACTIVE`, etc.</td></tr>
+      <tr><td>approvalStatus</td><td>string</td><td>No</td><td>`Approval Needed`, `Approved`</td></tr>
+      <tr><td>address</td><td>map/object</td><td>No</td><td></td></tr>
+      <tr><td>territory</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>complianceSummary</td><td>map/object</td><td>No</td><td>Ex: `{ state: "MISSING_DOCS" }`</td></tr>
+      <tr><td>createdBy</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>createdByRole</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>createdAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+      <tr><td>updatedAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+    </table>
+
+    <h2>6. shippers/{shipperId}</h2>
+    <table>
+      <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+      <tr><td>shipperId</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>brokerId</td><td>string</td><td>Yes</td><td>Links shipper to broker</td></tr>
+      <tr><td>name</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>tier</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>terms</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>risk</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>billingEmail</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>referenceId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>lanes</td><td>array&lt;string&gt;</td><td>No</td><td></td></tr>
+      <tr><td>status</td><td>string</td><td>No</td><td>`ACTIVE` recommended</td></tr>
+      <tr><td>createdAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+      <tr><td>updatedAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+    </table>
+
+    <h2>7. loads/{loadId}</h2>
+    <table>
+      <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+      <tr><td>loadId</td><td>string</td><td>Yes</td><td>Business id and/or doc id</td></tr>
+      <tr><td>brokerId</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>shipperId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>carrierId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>status</td><td>string</td><td>Yes</td><td>`OPEN`, `POSTED`, `DISPATCHED`, etc.</td></tr>
+      <tr><td>equipmentType</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>serviceType</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>origin</td><td>map/object</td><td>No</td><td>Pickup location summary</td></tr>
+      <tr><td>destination</td><td>map/object</td><td>No</td><td>Delivery location summary</td></tr>
+      <tr><td>pickupPlan</td><td>map/object</td><td>No</td><td>Date, city, state, window</td></tr>
+      <tr><td>deliveryPlan</td><td>map/object</td><td>No</td><td>Date, city, state, window</td></tr>
+      <tr><td>financials</td><td>map/object</td><td>No</td><td>Customer rate, carrier rate, miles</td></tr>
+      <tr><td>createdAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+      <tr><td>updatedAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+    </table>
+
+    <h2>8. dispatch/{dispatchId}</h2>
+    <table>
+      <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+      <tr><td>dispatchId</td><td>string</td><td>No</td><td>Optional mirror of doc id</td></tr>
+      <tr><td>loadId</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>brokerId</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>carrierId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>driverId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>driverName</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>unitId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>status</td><td>string</td><td>Yes</td><td>`ASSIGNED`, `AT_PICKUP`, etc.</td></tr>
+      <tr><td>serviceType</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>dispatchMode</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>pickupPlan</td><td>map/object</td><td>No</td><td></td></tr>
+      <tr><td>deliveryPlan</td><td>map/object</td><td>No</td><td></td></tr>
+      <tr><td>revenue</td><td>number</td><td>No</td><td></td></tr>
+      <tr><td>rate</td><td>number</td><td>No</td><td></td></tr>
+      <tr><td>miles</td><td>number</td><td>No</td><td></td></tr>
+      <tr><td>costs</td><td>map/object</td><td>No</td><td>Fuel, maintenance, deadheadMiles</td></tr>
+      <tr><td>onTimePickup</td><td>boolean</td><td>No</td><td></td></tr>
+      <tr><td>onTimeDelivery</td><td>boolean</td><td>No</td><td></td></tr>
+      <tr><td>incidentsCount</td><td>number</td><td>No</td><td></td></tr>
+      <tr><td>docsSpeedScore</td><td>number</td><td>No</td><td></td></tr>
+      <tr><td>completedAt</td><td>timestamp</td><td>No</td><td></td></tr>
+      <tr><td>createdAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+      <tr><td>updatedAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+    </table>
+
+    <h2>9. public_requests/{requestId}</h2>
+    <table>
+      <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+      <tr><td>requestType</td><td>string</td><td>Yes</td><td>`quote`, `rental`, `rates`, etc.</td></tr>
+      <tr><td>sourceForm</td><td>string</td><td>Yes</td><td>Which public page/form created it</td></tr>
+      <tr><td>page</td><td>string</td><td>No</td><td>Ex: `services.html`</td></tr>
+      <tr><td>status</td><td>string</td><td>No</td><td>`New` default</td></tr>
+      <tr><td>companyName</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>name</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>email</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>phone</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>pickup</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>delivery</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>origin</td><td>string</td><td>No</td><td>Alternative location field used by some pages</td></tr>
+      <tr><td>destination</td><td>string</td><td>No</td><td>Alternative location field used by some pages</td></tr>
+      <tr><td>notes</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>data</td><td>map/object</td><td>No</td><td>Optional raw payload</td></tr>
+      <tr><td>createdAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+      <tr><td>updatedAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+    </table>
+
+    <h2>10. public_applications/{applicationId}</h2>
+    <table>
+      <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+      <tr><td>applicationType</td><td>string</td><td>Yes</td><td>`career`, `agent`, etc.</td></tr>
+      <tr><td>role</td><td>string</td><td>No</td><td>Desired position</td></tr>
+      <tr><td>status</td><td>string</td><td>No</td><td>`New` default</td></tr>
+      <tr><td>firstName</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>lastName</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>email</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>phone</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>city</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>state</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>notes</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>createdAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+      <tr><td>updatedAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+    </table>
+
+    <h2>11. Broker Finance Records</h2>
+    <h3>brokers/{brokerId}/invoices/{invoiceId}</h3>
+    <table>
+      <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+      <tr><td>invoiceNumber</td><td>string</td><td>Yes</td><td>Often same as doc id</td></tr>
+      <tr><td>brokerId</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>shipperId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>loadId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>status</td><td>string</td><td>Yes</td><td>`Draft`, `Sent`, `Paid`, etc.</td></tr>
+      <tr><td>subtotal</td><td>number</td><td>No</td><td></td></tr>
+      <tr><td>totalAmount</td><td>number</td><td>No</td><td></td></tr>
+      <tr><td>dueDate</td><td>timestamp/string</td><td>No</td><td></td></tr>
+      <tr><td>createdAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+      <tr><td>updatedAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+    </table>
+
+    <h3>brokers/{brokerId}/payables/{payableId}</h3>
+    <table>
+      <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+      <tr><td>payableNumber</td><td>string</td><td>Yes</td><td>Often same as doc id</td></tr>
+      <tr><td>brokerId</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>carrierId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>loadId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>status</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>approvalStatus</td><td>string</td><td>No</td><td>`Pending`, `Approved`, `Disputed`</td></tr>
+      <tr><td>amount</td><td>number</td><td>No</td><td></td></tr>
+      <tr><td>docsStatus</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>createdAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+      <tr><td>updatedAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+    </table>
+
+    <h3>brokers/{brokerId}/commissions/{commissionId}</h3>
+    <table>
+      <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+      <tr><td>brokerId</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>agentId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>sourcePath</td><td>string</td><td>No</td><td>Used heavily by commission UI</td></tr>
+      <tr><td>sourceId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>status</td><td>string</td><td>Yes</td><td>`Pending`, `Approved`, `Paid`</td></tr>
+      <tr><td>amount</td><td>number</td><td>No</td><td></td></tr>
+      <tr><td>createdAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+      <tr><td>updatedAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+    </table>
+
+    <h2>12. Claims and Compliance</h2>
+    <h3>brokers/{brokerId}/claims/{claimId}</h3>
+    <table>
+      <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+      <tr><td>claimId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>brokerId</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>loadId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>carrierId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>claimNumber</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>status</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>stage</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>title</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>summary</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>ownerId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>createdAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+      <tr><td>updatedAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+    </table>
+
+    <h3>carriers/{carrierId}/compliance_items/{itemId}</h3>
+    <table>
+      <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+      <tr><td>itemName</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>category</td><td>string</td><td>No</td><td>Ex: `Company Docs`, `Training`, `Incidents`</td></tr>
+      <tr><td>ownerType</td><td>string</td><td>No</td><td>Ex: `Company`, `Driver`, `Vehicle`</td></tr>
+      <tr><td>ownerName</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>dueDate</td><td>timestamp/string</td><td>No</td><td></td></tr>
+      <tr><td>status</td><td>string</td><td>Yes</td><td>`Needs Review`, `Compliant`, `Missing`</td></tr>
+      <tr><td>evidenceType</td><td>string</td><td>No</td><td>PDF, image, etc.</td></tr>
+      <tr><td>tags</td><td>array&lt;string&gt;</td><td>No</td><td></td></tr>
+      <tr><td>notes</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>reminderRule</td><td>string</td><td>No</td><td>Ex: `30/14/7`</td></tr>
+      <tr><td>lastReminderAt</td><td>timestamp</td><td>No</td><td></td></tr>
+      <tr><td>lastReminderNote</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>archived</td><td>boolean</td><td>No</td><td></td></tr>
+      <tr><td>createdAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+      <tr><td>updatedAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+    </table>
+
+    <h2>13. Carrier Operations</h2>
+    <h3>carriers/{carrierId}/documents/{documentId}</h3>
+    <table>
+      <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+      <tr><td>fileName</td><td>string</td><td>Yes</td><td></td></tr>
+      <tr><td>name</td><td>string</td><td>Yes</td><td>UI display name</td></tr>
+      <tr><td>type</td><td>string</td><td>No</td><td>POD, BOL, invoice, insurance, etc.</td></tr>
+      <tr><td>loadId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>dispatchId</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>status</td><td>string</td><td>No</td><td>`Needs Review`, `Approved`, `Rejected`</td></tr>
+      <tr><td>tags</td><td>array&lt;string&gt;</td><td>No</td><td></td></tr>
+      <tr><td>folder</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>expirationDate</td><td>timestamp/string</td><td>No</td><td></td></tr>
+      <tr><td>path</td><td>string</td><td>No</td><td>Storage path</td></tr>
+      <tr><td>downloadUrl</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>shareLinksCount</td><td>number</td><td>No</td><td></td></tr>
+      <tr><td>uploadedBy</td><td>string</td><td>No</td><td>uid</td></tr>
+      <tr><td>counterparty</td><td>string</td><td>No</td><td></td></tr>
+      <tr><td>uploadedAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+      <tr><td>createdAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+      <tr><td>updatedAt</td><td>timestamp</td><td>Yes</td><td></td></tr>
+    </table>
+
+    <h3>carriers/{carrierId}/fleet/{unitId}</h3>
+    <pre>{
+  "unitNumber": "string",
+  "unitType": "string",
+  "status": "string",
+  "plateNumber": "string",
+  "vin": "string",
+  "assignedDriverId": "string",
+  "assignedDriverName": "string",
+  "createdAt": "timestamp",
+  "updatedAt": "timestamp"
+}</pre>
+
+    <h3>carriers/{carrierId}/message_threads/{threadId}</h3>
+    <pre>{
+  "threadId": "string",
+  "carrierId": "string",
+  "loadId": "string",
+  "dispatchId": "string",
+  "subject": "string",
+  "recipientName": "string",
+  "recipientRole": "string",
+  "status": "string",
+  "mailbox": "string",
+  "unreadCount": "number",
+  "lastMessageAt": "timestamp",
+  "createdAt": "timestamp",
+  "updatedAt": "timestamp"
+}</pre>
+
+    <h3>carriers/{carrierId}/message_threads/{threadId}/messages/{messageId}</h3>
+    <pre>{
+  "body": "string",
+  "internalNote": "boolean",
+  "senderId": "string",
+  "senderName": "string",
+  "createdAt": "timestamp"
+}</pre>
+
+    <h2>14. Reporting and Saved Views</h2>
+    <h3>brokers/{brokerId}/report_views/{viewId}</h3>
+    <pre>{
+  "name": "string",
+  "dataset": "string",
+  "filters": "array<object> or map/object",
+  "groupBy": "string",
+  "metric": "string",
+  "sort": "string",
+  "dateRange": "string",
+  "startDate": "string/timestamp",
+  "endDate": "string/timestamp",
+  "isPinned": "boolean",
+  "createdAt": "timestamp",
+  "updatedAt": "timestamp"
+}</pre>
+
+    <h3>brokers/{brokerId}/report_schedules/{scheduleId}</h3>
+    <pre>{
+  "name": "string",
+  "dataset": "string",
+  "format": "string",
+  "frequency": "string",
+  "time": "string",
+  "day": "string",
+  "timezone": "string",
+  "delivery": "string",
+  "recipients": "array<string> or comma-separated string",
+  "status": "string",
+  "config": "map/object",
+  "createdAt": "timestamp",
+  "updatedAt": "timestamp"
+}</pre>
+
+    <h2>15. Minimum Required Records for Signup and Login</h2>
+    <div class="callout">
+      <strong>Broker signup/login must leave behind:</strong>
+      <pre>users/{uid}
+tenants/jnb_platform/auth_registry/{uid}
+tenants/jnb_platform/logistics/core/brokers/{brokerId}
+tenants/jnb_platform/logistics/core/brokers/{brokerId}/team/{uid}</pre>
+      <strong>Carrier signup/login must leave behind:</strong>
+      <pre>users/{uid}
+tenants/jnb_platform/auth_registry/{uid}
+tenants/jnb_platform/logistics/core/carriers/{carrierId}</pre>
+    </div>
+
+    <h2>16. Suggested Enum Values</h2>
+    <pre>roles:
+APPLICANT
+FREIGHT_AGENT
+BROKER
+DISPATCHER
+CARRIER_ADMIN
+DRIVER
+ADMIN
+PLATFORM_ADMIN
+
+user statuses:
+ACTIVE
+pending_review
+ONBOARDING
+INACTIVE
+SUSPENDED
+
+common approval statuses:
+Approval Needed
+Pending
+Approved
+Rejected
+Disputed
+
+common document statuses:
+Needs Review
+Approved
+Rejected
+Missing
+
+common load/dispatch statuses:
+OPEN
+POSTED
+ASSIGNED
+AT_PICKUP
+IN_TRANSIT
+DELIVERED
+CLOSED</pre>
+
+    <p class="small">Open this file in a browser and print to PDF if you want another paper copy.</p>
+  </main>
+</body>
+</html>
+
+

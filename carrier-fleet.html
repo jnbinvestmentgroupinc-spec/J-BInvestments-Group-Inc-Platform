@@ -1,0 +1,368 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Carrier Portal — Fleet & Drivers</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="broker-dashboard.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body data-page="carrier-fleet">
+<div class="app" id="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brandMark">J&amp;B</div>
+      <div class="brandText">
+        <div class="brandTitle">Carrier Portal</div>
+        <div class="brandSub">Units • Drivers • Maintenance</div>
+      </div>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Carrier Ops</div>
+      <nav class="nav" id="nav">
+        <a class="navItem" href="carrier-dashboard.html"><span class="navIcon">📊</span><span>Dashboard</span></a>
+        <a class="navItem" href="carrier-loads.html"><span class="navIcon">🚚</span><span>Find Loads</span></a>
+        <a class="navItem" href="carrier-dispatch.html"><span class="navIcon">🧠</span><span>Dispatch Center</span></a>
+        <a class="navItem" href="carrier-tracking.html"><span class="navIcon">🛰️</span><span>Tracking</span></a>
+        <a class="navItem" href="carrier-documents.html"><span class="navIcon">📁</span><span>Documents</span></a>
+        <a class="navItem" href="carrier-messages.html"><span class="navIcon">💬</span><span>Messages</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Money</div>
+      <nav class="nav">
+        <a class="navItem" href="carrier-invoices.html"><span class="navIcon">💳</span><span>Invoices</span></a>
+        <a class="navItem" href="carrier-settlements.html"><span class="navIcon">🏦</span><span>Settlements</span></a>
+        <a class="navItem" href="carrier-analytics.html"><span class="navIcon">📈</span><span>Analytics</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Compliance</div>
+      <nav class="nav">
+        <a class="navItem" href="carrier-compliance.html"><span class="navIcon">✅</span><span>Compliance</span></a>
+        <a class="navItem" href="carrier-claims.html"><span class="navIcon">⚠️</span><span>Claims</span></a>
+        <a class="navItem active" href="carrier-fleet.html"><span class="navIcon">🚛</span><span>Fleet &amp; Drivers</span></a>
+        <a class="navItem" href="carrier-settings.html"><span class="navIcon">⚙️</span><span>Settings</span></a>
+      </nav>
+    </div>
+
+    <div class="sideFooter">
+      <div class="userCard">
+        <div class="avatar" id="userAvatar">CP</div>
+        <div class="userMeta">
+          <div class="userName" id="userName">Carrier Ops</div>
+          <div class="userRole" id="userRole">Fleet</div>
+        </div>
+        <button class="ghost" id="logoutBtn" type="button">⎋</button>
+      </div>
+      <button class="collapseBtn" id="collapseBtn" type="button">Collapse</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="iconBtn mobileOnly" id="mobileMenuBtn" type="button">☰</button>
+
+      <div class="topLeft">
+        <div class="pageTitle">Fleet &amp; Drivers</div>
+        <div class="crumbs">Units • Assigned drivers • Expirations • Maintenance</div>
+      </div>
+
+      <div class="topRight">
+        <div class="pill">Carrier: <span id="carrierName">Your Company</span></div>
+        <div class="pill subtle">Local: <span id="localTime">--</span></div>
+
+        <div class="searchWrap u-inline-0053">
+          <input class="search" id="globalSearch" placeholder="Search unit #, VIN, driver, plate, make/model…" />
+          <div class="kbd">Ctrl K</div>
+        </div>
+
+        <button class="linkBtn" id="exportBtn" type="button">Export</button>
+        <button class="primaryBtn" id="newUnitBtn" type="button">+ New Unit</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="grid">
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Fleet Snapshot</div>
+              <div class="cardSub">Track active units, assigned drivers, and upcoming expirations.</div>
+            </div>
+            <div class="u-inline-0074">
+              <span class="badge">Fleet</span>
+              <button class="linkBtn" id="refreshBtn" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Active Units</div>
+              <div class="u-inline-0039" id="activeUnitsValue">—</div>
+              <div class="tmuted u-inline-0023">Available + assigned</div>
+            </div>
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Assigned Drivers</div>
+              <div class="u-inline-0039" id="assignedDriversValue">—</div>
+              <div class="tmuted u-inline-0023">Drivers on units</div>
+            </div>
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Expiring Soon</div>
+              <div class="u-inline-0039" id="expiringSoonValue">—</div>
+              <div class="tmuted u-inline-0023">Inspection / registration / insurance</div>
+            </div>
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Out of Service</div>
+              <div class="u-inline-0039" id="outOfServiceValue">—</div>
+              <div class="tmuted u-inline-0023">Repair / unavailable</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Filters</div>
+              <div class="cardSub">Search by unit, type, status, assigned driver, or expiration.</div>
+            </div>
+            <div class="u-inline-0008">
+              <span class="badge" id="resultsBadge">0 Results</span>
+              <button class="linkBtn" id="clearBtn" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <select class="search u-inline-0038" id="equipmentFilter">
+              <option value="">Equipment: Any</option>
+              <option value="Cargo Van">Cargo Van</option>
+              <option value="Sprinter Van">Sprinter Van</option>
+              <option value="Box Truck">Box Truck</option>
+              <option value="Dry Van">Dry Van</option>
+              <option value="Reefer">Reefer</option>
+              <option value="Flatbed">Flatbed</option>
+              <option value="Hotshot">Hotshot</option>
+              <option value="Power Only">Power Only</option>
+              <option value="Straight Truck">Straight Truck</option>
+            </select>
+
+            <select class="search u-inline-0038" id="statusFilter">
+              <option value="">Status: Any</option>
+              <option value="Available">Available</option>
+              <option value="Assigned">Assigned</option>
+              <option value="Out of Service">Out of Service</option>
+              <option value="In Repair">In Repair</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+
+            <select class="search u-inline-0038" id="expirationFilter">
+              <option value="">Expiration: Any</option>
+              <option value="7">Next 7 days</option>
+              <option value="14">Next 14 days</option>
+              <option value="30">Next 30 days</option>
+              <option value="expired">Expired</option>
+            </select>
+
+            <input class="search u-inline-0038" id="driverFilter" placeholder="Assigned driver name">
+
+            <button class="primaryBtn u-inline-0038" id="applyBtn" type="button">Apply</button>
+            <button class="linkBtn u-inline-0038" id="driverRosterBtn" type="button">Driver Roster</button>
+            <button class="linkBtn u-inline-0038" id="maintenanceBtn" type="button">Maintenance</button>
+            <button class="linkBtn u-inline-0038" id="inspectionBtn" type="button">Inspections</button>
+          </div>
+        </div>
+
+        <div class="card u-inline-0048">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Unit Cards</div>
+              <div class="cardSub">Quick visual status of your fleet.</div>
+            </div>
+            <button class="linkBtn" id="viewAllCardsBtn" type="button">View All</button>
+          </div>
+
+          <div class="noteList u-inline-0010" id="unitCardsList">
+            <div class="tmuted">Loading units...</div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0046">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Fleet Table</div>
+              <div class="cardSub">Detailed unit records with ownership and expirations.</div>
+            </div>
+            <div class="u-inline-0008">
+              <button class="linkBtn" id="bulkBtn" type="button">Bulk</button>
+              <button class="linkBtn" id="downloadDocsBtn" type="button">Docs</button>
+            </div>
+          </div>
+
+          <div class="tableWrap">
+            <table>
+              <thead>
+              <tr>
+                <th><input type="checkbox" id="selectAllUnits" aria-label="select all"></th>
+                <th>Unit</th>
+                <th>Equipment</th>
+                <th>Driver</th>
+                <th>Plate</th>
+                <th>Inspection</th>
+                <th>Registration</th>
+                <th>Insurance</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+              </thead>
+              <tbody id="fleetTableBody">
+                <tr>
+                  <td colspan="10" class="tmuted u-inline-0047">Loading fleet...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="u-inline-0056">
+            <div class="tmuted">Tip: assign drivers and link compliance documents for each unit.</div>
+            <div class="u-inline-0008">
+              <button class="linkBtn" type="button">Prev</button>
+              <button class="linkBtn" type="button">1</button>
+              <button class="linkBtn" type="button">2</button>
+              <button class="linkBtn" type="button">Next</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal hidden" id="newUnitModal">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard u-inline-0049">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">New Fleet Unit</div>
+        <div class="tmuted u-inline-0023">Add a unit and link its driver and compliance dates.</div>
+      </div>
+      <button class="iconBtn" data-close="true" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+      <input class="search u-inline-0048" id="newUnitNumber" placeholder="Unit Number (ex: UNIT-014)">
+      <select class="search u-inline-0048" id="newEquipmentType">
+        <option value="Cargo Van">Cargo Van</option>
+        <option value="Sprinter Van">Sprinter Van</option>
+        <option value="Box Truck">Box Truck</option>
+        <option value="Dry Van">Dry Van</option>
+        <option value="Reefer">Reefer</option>
+        <option value="Flatbed">Flatbed</option>
+        <option value="Hotshot">Hotshot</option>
+        <option value="Power Only">Power Only</option>
+        <option value="Straight Truck">Straight Truck</option>
+      </select>
+      <select class="search u-inline-0048" id="newUnitStatus">
+        <option value="Available">Available</option>
+        <option value="Assigned">Assigned</option>
+        <option value="Out of Service">Out of Service</option>
+        <option value="In Repair">In Repair</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+
+      <input class="search u-inline-0038" id="newMake" placeholder="Make">
+      <input class="search u-inline-0038" id="newModel" placeholder="Model">
+      <input class="search u-inline-0038" id="newYear" placeholder="Year">
+      <input class="search u-inline-0038" id="newVin" placeholder="VIN">
+
+      <input class="search u-inline-0048" id="newPlate" placeholder="License Plate">
+      <input class="search u-inline-0048" id="newAssignedDriver" placeholder="Assigned Driver">
+      <input class="search u-inline-0048" id="newTerminal" placeholder="Terminal / Base">
+
+      <input class="search u-inline-0048" id="newInspectionDate" type="date">
+      <input class="search u-inline-0048" id="newRegistrationDate" type="date">
+      <input class="search u-inline-0048" id="newInsuranceDate" type="date">
+
+      <input class="search u-inline-0020" id="newNotes" placeholder="Notes">
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="primaryBtn" id="saveNewUnitBtn" type="button">Save Unit</button>
+      <button class="linkBtn" data-close="true" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="fleetDrawer">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard u-inline-0057">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle" id="drawerTitle">Unit —</div>
+        <div class="tmuted u-inline-0023" id="drawerSub">Equipment • Driver • Status</div>
+      </div>
+      <button class="iconBtn" data-close="true" type="button">✕</button>
+    </div>
+
+    <div class="u-inline-0001">
+      <div class="grid u-inline-0021">
+        <div class="card u-inline-0051">
+          <strong>Actions</strong>
+          <div class="u-inline-0009">
+            <button class="primaryBtn" id="drawerSaveBtn" type="button">Save</button>
+            <button class="linkBtn" id="drawerAssignDriverBtn" type="button">Assign Driver</button>
+            <button class="linkBtn" id="drawerOpenDocsBtn" type="button">Open Docs</button>
+            <button class="linkBtn" id="drawerArchiveBtn" type="button">Archive</button>
+          </div>
+        </div>
+
+        <div class="card u-inline-0051">
+          <strong>Unit Details</strong>
+          <div class="grid u-inline-0058">
+            <input class="search u-inline-0048" id="drawerUnitNumber" placeholder="Unit #">
+            <input class="search u-inline-0048" id="drawerEquipmentType" placeholder="Equipment">
+            <input class="search u-inline-0048" id="drawerStatus" placeholder="Status">
+
+            <input class="search u-inline-0038" id="drawerMake" placeholder="Make">
+            <input class="search u-inline-0038" id="drawerModel" placeholder="Model">
+            <input class="search u-inline-0038" id="drawerYear" placeholder="Year">
+            <input class="search u-inline-0038" id="drawerVin" placeholder="VIN">
+
+            <input class="search u-inline-0048" id="drawerPlate" placeholder="Plate">
+            <input class="search u-inline-0048" id="drawerAssignedDriver" placeholder="Assigned Driver">
+            <input class="search u-inline-0048" id="drawerTerminal" placeholder="Terminal">
+
+            <input class="search u-inline-0048" id="drawerInspectionDate" placeholder="Inspection Date">
+            <input class="search u-inline-0048" id="drawerRegistrationDate" placeholder="Registration Date">
+            <input class="search u-inline-0048" id="drawerInsuranceDate" placeholder="Insurance Date">
+
+            <input class="search u-inline-0020" id="drawerNotes" placeholder="Notes">
+          </div>
+
+          <div class="u-inline-0009">
+            <button class="linkBtn" id="drawerDeleteBtn" type="button">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toastWrap" id="toastWrap"></div>
+
+<script type="module" src="carrier-fleet.js"></script>
+</body>
+</html>
+

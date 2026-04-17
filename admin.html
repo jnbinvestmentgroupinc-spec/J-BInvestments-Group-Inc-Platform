@@ -1,0 +1,172 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin | J&B Investments Group Inc</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body>
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span class="badge">Admin</span>
+        <span class="muted">Submissions Dashboard</span>
+      </div>
+      <div class="topbar-right">
+        <a href="index.html" class="topbar-link">Back to Site</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="J&B Investments Group Inc Home">
+        <div class="brand-mark" aria-hidden="true">J&B</div>
+        <div class="brand-text">
+          <div class="brand-name">J&amp;B Investments Group Inc</div>
+          <div class="brand-tag">Admin • Submissions</div>
+        </div>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="admin.html" class="nav-cta">Admin</a>
+        <a href="trucking.html#quote">Quote Form</a>
+        <a href="rentals.html#request">Rental Form</a>
+        <a href="fleet.html#fit">Fit Estimator</a>
+        <a href="rates.html#estimator">Rates</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Admin Login Gate (simple placeholder) -->
+  <section class="section">
+    <div class="container">
+      <div class="panel" id="adminGate">
+        <h2 class="u-inline-0004">Admin Access</h2>
+        <p class="muted u-inline-0005">
+          This is a simple gate for now (not real security). Later we’ll switch to Firebase login.
+        </p>
+
+        <form id="adminLoginForm" class="form">
+          <label>
+            Admin Passcode
+            <input id="adminPass" type="password" placeholder="Enter passcode" required />
+          </label>
+          <button class="btn primary" type="submit">Unlock</button>
+          <p class="tiny muted" id="adminGateMsg" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <!-- Dashboard -->
+      <div class="panel" id="adminPanel" hidden>
+        <div class="admin-head">
+          <div>
+            <h2 class="u-inline-0006">Submissions</h2>
+            <p class="muted u-inline-0007">Search, filter, export, and review every customer entry.</p>
+          </div>
+          <div class="u-inline-0008">
+            <button class="btn ghost" id="refreshBtn" type="button">Refresh</button>
+            <button class="btn ghost" id="exportBtn" type="button">Export CSV</button>
+            <button class="btn" id="lockBtn" type="button">Lock</button>
+          </div>
+        </div>
+
+        <div class="admin-controls">
+          <div class="row">
+            <label>
+              Search
+              <input id="searchInput" type="text" placeholder="Search name, email, city, notes, etc." />
+            </label>
+
+            <label>
+              Type
+              <select id="typeFilter">
+                <option value="all" selected>All</option>
+                <option value="quote">Quote</option>
+                <option value="rental">Rental</option>
+                <option value="fit">Fit Check</option>
+                <option value="rates">Rate Estimate</option>
+                <option value="career">Career</option>
+                <option value="contact">Contact</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              From (date)
+              <input id="dateFrom" type="date" />
+            </label>
+
+            <label>
+              To (date)
+              <input id="dateTo" type="date" />
+            </label>
+          </div>
+
+          <div class="u-inline-0009">
+            <button class="btn primary" id="applyFiltersBtn" type="button">Apply Filters</button>
+            <button class="btn ghost" id="clearFiltersBtn" type="button">Clear Filters</button>
+            <button class="btn ghost" id="clearAllBtn" type="button">Delete All (Local)</button>
+          </div>
+
+          <p class="tiny muted u-inline-0010" id="countsLine"></p>
+        </div>
+
+        <div class="table-wrap u-inline-0002">
+          <table class="spec-table" id="submissionsTable">
+            <thead>
+              <tr>
+                <th>Date/Time</th>
+                <th>Type</th>
+                <th>Summary</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <!-- Details drawer -->
+        <div class="panel u-inline-0002" id="detailPanel" hidden>
+          <div class="output-head">
+            <strong>Submission Details</strong>
+            <div class="u-inline-0008">
+              <button class="btn small" id="copyDetailBtn" type="button">Copy</button>
+              <button class="btn small" id="deleteOneBtn" type="button">Delete</button>
+              <button class="btn small" id="closeDetailBtn" type="button">Close</button>
+            </div>
+          </div>
+          <pre class="u-inline-0011" id="detailText"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div class="brand-name">J&amp;B Investments Group Inc</div>
+        <div class="muted">Admin • Submissions</div>
+      </div>
+      <div class="footer-right">
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+<script type="module" src="admin-firebase.js"></script>
+</body>
+</html>
+
+

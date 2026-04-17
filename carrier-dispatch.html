@@ -1,0 +1,392 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Carrier Portal — Dispatch Center</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="broker-dashboard.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body data-page="carrier-dispatch">
+<div class="app" id="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brandMark">J&amp;B</div>
+      <div class="brandText">
+        <div class="brandTitle">Carrier Portal</div>
+        <div class="brandSub">Dispatch • Check Calls • Control Tower</div>
+      </div>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Carrier Ops</div>
+      <nav class="nav" id="nav">
+        <a class="navItem" href="carrier-dashboard.html"><span class="navIcon">📊</span><span>Dashboard</span></a>
+        <a class="navItem" href="carrier-loads.html"><span class="navIcon">🚚</span><span>Find Loads</span></a>
+        <a class="navItem active" href="carrier-dispatch.html"><span class="navIcon">🧠</span><span>Dispatch Center</span></a>
+        <a class="navItem" href="carrier-tracking.html"><span class="navIcon">🛰️</span><span>Tracking</span></a>
+        <a class="navItem" href="carrier-documents.html"><span class="navIcon">📁</span><span>Documents</span></a>
+        <a class="navItem" href="carrier-messages.html"><span class="navIcon">💬</span><span>Messages</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Money</div>
+      <nav class="nav">
+        <a class="navItem" href="carrier-invoices.html"><span class="navIcon">💳</span><span>Invoices</span></a>
+        <a class="navItem" href="carrier-settlements.html"><span class="navIcon">🏦</span><span>Settlements</span></a>
+        <a class="navItem" href="carrier-analytics.html"><span class="navIcon">📈</span><span>Analytics</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Compliance</div>
+      <nav class="nav">
+        <a class="navItem" href="carrier-compliance.html"><span class="navIcon">✅</span><span>Compliance</span></a>
+        <a class="navItem" href="carrier-claims.html"><span class="navIcon">⚠️</span><span>Claims</span></a>
+        <a class="navItem" href="carrier-fleet.html"><span class="navIcon">🚛</span><span>Fleet &amp; Drivers</span></a>
+        <a class="navItem" href="carrier-settings.html"><span class="navIcon">⚙️</span><span>Settings</span></a>
+      </nav>
+    </div>
+
+    <div class="sideFooter">
+      <div class="userCard">
+        <div class="avatar" id="userAvatar">CP</div>
+        <div class="userMeta">
+          <div class="userName" id="userName">Carrier Ops</div>
+          <div class="userRole" id="userRole">Dispatcher</div>
+        </div>
+        <button class="ghost" id="logoutBtn" title="Logout" type="button">⎋</button>
+      </div>
+      <button class="collapseBtn" id="collapseBtn" type="button">Collapse</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="iconBtn mobileOnly" id="mobileMenuBtn" aria-label="Open menu" type="button">☰</button>
+
+      <div class="topLeft">
+        <div class="pageTitle" id="pageTitle">Dispatch Center</div>
+        <div class="crumbs" id="crumbs">Assignments • Check Calls • Docs • Exceptions</div>
+      </div>
+
+      <div class="topRight">
+        <div class="pill" id="tenantPill">Carrier: <span id="carrierName">Your Company</span></div>
+        <div class="pill subtle" id="timePill">Local: <span id="localTime">--</span></div>
+
+        <div class="searchWrap u-inline-0053">
+          <input class="search" id="globalSearch" placeholder="Search load #, driver, lane, status…" />
+          <div class="kbd">Ctrl K</div>
+        </div>
+
+        <button class="linkBtn" id="bulkBtn" type="button">Bulk</button>
+        <button class="primaryBtn" id="quickActionBtn" type="button">+ Action</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="grid">
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Dispatch Snapshot</div>
+              <div class="cardSub">Keep loads moving with check-calls, document completion, and exception handling.</div>
+            </div>
+            <div class="u-inline-0054">
+              <span class="badge">Ops</span>
+              <button class="linkBtn" id="refreshBtn" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Active Loads</div>
+              <div class="u-inline-0039" id="kpiActive">—</div>
+              <div class="tmuted u-inline-0023">In progress</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Check Calls Due</div>
+              <div class="u-inline-0039" id="kpiCalls">—</div>
+              <div class="tmuted u-inline-0023">Tracked from dispatch status</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Docs Missing</div>
+              <div class="u-inline-0039" id="kpiDocs">—</div>
+              <div class="tmuted u-inline-0023">BOL / POD / accessorial</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Exceptions</div>
+              <div class="u-inline-0039" id="kpiEx">—</div>
+              <div class="tmuted u-inline-0023">Delays / breakdowns</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Load Pipeline</div>
+              <div class="cardSub">Grouped by dispatch status from your database.</div>
+            </div>
+            <div class="u-inline-0008">
+              <button class="linkBtn" id="boardViewBtn" type="button">Board</button>
+              <button class="linkBtn" id="tableViewBtn" type="button">Table</button>
+              <button class="linkBtn" id="filtersBtn" type="button">Filters</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <div class="card u-inline-0022">
+              <div class="u-inline-0063">
+                <strong>BOOKED</strong><span class="badge" id="bookedCount">0</span>
+              </div>
+              <div class="divider"></div>
+              <div id="bookedColumn" class="noteList"></div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="u-inline-0063">
+                <strong>AT PICKUP</strong><span class="badge" id="pickupCount">0</span>
+              </div>
+              <div class="divider"></div>
+              <div id="pickupColumn" class="noteList"></div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="u-inline-0063">
+                <strong>IN TRANSIT</strong><span class="badge" id="transitCount">0</span>
+              </div>
+              <div class="divider"></div>
+              <div id="transitColumn" class="noteList"></div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="u-inline-0063">
+                <strong>DELIVERED</strong><span class="badge" id="deliveredCount">0</span>
+              </div>
+              <div class="divider"></div>
+              <div id="deliveredColumn" class="noteList"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0046">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">My Loads (Ops Table)</div>
+              <div class="cardSub">Fast actions: assign driver, check call, docs checklist, exceptions.</div>
+            </div>
+            <div class="u-inline-0008">
+              <button class="linkBtn" id="downloadOpsBtn" type="button">Export</button>
+              <button class="linkBtn" id="openTrackingBtn" type="button">Tracking</button>
+            </div>
+          </div>
+
+          <div class="tableWrap">
+            <table>
+              <thead>
+              <tr>
+                <th>Load</th>
+                <th>Status</th>
+                <th>Lane</th>
+                <th>Driver</th>
+                <th>Truck/Trailer</th>
+                <th>Next Check Call</th>
+                <th>Docs</th>
+                <th>Exception</th>
+                <th>Actions</th>
+              </tr>
+              </thead>
+              <tbody id="dispatchTableBody">
+                <tr>
+                  <td colspan="9" class="tmuted u-inline-0047">Loading dispatches...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card u-inline-0048">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Command Center</div>
+              <div class="cardSub">Assignments, doc checklist, and exceptions.</div>
+            </div>
+            <span class="badge">Ops</span>
+          </div>
+
+          <div class="noteList u-inline-0010">
+            <div class="noteItem">
+              <div class="noteTop">
+                <strong>Assign Driver</strong>
+                <span class="badge">Fast</span>
+              </div>
+              <div class="noteBody">Select a load and assign driver + equipment.</div>
+              <div class="u-inline-0060">
+                <button class="linkBtn" id="assignBtn" type="button">Assign</button>
+                <button class="linkBtn" id="manageFleetBtn" type="button">Fleet</button>
+              </div>
+            </div>
+
+            <div class="noteItem">
+              <div class="noteTop">
+                <strong>Document Checklist</strong>
+                <span class="badge">Billing</span>
+              </div>
+              <div class="noteBody">BOL, POD, lumper, scale tickets, detention.</div>
+              <div class="u-inline-0060">
+                <button class="linkBtn" id="openDocsBtn" type="button">Open Docs</button>
+                <button class="linkBtn" id="uploadBtn" type="button">Upload</button>
+              </div>
+            </div>
+
+            <div class="noteItem">
+              <div class="noteTop">
+                <strong>Log Exception</strong>
+                <span class="badge">Risk</span>
+              </div>
+              <div class="noteBody">Delay, breakdown, re-power, detention request.</div>
+              <div class="u-inline-0060">
+                <button class="linkBtn" id="logExceptionBtn" type="button">Create</button>
+                <button class="linkBtn" id="viewExceptionsBtn" type="button">View</button>
+              </div>
+            </div>
+
+            <div class="noteItem">
+              <div class="noteTop">
+                <strong>Check Calls</strong>
+                <span class="badge">Tracking</span>
+              </div>
+              <div class="noteBody">Send check-in request to driver.</div>
+              <div class="u-inline-0060">
+                <button class="linkBtn" id="sendCheckCallBtn" type="button">Send</button>
+                <button class="linkBtn" id="openTracking2Btn" type="button">Tracking</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal hidden" id="loadDrawer">
+  <div class="modalBackdrop" data-close="true"></div>
+
+  <div class="modalCard u-inline-0057">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle" id="drawerTitle">Load —</div>
+        <div class="tmuted u-inline-0023" id="drawerSub">Lane • Appointment • Broker</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="u-inline-0001">
+      <div class="grid u-inline-0021">
+
+        <div class="card u-inline-0051">
+          <div class="u-inline-0056">
+            <div>
+              <strong>Load Details</strong>
+              <div class="tmuted u-inline-0023">Full details + requirements go here.</div>
+            </div>
+            <span class="badge" id="drawerStatus">—</span>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="grid u-inline-0064">
+            <div class="card u-inline-0042">
+              <div class="tmuted u-inline-0023">Pickup</div>
+              <div class="u-inline-0065" id="drawerPickupMain">—</div>
+              <div class="tmuted u-inline-0023" id="drawerPickupSub">Appt / FCFS</div>
+            </div>
+
+            <div class="card u-inline-0042">
+              <div class="tmuted u-inline-0023">Delivery</div>
+              <div class="u-inline-0065" id="drawerDeliveryMain">—</div>
+              <div class="tmuted u-inline-0023" id="drawerDeliverySub">Appt / FCFS</div>
+            </div>
+
+            <div class="card u-inline-0042">
+              <div class="tmuted u-inline-0023">Assigned Driver</div>
+              <div class="u-inline-0065" id="drawerDriverMain">Unassigned</div>
+              <div class="tmuted u-inline-0023" id="drawerDriverSub">Assign from panel</div>
+            </div>
+
+            <div class="card u-inline-0042">
+              <div class="tmuted u-inline-0023">Equipment</div>
+              <div class="u-inline-0065" id="drawerEquipmentMain">—</div>
+              <div class="tmuted u-inline-0023" id="drawerEquipmentSub">Truck/Trailer IDs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0051">
+          <strong>Tracking Timeline</strong>
+          <div class="tmuted u-inline-0043">Status updates + check calls appear here.</div>
+          <div class="noteList u-inline-0010" id="drawerTimeline">
+            <div class="noteItem">
+              <div class="noteTop"><strong>No timeline yet</strong><span class="badge">—</span></div>
+              <div class="noteBody">Dispatch timeline entries will appear here.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0051">
+          <strong>Actions</strong>
+          <div class="u-inline-0009">
+            <button class="primaryBtn" id="markArrivedBtn" type="button">Mark Arrived</button>
+            <button class="linkBtn" id="markDepartedBtn" type="button">Mark Departed</button>
+            <button class="linkBtn" id="sendCheckBtn" type="button">Send Check Call</button>
+            <button class="linkBtn" id="uploadDocsBtn" type="button">Upload Docs</button>
+            <button class="linkBtn" id="openMessagesBtn" type="button">Message Broker</button>
+            <button class="linkBtn" id="createExceptionBtn" type="button">Log Exception</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="quickModal">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard">
+    <div class="modalHead">
+      <div class="modalTitle">Quick Actions</div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="cmdList u-inline-0010">
+      <button class="cmdItem" type="button">📌 Assign Driver</button>
+      <button class="cmdItem" type="button">📞 Send Check Call</button>
+      <button class="cmdItem" type="button">📁 Upload Docs</button>
+      <button class="cmdItem" type="button">⚠️ Log Exception</button>
+      <button class="cmdItem" type="button">💬 Message Broker</button>
+      <button class="cmdItem" type="button">🛰️ Open Tracking</button>
+    </div>
+  </div>
+</div>
+
+<div class="toastWrap" id="toastWrap"></div>
+
+<script type="module" src="carrier-dispatch.js"></script>
+</body>
+</html>
+

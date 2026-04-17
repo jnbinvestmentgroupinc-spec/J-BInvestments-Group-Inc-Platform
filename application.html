@@ -1,0 +1,555 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Application | J&B Investments Group Inc</title>
+  <meta name="description" content="Apply to work with J&B Investments Group Inc. Company driver, helper, and owner-operator onboarding." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span class="badge">Application</span>
+        <span class="muted">Driver & Owner-Operator</span>
+      </div>
+      <div class="topbar-right">
+        <a href="careers.html" class="topbar-link">Back to Careers</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Home">
+        <div class="brand-mark" aria-hidden="true">J&B</div>
+        <div class="brand-text">
+          <div class="brand-name">J&amp;B Investments Group Inc</div>
+          <div class="brand-tag">Active Trucking Authority • Rentals</div>
+        </div>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="trucking.html">Logistics</a>
+        <a href="fleet.html">Fleet</a>
+        <a href="rentals.html">Rentals</a>
+        <a href="rates.html">Rates</a>
+        <a href="about.html">About</a>
+        <a href="careers.html" class="nav-cta">Careers</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container two-col">
+      <div>
+        <h1>Driver / Owner-Operator Application</h1>
+        <p class="lead">
+          Apply for a company role or onboard as an owner-operator. Upload the required documents so we can move fast.
+        </p>
+        <ul class="checklist">
+          <li>Clear photos (no glare), all corners visible</li>
+          <li>PDFs accepted for insurance/registration/W-9</li>
+          <li>Owner-operators: complete the vehicle section</li>
+        </ul>
+
+        <div class="tag-row">
+          <span class="tag">Company Driver</span>
+          <span class="tag">Owner-Operator</span>
+          <span class="tag">Hotshot / Box Truck / Cargo Van</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="u-inline-0004">What happens next</h3>
+        <p class="muted u-inline-0014">
+          After submission we review, then contact qualified applicants for onboarding and dispatch setup.
+        </p>
+        <div class="mini-grid">
+          <div class="mini">
+            <div class="mini-title">1) Review</div>
+            <div class="mini-body muted">Docs + availability + experience.</div>
+          </div>
+          <div class="mini">
+            <div class="mini-title">2) Contact</div>
+            <div class="mini-body muted">We call/text for next steps.</div>
+          </div>
+          <div class="mini">
+            <div class="mini-title">3) Onboard</div>
+            <div class="mini-body muted">Verify + dispatch profile.</div>
+          </div>
+          <div class="mini">
+            <div class="mini-title">4) Dispatch</div>
+            <div class="mini-body muted">Start running loads.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="apply">
+    <div class="container">
+      <div class="panel">
+        <h2 class="u-inline-0015">Full Application</h2>
+        <p class="muted u-inline-0005">
+          Uploads are required depending on applicant type. Owner-operators should complete the vehicle onboarding section.
+        </p>
+
+        <form class="form" id="applicationForm">
+
+          <!-- Applicant Type / Role -->
+          <div class="row">
+            <label>
+              Applicant Type
+              <select id="applicantType" required>
+                <option value="" selected disabled>Select</option>
+                <option value="Company Driver">Company Driver</option>
+                <option value="Owner-Operator">Owner-Operator</option>
+                <option value="Semi Truck Owner-Operator">Semi Truck Owner-Operator</option>
+                <option value="Helper">Helper</option>
+              </select>
+            </label>
+
+            <label>
+              Position Applying For
+              <select id="appRole" required>
+                <option value="" selected disabled>Select a role</option>
+                <option>Sprinter Driver</option>
+                <option>Hotshot Driver</option>
+                <option>Box Truck Driver</option>
+                <option>Semi Truck Owner-Operator</option>
+                <option>Helper</option>
+                <option>Dispatcher / Admin</option>
+                <option>Other</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              Employment Type
+              <select id="appType" required>
+                <option value="" selected disabled>Select</option>
+                <option>Full-Time</option>
+                <option>Part-Time</option>
+                <option>Contract</option>
+                <option>On-Call</option>
+              </select>
+            </label>
+
+            <label>
+              Are you 21+?
+              <select id="age21" required>
+                <option value="" selected disabled>Select</option>
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Personal -->
+          <div class="row">
+            <label>
+              First Name
+              <input id="firstName" type="text" required />
+            </label>
+            <label>
+              Last Name
+              <input id="lastName" type="text" required />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              Phone
+              <input id="phone" type="tel" placeholder="317-000-0000" required />
+            </label>
+            <label>
+              Email
+              <input id="email" type="email" placeholder="you@email.com" required />
+            </label>
+          </div>
+
+          <label>
+            Address
+            <input id="address" type="text" placeholder="Street Address" required />
+          </label>
+
+          <div class="row">
+            <label>
+              City
+              <input id="city" type="text" required />
+            </label>
+
+            <label>
+              State
+              <select id="state" required>
+                <option value="" selected disabled>Select</option>
+                <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option>
+                <option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option>
+                <option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option>
+                <option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option>
+                <option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option>
+                <option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option>
+                <option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option>
+                <option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option>
+                <option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option>
+                <option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option>
+                <option>WY</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              ZIP
+              <input id="zip" type="text" placeholder="46226" required />
+            </label>
+
+            <label>
+              Date of Birth (optional)
+              <input id="dob" type="date" />
+            </label>
+          </div>
+
+          <!-- Eligibility -->
+          <div class="row">
+            <label>
+              Eligible to work in the U.S.?
+              <select id="workEligible" required>
+                <option value="" selected disabled>Select</option>
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+            </label>
+            <label>
+              Can you pass a background check?
+              <select id="backgroundOk" required>
+                <option value="" selected disabled>Select</option>
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Driver / License Details -->
+          <div class="row">
+            <label>
+              Do you have a valid driver’s license?
+              <select id="hasLicense" required>
+                <option value="" selected disabled>Select</option>
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+            </label>
+
+            <label>
+              License State (if yes)
+              <input id="licenseState" type="text" placeholder="IN" />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              License Number (if yes)
+              <input id="licenseNumber" type="text" placeholder="DL Number" />
+            </label>
+
+            <label>
+              License Class (optional)
+              <select id="licenseClass">
+                <option value="" selected>Select</option>
+                <option>Regular (D)</option>
+                <option>Chauffeur</option>
+                <option>CDL A</option>
+                <option>CDL B</option>
+                <option>CDL C</option>
+                <option>Other</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              License Issue Date (optional)
+              <input id="licenseIssueDate" type="date" />
+            </label>
+
+            <label>
+              License Expiration Date (optional)
+              <input id="licenseExpDate" type="date" />
+            </label>
+          </div>
+
+          <label>
+            Endorsements (optional)
+            <input id="endorsements" type="text" placeholder="Hazmat, Tanker, Doubles/Triples, None" />
+          </label>
+
+          <div class="row">
+            <label>
+              Driving Experience (years)
+              <input id="drivingYears" type="number" min="0" step="1" placeholder="2" />
+            </label>
+            <label>
+              Towing / Trailer Experience (years) (optional)
+              <input id="towingYears" type="number" min="0" step="1" placeholder="0" />
+            </label>
+          </div>
+
+          <!-- Uploads (driver) -->
+          <div class="row">
+            <label>
+              Driver’s License Front (image) <span class="muted tiny">(Required for Driver/Owner-Operator)</span>
+              <input id="dlFront" type="file" accept="image/*" />
+            </label>
+
+            <label>
+              Driver’s License Back (image) <span class="muted tiny">(Required for Driver/Owner-Operator)</span>
+              <input id="dlBack" type="file" accept="image/*" />
+            </label>
+          </div>
+          <p class="tiny muted">Tip: Clear photos. Avoid glare. All corners visible.</p>
+
+          <!-- Resume + W9 -->
+          <div class="row">
+            <label>
+              Resume (PDF/DOC/DOCX) (optional)
+              <input id="resumeFile" type="file"
+                accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+            </label>
+
+            <label>
+              W-9 (PDF/image) (optional)
+              <input id="w9File" type="file" accept=".pdf,image/*" />
+            </label>
+          </div>
+
+          <!-- Optional applicant docs (ALL applicants) -->
+          <div class="row">
+            <label>
+              Insurance Document (optional) (PDF/image)
+              <input id="applicantInsuranceFile" type="file" accept=".pdf,image/*" />
+            </label>
+
+            <label>
+              Additional Document (optional) (PDF/image)
+              <input id="additionalDocFile" type="file" accept=".pdf,image/*" />
+            </label>
+          </div>
+
+          <!-- Experience -->
+          <label>
+            Relevant Experience (optional)
+            <textarea id="experience" rows="4" placeholder="Delivery, warehouse, driving, towing, dispatch, etc."></textarea>
+          </label>
+
+          <!-- Availability -->
+          <div class="row">
+            <label>
+              Available Start Date
+              <input id="startDate" type="date" required />
+            </label>
+            <label>
+              Preferred Schedule (optional)
+              <input id="schedule" type="text" placeholder="Weekdays, weekends, nights, etc." />
+            </label>
+          </div>
+
+          <label>
+            Any Restrictions? (optional)
+            <input id="restrictions" type="text" placeholder="No overnight, no heavy lifting, etc." />
+          </label>
+
+          <!-- Emergency + Reference -->
+          <div class="row">
+            <label>
+              Emergency Contact Name (optional)
+              <input id="emergencyName" type="text" />
+            </label>
+            <label>
+              Emergency Contact Phone (optional)
+              <input id="emergencyPhone" type="tel" />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              Reference Name (optional)
+              <input id="refName" type="text" />
+            </label>
+            <label>
+              Reference Phone (optional)
+              <input id="refPhone" type="tel" />
+            </label>
+          </div>
+
+          <!-- Owner-Operator Panel -->
+          <div class="panel u-inline-0002" id="ownerOpPanel" hidden>
+            <h3 class="u-inline-0004">Owner-Operator / Contractor Details</h3>
+            <p class="muted u-inline-0005">
+              Complete this section if you have your own vehicle and want dispatch through J&amp;B.
+            </p>
+
+            <div class="row">
+              <label>
+                Vehicle Type
+                <select id="vehicleType">
+                  <option value="" selected disabled>Select</option>
+                  <option>Sprinter / Cargo Van</option>
+                  <option>Box Truck (16ft)</option>
+                  <option>Box Truck (20ft)</option>
+                  <option>Box Truck (26ft)</option>
+                  <option>Hotshot (Dually + Trailer)</option>
+                  <option>Pickup Truck</option>
+                  <option>Semi / Tractor</option>
+                  <option>Other</option>
+                </select>
+              </label>
+
+              <label>
+                Liftgate?
+                <select id="liftgate">
+                  <option value="" selected disabled>Select</option>
+                  <option>Yes</option>
+                  <option>No</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="row">
+              <label>
+                Vehicle Year
+                <input id="vehicleYear" type="number" min="1980" step="1" placeholder="2019" />
+              </label>
+              <label>
+                Make / Model
+                <input id="vehicleMakeModel" type="text" placeholder="Ford Transit 250" />
+              </label>
+            </div>
+
+            <div class="row">
+              <label>
+                Payload Capacity (lbs) (optional)
+                <input id="payload" type="number" min="0" step="1" placeholder="3500" />
+              </label>
+              <label>
+                Dock High?
+                <select id="dockHigh">
+                  <option value="" selected disabled>Select</option>
+                  <option>Yes</option>
+                  <option>No</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="row">
+              <label>
+                DOT # (optional)
+                <input id="dotNumber" type="text" placeholder="USDOT..." />
+              </label>
+              <label>
+                MC # (optional)
+                <input id="mcNumber" type="text" placeholder="MC..." />
+              </label>
+            </div>
+
+            <label>
+              Coverage / Availability (optional)
+              <input id="coverageArea" type="text" placeholder="Midwest, 300-mile radius, nationwide..." />
+            </label>
+
+            <div class="row">
+              <label>
+                Proof of Insurance (PDF/image) (optional)
+                <input id="insuranceFile" type="file" accept=".pdf,image/*" />
+              </label>
+              <label>
+                Vehicle Registration (PDF/image) (optional)
+                <input id="registrationFile" type="file" accept=".pdf,image/*" />
+              </label>
+            </div>
+
+            <div class="row">
+              <label>
+                Vehicle Photo (Front) (optional)
+                <input id="vehiclePhotoFront" type="file" accept="image/*" />
+              </label>
+              <label>
+                Vehicle Photo (Side) (optional)
+                <input id="vehiclePhotoSide" type="file" accept="image/*" />
+              </label>
+            </div>
+
+            <div class="row">
+              <label>
+                Cargo Area Photo (optional)
+                <input id="cargoPhoto" type="file" accept="image/*" />
+              </label>
+              <label>
+                Trailer Photo (hotshot only) (optional)
+                <input id="trailerPhoto" type="file" accept="image/*" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Agreement -->
+          <label class="muted u-inline-0016">
+            <span class="u-inline-0017">Applicant Statement</span>
+            <span class="tiny muted">
+              By submitting, you confirm the information is true and complete to the best of your knowledge.
+              Submitting does not guarantee employment. Uploads are used for onboarding review.
+            </span>
+            <span class="u-inline-0018">
+              <input class="u-inline-0019" id="agree" type="checkbox" required />
+              <span>I agree and confirm my information is accurate.</span>
+            </span>
+          </label>
+
+          <button class="btn primary" type="submit" id="submitBtn">Submit Application</button>
+
+          <div class="output" id="appOutput" hidden>
+            <div class="output-head">
+              <strong>Submitted</strong>
+              <div class="u-inline-0008">
+                <button class="btn small" type="button" id="copyAppBtn">Copy</button>
+                <a class="btn small" href="careers.html">Back to Careers</a>
+              </div>
+            </div>
+            <pre id="appText"></pre>
+          </div>
+
+          <p class="tiny muted" id="submitMsg"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div class="brand-name">J&amp;B Investments Group Inc</div>
+        <div class="muted">Application</div>
+      </div>
+      <div class="footer-right">
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script type="module" src="application.js"></script>
+</body>
+</html>
+
+

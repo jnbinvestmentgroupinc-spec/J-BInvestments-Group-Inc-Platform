@@ -1,0 +1,279 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Carrier Portal — Settings</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="broker-dashboard.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body data-page="carrier-settings">
+<div class="app" id="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brandMark">J&amp;B</div>
+      <div class="brandText">
+        <div class="brandTitle">Carrier Portal</div>
+        <div class="brandSub">Company • Banking • Notifications</div>
+      </div>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Carrier Ops</div>
+      <nav class="nav">
+        <a class="navItem" href="carrier-dashboard.html"><span class="navIcon">📊</span><span>Dashboard</span></a>
+        <a class="navItem" href="carrier-loads.html"><span class="navIcon">🚚</span><span>Find Loads</span></a>
+        <a class="navItem" href="carrier-dispatch.html"><span class="navIcon">🧠</span><span>Dispatch Center</span></a>
+        <a class="navItem" href="carrier-tracking.html"><span class="navIcon">🛰️</span><span>Tracking</span></a>
+        <a class="navItem" href="carrier-documents.html"><span class="navIcon">📁</span><span>Documents</span></a>
+        <a class="navItem" href="carrier-messages.html"><span class="navIcon">💬</span><span>Messages</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Money</div>
+      <nav class="nav">
+        <a class="navItem" href="carrier-invoices.html"><span class="navIcon">💳</span><span>Invoices</span></a>
+        <a class="navItem" href="carrier-settlements.html"><span class="navIcon">🏦</span><span>Settlements</span></a>
+        <a class="navItem" href="carrier-analytics.html"><span class="navIcon">📈</span><span>Analytics</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Compliance</div>
+      <nav class="nav">
+        <a class="navItem" href="carrier-compliance.html"><span class="navIcon">✅</span><span>Compliance</span></a>
+        <a class="navItem" href="carrier-claims.html"><span class="navIcon">⚠️</span><span>Claims</span></a>
+        <a class="navItem" href="carrier-fleet.html"><span class="navIcon">🚛</span><span>Fleet &amp; Drivers</span></a>
+        <a class="navItem active" href="carrier-settings.html"><span class="navIcon">⚙️</span><span>Settings</span></a>
+      </nav>
+    </div>
+
+    <div class="sideFooter">
+      <div class="userCard">
+        <div class="avatar" id="userAvatar">CP</div>
+        <div class="userMeta">
+          <div class="userName" id="userName">Carrier Ops</div>
+          <div class="userRole" id="userRole">Settings</div>
+        </div>
+        <button class="ghost" id="logoutBtn" type="button">⎋</button>
+      </div>
+      <button class="collapseBtn" id="collapseBtn" type="button">Collapse</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="iconBtn mobileOnly" id="mobileMenuBtn" type="button">☰</button>
+
+      <div class="topLeft">
+        <div class="pageTitle">Settings</div>
+        <div class="crumbs">Company profile • Payment profile • Alerts • Preferences</div>
+      </div>
+
+      <div class="topRight">
+        <div class="pill">Carrier: <span id="carrierName">Your Company</span></div>
+        <div class="pill subtle">Local: <span id="localTime">--</span></div>
+        <button class="linkBtn" id="refreshBtn" type="button">Refresh</button>
+        <button class="primaryBtn" id="saveAllBtn" type="button">Save All</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="grid">
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Settings Snapshot</div>
+              <div class="cardSub">Manage your company, payment, notifications, and portal preferences.</div>
+            </div>
+            <span class="badge" id="settingsStatusBadge">Ready</span>
+          </div>
+
+          <div class="grid u-inline-0098">
+            <div class="card u-inline-0099">
+              <div class="tmuted u-inline-0023">Company Profile</div>
+              <div class="u-inline-0100" id="companyProfileStatus">—</div>
+              <div class="tmuted u-inline-0023">Name, MC, DOT, EIN</div>
+            </div>
+            <div class="card u-inline-0099">
+              <div class="tmuted u-inline-0023">Payment Profile</div>
+              <div class="u-inline-0100" id="paymentProfileStatus">—</div>
+              <div class="tmuted u-inline-0023">ACH, quickpay, payout method</div>
+            </div>
+            <div class="card u-inline-0099">
+              <div class="tmuted u-inline-0023">Notifications</div>
+              <div class="u-inline-0100" id="notificationStatus">—</div>
+              <div class="tmuted u-inline-0023">Email, SMS, expiry alerts</div>
+            </div>
+            <div class="card u-inline-0099">
+              <div class="tmuted u-inline-0023">Portal Preferences</div>
+              <div class="u-inline-0100" id="preferenceStatus">—</div>
+              <div class="tmuted u-inline-0023">Theme, landing page, defaults</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0050">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Company Profile</div>
+              <div class="cardSub">Primary business identity used across the portal.</div>
+            </div>
+            <button class="linkBtn" id="resetCompanyBtn" type="button">Reset</button>
+          </div>
+
+          <div class="grid u-inline-0101">
+            <input class="search u-inline-0020" id="companyNameInput" placeholder="Company Name">
+            <input class="search u-inline-0050" id="dbaNameInput" placeholder="DBA Name">
+            <input class="search u-inline-0050" id="contactNameInput" placeholder="Contact Name">
+            <input class="search u-inline-0050" id="companyEmailInput" placeholder="Email">
+            <input class="search u-inline-0050" id="companyPhoneInput" placeholder="Phone">
+            <input class="search u-inline-0048" id="mcNumberInput" placeholder="MC Number">
+            <input class="search u-inline-0048" id="dotNumberInput" placeholder="DOT Number">
+            <input class="search u-inline-0048" id="einInput" placeholder="EIN">
+            <input class="search u-inline-0020" id="streetInput" placeholder="Street">
+            <input class="search u-inline-0048" id="cityInput" placeholder="City">
+            <input class="search u-inline-0048" id="stateInput" placeholder="State">
+            <input class="search u-inline-0048" id="zipInput" placeholder="ZIP">
+            <input class="search u-inline-0020" id="websiteInput" placeholder="Website">
+          </div>
+        </div>
+
+        <div class="card u-inline-0050">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Payment Profile</div>
+              <div class="cardSub">Control how settlements and payouts are handled.</div>
+            </div>
+            <button class="linkBtn" id="resetPaymentBtn" type="button">Reset</button>
+          </div>
+
+          <div class="grid u-inline-0101">
+            <select class="search u-inline-0048" id="paymentMethodInput">
+              <option value="ACH">ACH</option>
+              <option value="Wire">Wire</option>
+              <option value="Check">Check</option>
+            </select>
+            <input class="search u-inline-0048" id="maskedAccountInput" placeholder="Masked Account (****1234)">
+            <input class="search u-inline-0048" id="bankNameInput" placeholder="Bank Name">
+            <input class="search u-inline-0048" id="quickPayPercentInput" placeholder="QuickPay %">
+            <input class="search u-inline-0046" id="factoringCompanyInput" placeholder="Factoring Company">
+            <select class="search u-inline-0050" id="defaultTermsInput">
+              <option value="Net 30">Default Terms: Net 30</option>
+              <option value="Net 15">Default Terms: Net 15</option>
+              <option value="QuickPay 2%">Default Terms: QuickPay 2%</option>
+              <option value="Net 45">Default Terms: Net 45</option>
+            </select>
+            <select class="search u-inline-0050" id="payoutSpeedInput">
+              <option value="Standard">Payout Speed: Standard</option>
+              <option value="Fast">Payout Speed: Fast</option>
+              <option value="Same Day">Payout Speed: Same Day</option>
+            </select>
+            <input class="search u-inline-0020" id="paymentNotesInput" placeholder="Payment Notes">
+          </div>
+        </div>
+
+        <div class="card u-inline-0050">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Notification Settings</div>
+              <div class="cardSub">Choose how the portal alerts you.</div>
+            </div>
+            <button class="linkBtn" id="resetNotificationsBtn" type="button">Reset</button>
+          </div>
+
+          <div class="grid u-inline-0101">
+            <label class="card u-inline-0102">
+              <span>Email Alerts</span>
+              <input type="checkbox" id="emailAlertsInput">
+            </label>
+            <label class="card u-inline-0102">
+              <span>SMS Alerts</span>
+              <input type="checkbox" id="smsAlertsInput">
+            </label>
+            <label class="card u-inline-0102">
+              <span>Claim Alerts</span>
+              <input type="checkbox" id="claimAlertsInput">
+            </label>
+            <label class="card u-inline-0102">
+              <span>Compliance Alerts</span>
+              <input type="checkbox" id="complianceAlertsInput">
+            </label>
+            <label class="card u-inline-0102">
+              <span>Settlement Alerts</span>
+              <input type="checkbox" id="settlementAlertsInput">
+            </label>
+            <label class="card u-inline-0102">
+              <span>Document Expiry Alerts</span>
+              <input type="checkbox" id="documentExpiryAlertsInput">
+            </label>
+            <select class="search u-inline-0050" id="reminderRuleInput">
+              <option value="30/14/7">Reminder Rule: 30/14/7</option>
+              <option value="14/7">Reminder Rule: 14/7</option>
+              <option value="60/30/7">Reminder Rule: 60/30/7</option>
+              <option value="none">No Reminders</option>
+            </select>
+            <input class="search u-inline-0050" id="notificationEmailInput" placeholder="Notification Email">
+          </div>
+        </div>
+
+        <div class="card u-inline-0050">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Portal Preferences</div>
+              <div class="cardSub">Set UI and workflow defaults.</div>
+            </div>
+            <button class="linkBtn" id="resetPreferencesBtn" type="button">Reset</button>
+          </div>
+
+          <div class="grid u-inline-0101">
+            <select class="search u-inline-0050" id="themeInput">
+              <option value="dark">Dark</option>
+              <option value="light">Light</option>
+            </select>
+            <select class="search u-inline-0050" id="landingPageInput">
+              <option value="carrier-dashboard.html">Dashboard</option>
+              <option value="carrier-dispatch.html">Dispatch</option>
+              <option value="carrier-loads.html">Loads</option>
+              <option value="carrier-invoices.html">Invoices</option>
+              <option value="carrier-compliance.html">Compliance</option>
+            </select>
+            <select class="search u-inline-0050" id="defaultSidebarInput">
+              <option value="expanded">Expanded</option>
+              <option value="collapsed">Collapsed</option>
+            </select>
+            <label class="card u-inline-0102">
+              <span>Compact Mode</span>
+              <input type="checkbox" id="compactModeInput">
+            </label>
+            <label class="card u-inline-0102">
+              <span>Show KPI Summary</span>
+              <input type="checkbox" id="showKpisInput">
+            </label>
+            <label class="card u-inline-0102">
+              <span>Auto Refresh Dashboards</span>
+              <input type="checkbox" id="autoRefreshInput">
+            </label>
+            <input class="search u-inline-0020" id="timezoneInput" placeholder="Timezone">
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toastWrap" id="toastWrap"></div>
+
+<script type="module" src="carrier-settings.js"></script>
+</body>
+</html>
+

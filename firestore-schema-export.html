@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Firestore Schema Export</title>
+  <link rel="stylesheet" href="broker-dashboard.css" />
+  <link rel="stylesheet" href="universal-ui.css" />
+</head>
+<body data-page="firestore-schema-export">
+  <div class="app" id="app">
+    <main class="main">
+      <header class="topbar">
+        <div class="topLeft">
+          <div class="pageTitle">Firestore Schema Export</div>
+          <div class="crumbs">Scans your known platform collections and builds a printable structure report.</div>
+        </div>
+        <div class="topRight">
+          <button class="linkBtn" id="downloadJsonBtn" type="button" disabled>Download JSON</button>
+          <button class="linkBtn" id="downloadTxtBtn" type="button" disabled>Download Text</button>
+          <button class="primaryBtn" id="scanBtn" type="button">Scan Firestore</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="grid">
+          <div class="card u-inline-0020">
+            <div class="cardHead">
+              <div>
+                <div class="cardTitle">What This Does</div>
+                <div class="cardSub">Uses your signed-in Firebase access to inspect the known J&amp;B platform paths and summarize field names, types, document counts, and nested subcollections.</div>
+              </div>
+              <span class="badge">Browser Tool</span>
+            </div>
+
+            <div class="grid u-inline-0021">
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">Collections Scanned</div>
+                <div class="u-inline-0024" id="collectionCount">0</div>
+                <div class="tmuted u-inline-0023">Known paths visited</div>
+              </div>
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">Documents Sampled</div>
+                <div class="u-inline-0024" id="docCount">0</div>
+                <div class="tmuted u-inline-0023">Visible docs inspected</div>
+              </div>
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">Status</div>
+                <div class="u-inline-0032" id="scanStatus">Ready</div>
+                <div class="tmuted u-inline-0023">Sign in first if rules require auth</div>
+              </div>
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">Output</div>
+                <div class="u-inline-0032">JSON + Text</div>
+                <div class="tmuted u-inline-0023">Share either report back here</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card u-inline-0020">
+            <div class="cardHead">
+              <div>
+                <div class="cardTitle">Known Scan Roots</div>
+                <div class="cardSub">This tool scans the main paths your platform code expects today.</div>
+              </div>
+            </div>
+            <pre class="u-inline-0038" id="scanRootsPreview"></pre>
+          </div>
+
+          <div class="card u-inline-0020">
+            <div class="cardHead">
+              <div>
+                <div class="cardTitle">Scan Log</div>
+                <div class="cardSub">Use this to spot permission issues or missing collections during the scan.</div>
+              </div>
+            </div>
+            <div class="tableWrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Level</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody id="logBody">
+                  <tr>
+                    <td colspan="3" class="tmuted u-inline-0036">No scan run yet.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card u-inline-0020">
+            <div class="cardHead">
+              <div>
+                <div class="cardTitle">Schema Preview</div>
+                <div class="cardSub">A text preview of the generated structure report.</div>
+              </div>
+            </div>
+            <pre class="u-inline-0038" id="schemaPreview">Run the scan to build your report.</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toastWrap" id="toastWrap"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firestore-schema-export.js"></script>
+</body>
+</html>

@@ -1,0 +1,438 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Carrier Portal — Compliance</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="broker-dashboard.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body data-page="carrier-compliance">
+<div class="app" id="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brandMark">J&amp;B</div>
+      <div class="brandText">
+        <div class="brandTitle">Carrier Portal</div>
+        <div class="brandSub">Compliance • Safety • Audit Ready</div>
+      </div>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Carrier Ops</div>
+      <nav class="nav" id="nav">
+        <a class="navItem" href="carrier-dashboard.html"><span class="navIcon">📊</span><span>Dashboard</span></a>
+        <a class="navItem" href="carrier-loads.html"><span class="navIcon">🚚</span><span>Find Loads</span></a>
+        <a class="navItem" href="carrier-dispatch.html"><span class="navIcon">🧠</span><span>Dispatch Center</span></a>
+        <a class="navItem" href="carrier-tracking.html"><span class="navIcon">🛰️</span><span>Tracking</span></a>
+        <a class="navItem" href="carrier-documents.html"><span class="navIcon">📁</span><span>Documents</span></a>
+        <a class="navItem" href="carrier-messages.html"><span class="navIcon">💬</span><span>Messages</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Money</div>
+      <nav class="nav">
+        <a class="navItem" href="carrier-invoices.html"><span class="navIcon">💳</span><span>Invoices</span></a>
+        <a class="navItem" href="carrier-settlements.html"><span class="navIcon">🏦</span><span>Settlements</span></a>
+        <a class="navItem" href="carrier-analytics.html"><span class="navIcon">📈</span><span>Analytics</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Compliance</div>
+      <nav class="nav">
+        <a class="navItem active" href="carrier-compliance.html"><span class="navIcon">✅</span><span>Compliance</span></a>
+        <a class="navItem" href="carrier-claims.html"><span class="navIcon">⚠️</span><span>Claims</span></a>
+        <a class="navItem" href="carrier-fleet.html"><span class="navIcon">🚛</span><span>Fleet &amp; Drivers</span></a>
+        <a class="navItem" href="carrier-settings.html"><span class="navIcon">⚙️</span><span>Settings</span></a>
+      </nav>
+    </div>
+
+    <div class="sideFooter">
+      <div class="userCard">
+        <div class="avatar" id="userAvatar">CP</div>
+        <div class="userMeta">
+          <div class="userName" id="userName">Carrier Ops</div>
+          <div class="userRole" id="userRole">Compliance</div>
+        </div>
+        <button class="ghost" id="logoutBtn" title="Logout" type="button">⎋</button>
+      </div>
+      <button class="collapseBtn" id="collapseBtn" type="button">Collapse</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="iconBtn mobileOnly" id="mobileMenuBtn" aria-label="Open menu" type="button">☰</button>
+
+      <div class="topLeft">
+        <div class="pageTitle" id="pageTitle">Compliance</div>
+        <div class="crumbs" id="crumbs">Docs • Expirations • Safety Checklist • Audit Readiness</div>
+      </div>
+
+      <div class="topRight">
+        <div class="pill" id="tenantPill">Carrier: <span id="carrierName">Your Company</span></div>
+        <div class="pill subtle" id="timePill">Local: <span id="localTime">--</span></div>
+
+        <div class="searchWrap u-inline-0053">
+          <input class="search" id="globalSearch" placeholder="Search driver, unit, document, checklist item…" />
+          <div class="kbd">Ctrl K</div>
+        </div>
+
+        <button class="linkBtn" id="exportBtn" type="button">Export</button>
+        <button class="primaryBtn" id="newItemBtn" type="button">+ New</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="grid">
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Compliance Snapshot</div>
+              <div class="cardSub">Know what’s compliant, expiring, missing, and audit-ready.</div>
+            </div>
+            <div class="u-inline-0054">
+              <span class="badge">Safety</span>
+              <button class="linkBtn" id="refreshBtn" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Compliant Items</div>
+              <div class="u-inline-0039" id="compliantItemsValue">—</div>
+              <div class="tmuted u-inline-0023">Green checks</div>
+            </div>
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Expiring Soon</div>
+              <div class="u-inline-0039" id="expiringSoonValue">—</div>
+              <div class="tmuted u-inline-0023">30/14/7 day rules</div>
+            </div>
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Missing Docs</div>
+              <div class="u-inline-0039" id="missingDocsValue">—</div>
+              <div class="tmuted u-inline-0023">COI/W-9/authority</div>
+            </div>
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Audit Ready</div>
+              <div class="u-inline-0039" id="auditReadyValue">—</div>
+              <div class="tmuted u-inline-0023">Recent logs + docs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Filters</div>
+              <div class="cardSub">Filter by category, owner, status, and due dates.</div>
+            </div>
+            <div class="u-inline-0008">
+              <span class="badge" id="resultsBadge">0 Results</span>
+              <button class="linkBtn" id="clearBtn" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <select class="search u-inline-0038" id="categoryFilter">
+              <option value="">Category: Any</option>
+              <option value="Company Docs">Company Docs</option>
+              <option value="Insurance">Insurance</option>
+              <option value="Drivers">Drivers</option>
+              <option value="Equipment">Equipment</option>
+              <option value="Hours of Service">Hours of Service</option>
+              <option value="Drug & Alcohol">Drug & Alcohol</option>
+              <option value="Safety Training">Safety Training</option>
+              <option value="Inspections">Inspections</option>
+              <option value="Incidents">Incidents</option>
+            </select>
+
+            <select class="search u-inline-0038" id="ownerTypeFilter">
+              <option value="">Owner: Any</option>
+              <option value="Company">Company</option>
+              <option value="Driver">Driver</option>
+              <option value="Unit">Unit</option>
+              <option value="Dispatcher">Dispatcher</option>
+            </select>
+
+            <select class="search u-inline-0038" id="statusFilter">
+              <option value="">Status: Any</option>
+              <option value="Compliant">Compliant</option>
+              <option value="Expiring">Expiring</option>
+              <option value="Expired">Expired</option>
+              <option value="Missing">Missing</option>
+              <option value="Needs Review">Needs Review</option>
+            </select>
+
+            <select class="search u-inline-0038" id="dueFilter">
+              <option value="">Due: Any</option>
+              <option value="7">Next 7 days</option>
+              <option value="14">Next 14 days</option>
+              <option value="30">Next 30 days</option>
+              <option value="expired">Expired</option>
+            </select>
+
+            <input class="search u-inline-0050" id="ownerSearchFilter" placeholder="Driver name / Unit # / Doc name">
+            <input class="search u-inline-0038" id="tagFilter" placeholder="Tag (ex: hazmat, eld, coi)">
+            <button class="primaryBtn u-inline-0038" id="applyBtn" type="button">Apply</button>
+          </div>
+
+          <div class="u-inline-0059">
+            <button class="linkBtn" id="auditModeBtn" type="button">Audit Mode</button>
+            <button class="linkBtn" id="rulesBtn" type="button">Rules</button>
+            <button class="linkBtn" id="remindersBtn" type="button">Send Reminders</button>
+            <button class="linkBtn" id="openVaultBtn" type="button">Open Documents Vault</button>
+          </div>
+        </div>
+
+        <div class="card u-inline-0040">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Compliance Checklist</div>
+              <div class="cardSub">Company + driver + equipment requirements in one list.</div>
+            </div>
+            <div class="u-inline-0008">
+              <button class="linkBtn" id="bulkBtn" type="button">Bulk</button>
+              <button class="linkBtn" id="createChecklistBtn" type="button">Templates</button>
+            </div>
+          </div>
+
+          <div class="tableWrap u-inline-0010">
+            <table>
+              <thead>
+              <tr>
+                <th><input type="checkbox" aria-label="select all" id="selectAllCompliance"></th>
+                <th>Item</th>
+                <th>Category</th>
+                <th>Owner</th>
+                <th>Due</th>
+                <th>Status</th>
+                <th>Evidence</th>
+                <th>Actions</th>
+              </tr>
+              </thead>
+              <tbody id="complianceTableBody">
+                <tr>
+                  <td colspan="8" class="tmuted u-inline-0047">Loading compliance items...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="u-inline-0056">
+            <div class="tmuted">Tip: Keep compliance evidence stored in Documents → “Compliance” folder.</div>
+            <div class="u-inline-0008">
+              <button class="linkBtn" type="button">Prev</button>
+              <button class="linkBtn" type="button">1</button>
+              <button class="linkBtn" type="button">2</button>
+              <button class="linkBtn" type="button">Next</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0044">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Audit Readiness</div>
+              <div class="cardSub">Generate an audit packet and keep logs clean.</div>
+            </div>
+            <button class="linkBtn" id="auditPacketBtn" type="button">Generate Packet</button>
+          </div>
+
+          <div class="noteList u-inline-0010">
+            <div class="noteItem">
+              <div class="noteTop">
+                <strong>Audit Packet</strong>
+                <span class="badge">PDF</span>
+              </div>
+              <div class="noteBody" id="auditPacketNote">COI, authority, inspections, driver roster, training, DVIR logs.</div>
+              <div class="u-inline-0060">
+                <button class="linkBtn" id="buildPacketBtn" type="button">Build</button>
+                <button class="linkBtn" id="downloadPacketBtn" type="button">Download</button>
+              </div>
+            </div>
+
+            <div class="noteItem">
+              <div class="noteTop">
+                <strong>Reminders</strong>
+                <span class="badge">Auto</span>
+              </div>
+              <div class="noteBody" id="reminderNote">Schedule reminders for expiring items and missing docs.</div>
+              <div class="u-inline-0060">
+                <button class="linkBtn" id="configureRemindersBtn" type="button">Configure</button>
+                <button class="linkBtn" id="sendNowBtn" type="button">Send Now</button>
+              </div>
+            </div>
+
+            <div class="noteItem">
+              <div class="noteTop">
+                <strong>Policy Acknowledgements</strong>
+                <span class="badge">Training</span>
+              </div>
+              <div class="noteBody" id="policyNote">Driver handbook sign-off and safety training completions.</div>
+              <div class="u-inline-0060">
+                <button class="linkBtn" id="viewPoliciesBtn" type="button">View</button>
+                <button class="linkBtn" id="requestPoliciesBtn" type="button">Request</button>
+              </div>
+            </div>
+
+            <div class="noteItem">
+              <div class="noteTop">
+                <strong>Incident Reporting</strong>
+                <span class="badge">Claims</span>
+              </div>
+              <div class="noteBody" id="incidentNote">Report accidents, cargo claims, and safety events with evidence.</div>
+              <div class="u-inline-0060">
+                <button class="primaryBtn" id="reportIncidentBtn" type="button">Report Incident</button>
+                <button class="linkBtn" id="openClaimsBtn" type="button">Open Claims</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="card u-inline-0045">
+            <strong>Compliance Rules</strong>
+            <div class="tmuted u-inline-0043" id="rulesSummaryText">Set company defaults: COI minimums, endorsements, expiration offsets.</div>
+            <div class="u-inline-0009">
+              <button class="linkBtn" id="insuranceMinimumsBtn" type="button">Insurance Minimums</button>
+              <button class="linkBtn" id="checklistTemplatesBtn" type="button">Checklist Templates</button>
+              <button class="linkBtn" id="rolesAccessBtn" type="button">Roles &amp; Access</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal hidden" id="newItemModal">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard u-inline-0049">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">New Compliance Item</div>
+        <div class="tmuted u-inline-0023">Add requirement, due date, and link evidence in Documents.</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+      <input class="search u-inline-0050" id="newItemName" placeholder="Item name (ex: COI Renewal)">
+      <select class="search u-inline-0038" id="newItemCategory">
+        <option value="Insurance">Insurance</option>
+        <option value="Drivers">Drivers</option>
+        <option value="Equipment">Equipment</option>
+        <option value="Company Docs">Company Docs</option>
+        <option value="Training">Training</option>
+        <option value="HOS">HOS</option>
+      </select>
+      <select class="search u-inline-0038" id="newItemOwnerType">
+        <option value="Company">Owner: Company</option>
+        <option value="Driver">Owner: Driver</option>
+        <option value="Unit">Owner: Unit</option>
+      </select>
+
+      <input class="search u-inline-0050" id="newItemOwnerName" placeholder="Owner name / Unit #">
+      <input class="search u-inline-0038" id="newItemDueDate" type="date">
+      <select class="search u-inline-0038" id="newItemStatus">
+        <option value="Needs Review">Status: Needs Review</option>
+        <option value="Compliant">Compliant</option>
+        <option value="Expiring">Expiring</option>
+        <option value="Missing">Missing</option>
+        <option value="Expired">Expired</option>
+      </select>
+
+      <input class="search u-inline-0050" id="newItemTags" placeholder="Tags (comma separated)">
+      <select class="search u-inline-0050" id="newItemReminderRule">
+        <option value="30/14/7">Reminder Rule: 30/14/7</option>
+        <option value="14/7">Reminder Rule: 14/7</option>
+        <option value="60/30/7">Reminder Rule: 60/30/7</option>
+        <option value="none">No reminders</option>
+      </select>
+
+      <div class="card u-inline-0051">
+        <strong>Evidence</strong>
+        <div class="tmuted u-inline-0043">Attach evidence from Documents vault later.</div>
+        <div class="u-inline-0009">
+          <button class="linkBtn" id="attachDocBtn" type="button">Attach Document</button>
+          <button class="linkBtn" id="openVaultFromModalBtn" type="button">Open Vault</button>
+          <button class="linkBtn" id="createChecklistFromModalBtn" type="button">Create Checklist</button>
+        </div>
+      </div>
+
+      <input class="search u-inline-0020" id="newItemNotes" placeholder="Notes (optional)">
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="primaryBtn" id="saveNewItemBtn" type="button">Save</button>
+      <button class="linkBtn" data-close="true" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="complianceDrawer">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard u-inline-0057">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle" id="drawerTitle">Compliance Item —</div>
+        <div class="tmuted u-inline-0023" id="drawerSub">Category • Owner • Due</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="u-inline-0001">
+      <div class="grid u-inline-0021">
+        <div class="card u-inline-0051">
+          <strong>Actions</strong>
+          <div class="u-inline-0009">
+            <button class="primaryBtn" id="drawerMarkCompliantBtn" type="button">Mark Compliant</button>
+            <button class="linkBtn" id="drawerAttachEvidenceBtn" type="button">Attach Evidence</button>
+            <button class="linkBtn" id="drawerSendReminderBtn" type="button">Send Reminder</button>
+            <button class="linkBtn" id="drawerOpenVaultBtn" type="button">Open Vault</button>
+            <button class="linkBtn" id="drawerArchiveBtn" type="button">Archive</button>
+          </div>
+        </div>
+
+        <div class="card u-inline-0051">
+          <strong>Details</strong>
+          <div class="grid u-inline-0058">
+            <input class="search u-inline-0020" id="drawerItemName" placeholder="Item name">
+            <input class="search u-inline-0050" id="drawerCategory" placeholder="Category">
+            <input class="search u-inline-0050" id="drawerOwner" placeholder="Owner">
+            <input class="search u-inline-0050" id="drawerDueDate" placeholder="Due date">
+            <input class="search u-inline-0050" id="drawerStatus" placeholder="Status">
+            <input class="search u-inline-0020" id="drawerTags" placeholder="Tags">
+            <input class="search u-inline-0020" id="drawerNotes" placeholder="Notes">
+          </div>
+
+          <div class="u-inline-0009">
+            <button class="linkBtn" id="drawerSaveBtn" type="button">Save</button>
+            <button class="linkBtn" id="drawerDeleteBtn" type="button">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toastWrap" id="toastWrap"></div>
+
+<script type="module" src="carrier-compliance.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,220 @@
+﻿:root{
+      --bg:#050505;
+      --panel:rgba(212,175,55,.06);
+      --panel2:rgba(212,175,55,.08);
+      --line:rgba(212,175,55,.14);
+      --text:#f8f1d4;
+      --muted:rgba(248,241,212,.72);
+      --brand:#d4af37;
+      --ok:#d4af37;
+      --warn:#f1c75b;
+      --shadow:0 18px 60px rgba(0,0,0,.45);
+      --site-bg-image:url("images/Modern cityscape with J&B Investments logo.png");
+      --r12:12px; --r16:16px; --r20:20px;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      background:
+        linear-gradient(rgba(0,0,0,.82), rgba(0,0,0,.88)),
+        var(--site-bg-image) center/cover fixed no-repeat,
+        var(--bg);
+      color:var(--text);
+    }
+    a{ color:inherit; text-decoration:none; }
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:16px 26px;
+      border-bottom:1px solid var(--line);
+      background:rgba(8,8,8,.8);
+      backdrop-filter: blur(10px);
+    }
+    .brand{ display:flex; align-items:center; gap:12px; }
+    .mark{
+      width:42px;height:42px;border-radius:12px;
+      display:grid; place-items:center;
+      font-weight:900;
+      background:var(--brand);
+      box-shadow:0 14px 34px rgba(212,175,55,.22);
+    }
+    .brandTitle{ font-weight:850; letter-spacing:.2px; }
+    .brandSub{ font-size:12px; color:var(--muted); margin-top:1px; }
+    .nav{ display:flex; gap:10px; align-items:center; }
+    .link{
+      padding:10px 12px; border-radius:12px;
+      color:var(--muted); border:1px solid transparent;
+    }
+    .link:hover{ color:var(--text); border-color:var(--line); background:rgba(255,255,255,.03); }
+    .btn{
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:transparent;
+      color:var(--text);
+      font-weight:650;
+      cursor:pointer;
+    }
+    .btnPrimary{
+      background:var(--brand);
+      border-color:rgba(212,175,55,.42);
+      box-shadow:0 14px 30px rgba(212,175,55,.2);
+    }
+    .wrap{ max-width:1200px; margin:0 auto; padding:36px 26px 64px; }
+    .shell{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:18px;
+      align-items:stretch;
+      border:1px solid var(--line);
+      border-radius:var(--r20);
+      overflow:hidden;
+      box-shadow: var(--shadow);
+      background:
+        linear-gradient(rgba(12,9,5,.9), rgba(8,8,8,.94)),
+        linear-gradient(135deg, rgba(91,108,255,.14), rgba(245,158,11,.08));
+    }
+    .left{ padding:28px; }
+    .right{
+      padding:28px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: rgba(0,0,0,.18);
+      border-left:1px solid rgba(212,175,55,.14);
+    }
+    .pillRow{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+    .pill{
+      font-size:12px;
+      padding:8px 11px;
+      border-radius:999px;
+      background:rgba(212,175,55,.07);
+      border:1px solid rgba(212,175,55,.14);
+      color:rgba(248,241,212,.82);
+    }
+    h1{
+      margin:0 0 10px;
+      font-size:34px;
+      letter-spacing:-.3px;
+      line-height:1.12;
+    }
+    .lead{
+      margin:0 0 18px;
+      color:rgba(248,241,212,.82);
+      line-height:1.55;
+      max-width:720px;
+    }
+    .kpis{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+      margin-top:18px;
+    }
+    .kpi{
+      background:rgba(212,175,55,.06);
+      border:1px solid rgba(212,175,55,.14);
+      border-radius:16px;
+      padding:12px;
+    }
+    .kpiLabel{ font-size:12px; color:var(--muted); }
+    .kpiValue{ margin-top:6px; font-weight:900; }
+    .kpiTag{
+      margin-top:8px;
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      display:inline-block;
+      border:1px solid rgba(212,175,55,.16);
+      background:rgba(212,175,55,.06);
+      color:rgba(248,241,212,.78);
+    }
+    .loginCard{
+      width:100%;
+      max-width:420px;
+      background:rgba(212,175,55,.06);
+      border:1px solid rgba(212,175,55,.16);
+      border-radius:18px;
+      padding:18px;
+      box-shadow:0 18px 40px rgba(0,0,0,.25);
+    }
+    .loginTitle{ font-weight:850; font-size:18px; }
+    .loginSub{ margin-top:6px; color:var(--muted); font-size:13px; line-height:1.5; }
+    label{ display:block; font-size:13px; color:rgba(248,241,212,.82); margin:12px 0 6px; }
+    input{
+      width:100%;
+      padding:12px 12px;
+      border-radius:12px;
+      border:1px solid rgba(212,175,55,.18);
+      background:rgba(0,0,0,.28);
+      color:#fff9eb;
+      outline:none;
+    }
+    input:focus{ border-color:rgba(212,175,55,.55); }
+    .row{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; margin-top:12px;
+    }
+    .smallLink{ color:rgba(248,241,212,.72); font-size:13px; }
+    .smallLink:hover{ color:#fff9eb; }
+    .loginBtn{
+      width:100%;
+      margin-top:14px;
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid rgba(212,175,55,.42);
+      background:var(--brand);
+      color:#fff9eb;
+      font-weight:800;
+      cursor:pointer;
+    }
+    .altBtn{
+      width:100%;
+      margin-top:10px;
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid rgba(212,175,55,.18);
+      background:transparent;
+      color:#fff9eb;
+      font-weight:700;
+      cursor:pointer;
+    }
+    .altBtn:hover{ background:rgba(212,175,55,.06); }
+    .divider{
+      height:1px;
+      background:rgba(212,175,55,.14);
+      margin:14px 0;
+    }
+    .fine{
+      margin-top:10px;
+      font-size:12px;
+      color:rgba(248,241,212,.58);
+      line-height:1.45;
+    }
+    .loginMessage{
+      min-height:20px;
+      margin-top:12px;
+      font-size:13px;
+      color:#ff9ea8;
+    }
+    .badgeRow{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin-top:18px;
+    }
+    .badge{
+      font-size:12px;
+      padding:8px 10px;
+      border-radius:999px;
+      background:rgba(212,175,55,.07);
+      border:1px solid rgba(212,175,55,.14);
+      color:rgba(248,241,212,.82);
+    }
+    .badgeOk{ border-color:rgba(34,197,94,.30); background:rgba(34,197,94,.10); }
+    .badgeWarn{ border-color:rgba(241,199,91,.26); background:rgba(241,199,91,.12); }
+    @media (max-width: 1050px){
+      .shell{ grid-template-columns: 1fr; }
+      .right{ border-left:none; border-top:1px solid rgba(212,175,55,.14); }
+      .kpis{ grid-template-columns: 1fr; }
+    }
+
+

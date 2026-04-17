@@ -1,0 +1,117 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carrier Login | J&B Carrier Portal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="carrier-login.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">J&B</div>
+      <div>
+        <div class="brandTitle">J&B Carrier Portal</div>
+        <div class="brandSub">Loads • Dispatch • Tracking • Invoices • Settlements</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="link" href="Index.html">Platform Home</a>
+      <a class="link" href="services.html">Logistics Module</a>
+      <a class="btn btnPrimary" href="signup.html">Create Account</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="shell">
+      <div class="left">
+        <div class="pillRow">
+          <span class="pill">Carrier Operations</span>
+          <span class="pill">Proof-of-Delivery Ready</span>
+          <span class="pill">Compliance Tracking</span>
+          <span class="pill">Settlement History</span>
+        </div>
+
+        <h1>Carrier Login</h1>
+        <p class="lead">
+          Sign in to view available loads, manage dispatch, submit documents, track shipments, send invoices,
+          view settlements, manage drivers and fleet, and stay compliant in one carrier control center.
+        </p>
+
+        <div class="kpis">
+          <div class="kpi">
+            <div class="kpiLabel">Available Loads</div>
+            <div class="kpiValue">—</div>
+            <div class="kpiTag">Search &amp; filter</div>
+          </div>
+          <div class="kpi">
+            <div class="kpiLabel">Active Dispatches</div>
+            <div class="kpiValue">—</div>
+            <div class="kpiTag">Tracking updates</div>
+          </div>
+          <div class="kpi">
+            <div class="kpiLabel">Settlements</div>
+            <div class="kpiValue">—</div>
+            <div class="kpiTag">Paid vs pending</div>
+          </div>
+        </div>
+
+        <div class="badgeRow">
+          <span class="badge badgeOk">✓ Document uploads + POD workflow</span>
+          <span class="badge badgeOk">✓ Compliance reminders + expirations</span>
+          <span class="badge badgeOk">✓ Driver &amp; fleet management ready</span>
+          <span class="badge badgeWarn">⚠ Audit logs + fraud safeguards</span>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="loginCard">
+          <div class="loginTitle">Sign in to Carrier Portal</div>
+          <div class="loginSub">
+            Use your J&amp;B Platform account. After login, you'll be routed into the Carrier dashboard.
+          </div>
+
+          <form id="carrierLoginForm">
+            <input type="hidden" id="portalKey" value="carrier" />
+            <input type="hidden" id="moduleKey" value="logistics" />
+
+            <label for="carrierEmail">Email</label>
+            <input type="email" id="carrierEmail" placeholder="dispatch@carrier.com" autocomplete="email" required />
+
+            <label for="carrierPassword">Password</label>
+            <input type="password" id="carrierPassword" placeholder="••••••••" autocomplete="current-password" required />
+
+            <div class="row">
+              <a class="smallLink" href="#" id="forgotPasswordLink">Forgot password?</a>
+              <span></span>
+            </div>
+
+            <button type="submit" class="loginBtn" id="carrierLoginBtn">Login</button>
+            <button type="button" class="altBtn" id="createCarrierAccountBtn">Create Carrier Account</button>
+
+            <div id="carrierLoginMessage" class="loginMessage"></div>
+
+            <div class="divider"></div>
+
+            <div class="fine">
+              For security and compliance, login activity and key actions may be logged for audit and fraud prevention.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="carrier-login.js"></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,55 @@
+.carrier-invoices-layout{
+  align-items: start;
+}
+
+.carrier-invoices-layout > .card{
+  height: 100%;
+}
+
+.carrier-invoices-builder{
+  grid-column: span 5;
+}
+
+.carrier-invoices-queue{
+  grid-column: span 7;
+}
+
+.carrier-invoices-builder .grid,
+.carrier-invoices-queue .grid,
+.carrier-invoices-modal .grid{
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.carrier-invoices-builder .search,
+.carrier-invoices-queue .search,
+.carrier-invoices-modal .search{
+  width: 100%;
+  max-width: 100%;
+}
+
+.carrier-invoices-builder .tableWrap,
+.carrier-invoices-queue .tableWrap{
+  overflow-x: auto;
+}
+
+.carrier-invoices-pagination{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1280px) {
+  .carrier-invoices-builder,
+  .carrier-invoices-queue{
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 768px) {
+  .carrier-invoices-pagination{
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

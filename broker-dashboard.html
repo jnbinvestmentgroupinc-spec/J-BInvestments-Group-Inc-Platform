@@ -1,0 +1,268 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>J&B Brokerage OS — Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="broker-dashboard.css" />
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body data-page="dashboard">
+  <div class="app" id="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brandMark">J&B</div>
+        <div class="brandText">
+          <div class="brandTitle">Brokerage OS</div>
+          <div class="brandSub">Enterprise Freight Platform</div>
+        </div>
+      </div>
+
+      <!-- OPERATIONS -->
+      <div class="sideSection">
+        <div class="sideLabel">Operations</div>
+
+        <nav class="nav" id="nav">
+          <a class="navItem active" href="broker-dashboard.html">
+            <span class="navIcon">📊</span><span>Dashboard</span>
+          </a>
+
+          <a class="navItem" href="loads.html">
+            <span class="navIcon">🚚</span><span>Loads</span>
+          </a>
+
+          <a class="navItem" href="tracking.html">
+            <span class="navIcon">🛰️</span><span>Tracking</span>
+          </a>
+
+          <a class="navItem" href="documents.html">
+            <span class="navIcon">📁</span><span>Documents</span>
+          </a>
+
+          <a class="navItem" href="shippers.html">
+            <span class="navIcon">🏭</span><span>Shippers</span>
+          </a>
+
+          <a class="navItem" href="carriers.html">
+            <span class="navIcon">🧾</span><span>Carriers</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- FINANCE -->
+      <div class="sideSection">
+        <div class="sideLabel">Finance</div>
+        <nav class="nav">
+          <a class="navItem" href="invoices.html">
+            <span class="navIcon">💳</span><span>Invoices (A/R)</span>
+          </a>
+
+          <a class="navItem" href="payables.html">
+            <span class="navIcon">🏦</span><span>Carrier Payables (A/P)</span>
+          </a>
+
+          <a class="navItem" href="commissions.html">
+            <span class="navIcon">🧮</span><span>Agent Commissions</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- GOVERNANCE -->
+      <div class="sideSection">
+        <div class="sideLabel">Governance</div>
+        <nav class="nav">
+          <a class="navItem" href="compliance.html">
+            <span class="navIcon">✅</span><span>Compliance</span>
+          </a>
+
+          <a class="navItem" href="claims.html">
+            <span class="navIcon">⚠️</span><span>Claims</span>
+          </a>
+
+          <a class="navItem" href="reports.html">
+            <span class="navIcon">📈</span><span>Reports</span>
+          </a>
+
+          <a class="navItem" href="admin.html">
+            <span class="navIcon">🛠️</span><span>Admin</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="sideFooter">
+        <div class="userCard">
+          <div class="avatar" id="userAvatar">JB</div>
+          <div class="userMeta">
+            <div class="userName" id="userName">Loading...</div>
+            <div class="userRole" id="userRole">Broker User</div>
+          </div>
+          <button class="ghost" id="logoutBtn" title="Logout">⎋</button>
+        </div>
+
+        <button class="collapseBtn" id="collapseBtn">Collapse</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="iconBtn mobileOnly" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+
+        <div class="topLeft">
+          <div class="pageTitle" id="pageTitle">Dashboard</div>
+          <div class="crumbs" id="crumbs">Control Tower</div>
+        </div>
+
+        <div class="topRight">
+          <div class="pill" id="tenantPill">Tenant: J&B Investments</div>
+          <div class="pill subtle" id="timePill">Local: <span id="localTime">--</span></div>
+
+          <div class="searchWrap">
+            <input class="search" id="globalSearch" placeholder="Search loads, carriers, shippers, invoices…" />
+            <div class="kbd">Ctrl K</div>
+          </div>
+
+          <button class="primaryBtn" id="quickCreateBtn">+ New</button>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <section class="content" id="content">
+        <div class="grid">
+          <div class="card u-inline-0020">
+            <div class="cardHead">
+              <div>
+                <div class="cardTitle">Control Tower</div>
+                <div class="cardSub" id="dashboardSubtitle">Enterprise overview: ops, finance, risk, and service performance.</div>
+              </div>
+              <div class="u-inline-0018">
+                <span class="badge" id="liveBadge">Live</span>
+                <button class="linkBtn" id="openCmd">Quick Actions</button>
+              </div>
+            </div>
+
+            <div class="grid u-inline-0021">
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">Active Loads</div>
+                <div class="u-inline-0024" id="activeLoadsValue">0</div>
+                <div class="tmuted u-inline-0023" id="activeLoadsSub">In progress</div>
+              </div>
+
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">Check-ins Due</div>
+                <div class="u-inline-0024" id="checkInsDueValue">0</div>
+                <div class="tmuted u-inline-0023" id="checkInsDueSub">Tracking required</div>
+              </div>
+
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">Open Invoices</div>
+                <div class="u-inline-0024" id="openInvoicesValue">$0</div>
+                <div class="tmuted u-inline-0023" id="openInvoicesSub">A/R outstanding</div>
+              </div>
+
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">Exceptions</div>
+                <div class="u-inline-0024" id="exceptionsValue">0</div>
+                <div class="tmuted u-inline-0023" id="exceptionsSub">Claims / delays</div>
+              </div>
+            </div>
+
+            <div class="grid u-inline-0025">
+              <div class="card u-inline-0026">
+                <div class="cardTitle">Ops Snapshot</div>
+                <div class="cardSub u-inline-0027" id="opsSnapshotText">
+                  Use sidebar pages for full enterprise detail: Loads, Tracking, Documents, Shippers, Carriers, Invoices, Reports.
+                </div>
+
+                <div class="u-inline-0028">
+                  <a class="primaryBtn u-inline-0029" href="loads.html">🚚 Open Loads</a>
+                  <a class="linkBtn u-inline-0029" href="tracking.html">🛰️ Tracking Board</a>
+                  <a class="linkBtn u-inline-0029" href="reports.html">📈 Reports</a>
+                </div>
+
+                <div class="u-inline-0030">
+                  <div class="card u-inline-0031">
+                    <div class="tmuted u-inline-0023">Carriers</div>
+                    <div class="u-inline-0032" id="carrierCountValue">0</div>
+                    <div class="tmuted u-inline-0023">Broker-linked carriers</div>
+                  </div>
+
+                  <div class="card u-inline-0031">
+                    <div class="tmuted u-inline-0023">Shippers</div>
+                    <div class="u-inline-0032" id="shipperCountValue">0</div>
+                    <div class="tmuted u-inline-0023">Active accounts</div>
+                  </div>
+
+                  <div class="card u-inline-0031">
+                    <div class="tmuted u-inline-0023">This Broker</div>
+                    <div class="u-inline-0032" id="brokerCompanyValue">—</div>
+                    <div class="tmuted u-inline-0023" id="brokerStatusValue">Status: —</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card u-inline-0033">
+                <div class="cardTitle">Quick Links</div>
+                <div class="cardSub u-inline-0027">Most used pages</div>
+                <div class="u-inline-0034">
+                  <a class="navItem" href="shippers.html"><span class="navIcon">🏭</span><span>Shippers CRM</span></a>
+                  <a class="navItem" href="carriers.html"><span class="navIcon">🧾</span><span>Carriers CRM</span></a>
+                  <a class="navItem" href="documents.html"><span class="navIcon">📁</span><span>Documents</span></a>
+                  <a class="navItem" href="invoices.html"><span class="navIcon">💳</span><span>Invoices</span></a>
+                </div>
+
+                <div class="u-inline-0003">
+                  <div class="cardTitle u-inline-0035">Recent Activity</div>
+                  <div class="cardSub u-inline-0027">Latest broker-side updates</div>
+                  <div class="u-inline-0034" id="recentActivityList">
+                    <div class="tmuted u-inline-0036">Loading recent activity...</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Command Palette -->
+  <div class="modal hidden" id="cmdModal" role="dialog" aria-modal="true">
+    <div class="modalBackdrop" data-close="true"></div>
+    <div class="modalCard">
+      <div class="modalHead">
+        <div class="modalTitle">Quick Actions</div>
+        <button class="iconBtn" data-close="true" aria-label="Close">✕</button>
+      </div>
+
+      <input class="modalInput" id="cmdInput" placeholder="Type: open loads, open tracking, open reports..." />
+      <div class="cmdList" id="cmdList"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toastWrap" id="toastWrap"></div>
+
+  <!-- Firebase Compat -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script src="broker-dashboard.js"></script>
+</body>
+</html>
+
+

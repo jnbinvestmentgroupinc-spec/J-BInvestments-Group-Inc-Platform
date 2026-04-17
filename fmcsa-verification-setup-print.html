@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FMCSA Verification Setup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fmcsa-verification-setup-print.css">
+</head>
+<body>
+  <main class="page">
+    <h1>FMCSA Verification Setup</h1>
+    <p class="lead">Print-ready checklist for wiring broker and carrier FMCSA verification into signup, owner review, and platform access.</p>
+
+    <h2>Saved Firestore Fields</h2>
+    <pre>users/{uid}
+  fmcsaVerificationStatus
+  fmcsaVerification { ... }
+
+tenants/jnb_platform/auth_registry/{uid}
+  fmcsaVerificationStatus
+  fmcsaVerification { ... }
+
+tenants/jnb_platform/logistics/core/brokers/{brokerId}
+  fmcsaVerification { ... }
+
+tenants/jnb_platform/logistics/core/carriers/{carrierId}
+  fmcsaVerification { ... }
+
+tenants/jnb_platform/logistics/core/fmcsa_verifications/{uid}
+  verificationId
+  userId
+  role
+  companyNameInput
+  usdotNumberInput
+  mcNumberInput
+  brokerId
+  carrierId
+  businessId
+  status
+  checkedAt
+  checkedBy
+  source
+  matchLevel
+  result { ... }
+  reasons [ ... ]</pre>
+
+    <h2>Verification Status Values</h2>
+    <pre>pending
+verified
+failed
+manual_review
+not_required</pre>
+
+    <h2>Owner Dashboard Logic</h2>
+    <pre>Show pending/failed/manual_review broker or carrier records in the FMCSA Verification Queue.
+
+Do not mark a business account ready for full platform access until:
+- FMCSA verification status = verified
+- owner/admin approval is complete
+- broker/carrier linked records exist</pre>
+
+    <h2>Backend Flow</h2>
+    <pre>1. Signup saves company, USDOT, and MC values.
+2. Firestore stores fmcsaVerification.status = pending.
+3. Cloud Function checks FMCSA data from a backend source.
+4. Function updates:
+   - users/{uid}
+   - auth_registry/{uid}
+   - broker/carrier business doc
+   - fmcsa_verifications/{uid}
+5. Login blocks pending/failed/manual_review broker and carrier accounts until owner review is complete.</pre>
+
+    <h2>Files Added</h2>
+    <pre>fmcsa-verification-cloud-function-example.js
+fmcsa-verification-setup-print.html
+fmcsa-verification-setup-print.css</pre>
+  </main>
+</body>
+</html>

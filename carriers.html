@@ -1,0 +1,364 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brokerage OS — Carriers</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="global-shell.css" />
+<script type="module" src="global-auth.js"></script>
+<script type="module" src="global-nav.js"></script>
+  <link rel="stylesheet" href="broker-dashboard.css" />
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body data-page="carriers">
+  <div class="app" id="app">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brandMark">J&B</div>
+        <div class="brandText">
+          <div class="brandTitle">Brokerage OS</div>
+          <div class="brandSub">Enterprise Freight Platform</div>
+        </div>
+      </div>
+
+      <div class="sideSection">
+        <div class="sideLabel">Operations</div>
+        <nav class="nav" id="nav">
+          <a class="navItem" href="broker-dashboard.html"><span class="navIcon">📊</span><span>Dashboard</span></a>
+          <a class="navItem" href="loads.html"><span class="navIcon">🚚</span><span>Loads</span></a>
+          <a class="navItem" href="tracking.html"><span class="navIcon">🛰️</span><span>Tracking</span></a>
+          <a class="navItem" href="documents.html"><span class="navIcon">📁</span><span>Documents</span></a>
+          <a class="navItem" href="shippers.html"><span class="navIcon">🏭</span><span>Shippers</span></a>
+          <a class="navItem active" href="carriers.html"><span class="navIcon">🧾</span><span>Carriers</span></a>
+        </nav>
+      </div>
+
+      <div class="sideSection">
+        <div class="sideLabel">Finance</div>
+        <nav class="nav">
+          <a class="navItem" href="invoices.html"><span class="navIcon">💳</span><span>Invoices (A/R)</span></a>
+          <a class="navItem" href="payables.html"><span class="navIcon">🏦</span><span>Carrier Payables (A/P)</span></a>
+          <a class="navItem" href="commissions.html"><span class="navIcon">🧮</span><span>Agent Commissions</span></a>
+        </nav>
+      </div>
+
+      <div class="sideSection">
+        <div class="sideLabel">Governance</div>
+        <nav class="nav">
+          <a class="navItem" href="compliance.html"><span class="navIcon">✅</span><span>Compliance</span></a>
+          <a class="navItem" href="claims.html"><span class="navIcon">⚠️</span><span>Claims</span></a>
+          <a class="navItem" href="reports.html"><span class="navIcon">📈</span><span>Reports</span></a>
+          <a class="navItem" href="admin.html"><span class="navIcon">🛠️</span><span>Admin</span></a>
+        </nav>
+      </div>
+
+      <div class="sideFooter">
+        <div class="userCard">
+          <div class="avatar" id="userAvatar">JB</div>
+          <div class="userMeta">
+            <div class="userName" id="userName">Loading...</div>
+            <div class="userRole" id="userRole">Broker User</div>
+          </div>
+          <button class="ghost" id="logoutBtn" title="Logout">⎋</button>
+        </div>
+        <button class="collapseBtn" id="collapseBtn">Collapse</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="iconBtn mobileOnly" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+
+        <div class="topLeft">
+          <div class="pageTitle" id="pageTitle">Carriers</div>
+          <div class="crumbs" id="crumbs">CRM • Compliance • Performance • Docs • Lanes</div>
+        </div>
+
+        <div class="topRight">
+          <div class="pill" id="tenantPill">Tenant: J&B Investments</div>
+          <div class="pill subtle" id="timePill">Local: <span id="localTime">--</span></div>
+
+          <div class="searchWrap">
+            <input class="search" id="globalSearch" placeholder="Search carriers, MC, DOT, lanes…" />
+            <div class="kbd">Ctrl K</div>
+          </div>
+
+          <button class="primaryBtn" id="newCarrierBtn" type="button">+ New Carrier</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="grid">
+
+          <div class="card u-inline-0020">
+            <div class="cardHead">
+              <div>
+                <div class="cardTitle">Carrier CRM Console</div>
+                <div class="cardSub">Track authority, insurance, documents, lanes, performance score, and risk flags.</div>
+              </div>
+              <div class="u-inline-0018">
+                <span class="badge" id="countBadge">0 Carriers</span>
+                <button class="linkBtn" id="resetBtn" type="button">Reset</button>
+              </div>
+            </div>
+
+            <div class="grid u-inline-0021">
+              <input class="search u-inline-0048" id="q" placeholder="Search: carrier, MC, DOT, email, phone, lane">
+              <select class="search u-inline-0077" id="status">
+                <option value="">All Status</option>
+                <option value="ACTIVE">ACTIVE</option>
+                <option value="ONBOARDING">ONBOARDING</option>
+                <option value="SUSPENDED">SUSPENDED</option>
+                <option value="DO_NOT_USE">DO NOT USE</option>
+              </select>
+
+              <select class="search u-inline-0077" id="compliance">
+                <option value="">All Compliance</option>
+                <option value="OK">OK</option>
+                <option value="MISSING_DOCS">MISSING DOCS</option>
+                <option value="INS_EXPIRING">INS EXPIRING</option>
+                <option value="EXPIRED">EXPIRED</option>
+              </select>
+
+              <select class="search u-inline-0077" id="equip">
+                <option value="">All Equipment</option>
+                <option value="DRY_VAN">Dry Van</option>
+                <option value="REEFER">Reefer</option>
+                <option value="FLATBED">Flatbed</option>
+                <option value="STEPDECK">Stepdeck</option>
+                <option value="POWER_ONLY">Power Only</option>
+                <option value="HOTSHOT">Hotshot</option>
+                <option value="BOX_TRUCK">Box Truck</option>
+                <option value="SPRINTER_VAN">Sprinter/Cargo Van</option>
+                <option value="INTERMODAL">Intermodal</option>
+              </select>
+
+              <select class="search u-inline-0077" id="sort">
+                <option value="score_desc">Sort: Score (High)</option>
+                <option value="score_asc">Sort: Score (Low)</option>
+                <option value="name_asc">Sort: Name (A–Z)</option>
+                <option value="risk_desc">Sort: Risk (High)</option>
+                <option value="recent_desc">Sort: Updated (Recent)</option>
+              </select>
+            </div>
+
+            <div class="grid u-inline-0025">
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">Active Carriers</div>
+                <div class="u-inline-0024" id="kpiActive">0</div>
+                <div class="tmuted u-inline-0023">Ready to run</div>
+              </div>
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">Compliance Issues</div>
+                <div class="u-inline-0024" id="kpiIssues">0</div>
+                <div class="tmuted u-inline-0023">Docs / insurance</div>
+              </div>
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">Avg Score</div>
+                <div class="u-inline-0024" id="kpiScore">0</div>
+                <div class="tmuted u-inline-0023">Service + on-time</div>
+              </div>
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">Do Not Use</div>
+                <div class="u-inline-0024" id="kpiDnu">0</div>
+                <div class="tmuted u-inline-0023">Blocked list</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card u-inline-0040">
+            <div class="cardHead">
+              <div>
+                <div class="cardTitle">Carriers</div>
+                <div class="cardSub">Click a carrier to open full profile.</div>
+              </div>
+              <div class="u-inline-0018">
+                <span class="badge" id="rowsBadge">0 Results</span>
+              </div>
+            </div>
+
+            <div class="tableWrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Carrier</th>
+                    <th>Status</th>
+                    <th>Compliance</th>
+                    <th>Equipment</th>
+                    <th>Score</th>
+                    <th>Risk</th>
+                    <th>Last Updated</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card u-inline-0044">
+            <div class="cardHead">
+              <div>
+                <div class="cardTitle">Carrier Profile</div>
+                <div class="cardSub">Compliance overview + lane preferences + notes</div>
+              </div>
+              <div class="u-inline-0094">
+                <button class="linkBtn" id="editBtn" disabled type="button">Edit</button>
+                <button class="primaryBtn" id="openDrawerBtn" disabled type="button">Open</button>
+              </div>
+            </div>
+
+            <div id="profileEmpty" class="tmuted u-inline-0095">
+              Select a carrier on the left to view details.
+            </div>
+
+            <div id="profile" class="hidden">
+              <div class="profileHeader">
+                <div class="avatarLg" id="pAvatar">C</div>
+                <div>
+                  <div class="profileName" id="pName">—</div>
+                  <div class="profileMeta" id="pMeta">—</div>
+                </div>
+              </div>
+
+              <div class="profileGrid">
+                <div class="profileItem">
+                  <div class="tmuted">MC</div>
+                  <div id="pMC">—</div>
+                </div>
+                <div class="profileItem">
+                  <div class="tmuted">DOT</div>
+                  <div id="pDOT">—</div>
+                </div>
+                <div class="profileItem">
+                  <div class="tmuted">Phone</div>
+                  <div id="pPhone">—</div>
+                </div>
+                <div class="profileItem">
+                  <div class="tmuted">Email</div>
+                  <div id="pEmail">—</div>
+                </div>
+                <div class="profileItem">
+                  <div class="tmuted">Equipment</div>
+                  <div id="pEquip">—</div>
+                </div>
+                <div class="profileItem">
+                  <div class="tmuted">Preferred Lanes</div>
+                  <div id="pLanes">—</div>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="stack">
+                <div class="stackHead">
+                  <div class="stackTitle">Compliance Checklist</div>
+                  <span class="badge" id="pCompliance">—</span>
+                </div>
+                <div class="checkList" id="pChecks"></div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="stack">
+                <div class="stackHead">
+                  <div class="stackTitle">Notes</div>
+                  <button class="linkBtn" id="addNoteBtn" type="button">+ Add Note</button>
+                </div>
+                <div id="pNotes" class="noteList"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="newCarrierModal">
+    <div class="modalBackdrop" data-close="true"></div>
+    <div class="modalCard">
+      <div class="modalHead">
+        <div class="modalTitle">Add Carrier</div>
+        <button class="iconBtn" data-close="true" type="button">✕</button>
+      </div>
+
+      <div class="grid u-inline-0025">
+        <input class="search u-inline-0046" id="nc_name" placeholder="Carrier Name">
+        <select class="search u-inline-0048" id="nc_status">
+          <option value="ONBOARDING">ONBOARDING</option>
+          <option value="ACTIVE">ACTIVE</option>
+          <option value="SUSPENDED">SUSPENDED</option>
+          <option value="DO_NOT_USE">DO NOT USE</option>
+        </select>
+
+        <input class="search u-inline-0048" id="nc_mc" placeholder="MC Number">
+        <input class="search u-inline-0048" id="nc_dot" placeholder="DOT Number">
+        <input class="search u-inline-0048" id="nc_phone" placeholder="Phone">
+
+        <input class="search u-inline-0050" id="nc_email" placeholder="Email">
+        <select class="search u-inline-0050" id="nc_equip">
+          <option value="DRY_VAN">Dry Van</option>
+          <option value="REEFER">Reefer</option>
+          <option value="FLATBED">Flatbed</option>
+          <option value="STEPDECK">Stepdeck</option>
+          <option value="POWER_ONLY">Power Only</option>
+          <option value="HOTSHOT">Hotshot</option>
+          <option value="BOX_TRUCK">Box Truck</option>
+          <option value="SPRINTER_VAN">Sprinter/Cargo Van</option>
+          <option value="INTERMODAL">Intermodal</option>
+        </select>
+
+        <input class="search u-inline-0020" id="nc_lanes" placeholder="Preferred Lanes (comma separated)">
+      </div>
+
+      <div class="u-inline-0096">
+        <button class="primaryBtn" id="saveCarrierBtn" type="button">Save Carrier</button>
+        <button class="linkBtn" data-close="true" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="noteModal">
+    <div class="modalBackdrop" data-close="true"></div>
+    <div class="modalCard">
+      <div class="modalHead">
+        <div class="modalTitle">Add Note</div>
+        <button class="iconBtn" data-close="true" type="button">✕</button>
+      </div>
+
+      <textarea class="modalInput" id="noteText" rows="5" placeholder="Type note..."></textarea>
+
+      <div class="u-inline-0096">
+        <button class="primaryBtn" id="saveNoteBtn" type="button">Save Note</button>
+        <button class="linkBtn" data-close="true" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="drawer">
+    <div class="modalBackdrop" data-close="true"></div>
+    <div class="modalCard u-inline-0097">
+      <div class="modalHead">
+        <div class="modalTitle" id="drawerTitle">Carrier</div>
+        <button class="iconBtn" data-close="true" type="button">✕</button>
+      </div>
+      <div class="u-inline-0001" id="drawerContent"></div>
+    </div>
+  </div>
+
+  <div class="toastWrap" id="toastWrap"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script src="carriers.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,448 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J&B Investments Group Inc | Multi-Step Signup</title>
+    <link rel="stylesheet" href="signup.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">J&B</div>
+        <div class="brand-copy">
+          <strong>J&B Investments Group Inc</strong>
+          <span>Enterprise Registration Portal</span>
+        </div>
+      </div>
+
+      <div class="intro-card">
+        <h2>Build Your Account</h2>
+        <p>
+          This registration flow is designed for applicants, freight agents, and logistics users who need a structured onboarding experience with full profile detail from the start.
+        </p>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <span id="progressLabel">Step 1 of 6</span>
+          <span id="progressPercent">17%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="step-list">
+        <div class="step-item active" data-step="1">
+          <div class="step-num">1</div>
+          <strong>Account Setup</strong>
+          <span>Email, password, and account type.</span>
+        </div>
+        <div class="step-item" data-step="2">
+          <div class="step-num">2</div>
+          <strong>Personal Info</strong>
+          <span>Name, phone, DOB, and profile basics.</span>
+        </div>
+        <div class="step-item" data-step="3">
+          <div class="step-num">3</div>
+          <strong>Address</strong>
+          <span>Residential location and mailing details.</span>
+        </div>
+        <div class="step-item" data-step="4">
+          <div class="step-num">4</div>
+          <strong>Professional</strong>
+          <span>Role, goals, experience, and business fit.</span>
+        </div>
+        <div class="step-item" data-step="5">
+          <div class="step-num">5</div>
+          <strong>Preferences</strong>
+          <span>Communication, permissions, and acknowledgments.</span>
+        </div>
+        <div class="step-item" data-step="6">
+          <div class="step-num">6</div>
+          <strong>Review</strong>
+          <span>Confirm details and create the account.</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="panel">
+        <div class="panel-hero">
+          <span class="eyebrow">Multi-Step Signup</span>
+          <h1>Create Your J&B Platform Account</h1>
+          <p>
+            This secure signup process collects the information needed to support a serious logistics platform, including role-based access, onboarding details, and the user profile structure your system depends on.
+          </p>
+        </div>
+
+        <div class="form-wrap">
+          <form id="signupWizardForm">
+            <input type="hidden" id="currentStep" value="1" />
+
+            <div class="step-page active" data-step="1">
+              <h2 class="page-title">Account Setup</h2>
+              <p class="page-desc">Start with your core account credentials and select the role that best matches your intended use of the platform.</p>
+
+              <div class="card-grid">
+                <div class="card">
+                  <h3>Credentials</h3>
+                  <p>This information is used to create your secure login.</p>
+
+                  <div class="grid grid-2">
+                    <div class="field">
+                      <label for="email">Email Address</label>
+                      <input id="email" type="email" required />
+                    </div>
+                    <div class="field">
+                      <label for="role">Register As</label>
+                      <select id="role" required>
+                        <option value="APPLICANT" selected>Applicant</option>
+                        <option value="FREIGHT_AGENT">Freight Agent</option>
+                        <option value="BROKER">Broker</option>
+                        <option value="DISPATCHER">Dispatcher</option>
+                        <option value="CARRIER_ADMIN">Carrier Admin</option>
+                        <option value="DRIVER">Driver</option>
+                        <option value="SHIPPER">Shipper</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-2">
+                    <div class="field">
+                      <label for="password">Password</label>
+                      <input id="password" type="password" required />
+                      <small>Must be at least 6 characters.</small>
+                    </div>
+                    <div class="field">
+                      <label for="confirmPassword">Confirm Password</label>
+                      <input id="confirmPassword" type="password" required />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-page" data-step="2">
+              <h2 class="page-title">Personal Information</h2>
+              <p class="page-desc">Enter your identity and contact details exactly as they should appear in your platform profile.</p>
+
+              <div class="card-grid">
+                <div class="card">
+                  <h3>Identity</h3>
+                  <div class="grid grid-3">
+                    <div class="field">
+                      <label for="firstName">First Name</label>
+                      <input id="firstName" type="text" required />
+                    </div>
+                    <div class="field">
+                      <label for="lastName">Last Name</label>
+                      <input id="lastName" type="text" required />
+                    </div>
+                    <div class="field">
+                      <label for="displayName">Display Name</label>
+                      <input id="displayName" type="text" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-3">
+                    <div class="field">
+                      <label for="phone">Phone Number</label>
+                      <input id="phone" type="tel" />
+                    </div>
+                    <div class="field">
+                      <label for="secondaryPhone">Secondary Phone</label>
+                      <input id="secondaryPhone" type="tel" />
+                    </div>
+                    <div class="field">
+                      <label for="dob">Date of Birth</label>
+                      <input id="dob" type="date" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-page" data-step="3">
+              <h2 class="page-title">Address Information</h2>
+              <p class="page-desc">Provide your primary residential or mailing address for onboarding and profile use.</p>
+
+              <div class="card-grid">
+                <div class="card">
+                  <h3>Address</h3>
+                  <div class="grid grid-2">
+                    <div class="field">
+                      <label for="address1">Address Line 1</label>
+                      <input id="address1" type="text" />
+                    </div>
+                    <div class="field">
+                      <label for="address2">Address Line 2</label>
+                      <input id="address2" type="text" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-3">
+                    <div class="field">
+                      <label for="city">City</label>
+                      <input id="city" type="text" />
+                    </div>
+                    <div class="field">
+                      <label for="state">State</label>
+                      <select id="state">
+                        <option value="">Select State</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="zip">ZIP Code</label>
+                      <input id="zip" type="text" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-page" data-step="4">
+              <h2 class="page-title">Professional Details</h2>
+              <p class="page-desc">Tell us how you intend to use the platform and what type of work or opportunity you are pursuing.</p>
+
+              <div class="card-grid">
+                <div class="card">
+                  <h3>Role Fit</h3>
+
+                  <div class="grid grid-3">
+                    <div class="field">
+                      <label for="accountType">Account Type</label>
+                      <select id="accountType">
+                        <option value="application_user" selected>Application User</option>
+                        <option value="platform_user">Platform User</option>
+                        <option value="internal_user">Internal User</option>
+                        <option value="carrier_user">Carrier User</option>
+                        <option value="shipper_user">Shipper User</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="primaryModule">Primary Module</label>
+                      <select id="primaryModule">
+                        <option value="logistics" selected>Logistics</option>
+                        <option value="staffing">Staffing</option>
+                        <option value="documents">Documents</option>
+                        <option value="accounting">Accounting</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="defaultDashboard">Default Dashboard</label>
+                      <select id="defaultDashboard">
+                        <option value="application_portal" selected>Application Portal</option>
+                        <option value="agent_dashboard">Agent Dashboard</option>
+                        <option value="dispatcher_dashboard">Dispatch Dashboard</option>
+                        <option value="broker_dashboard">Broker Dashboard</option>
+                        <option value="carrier_dashboard">Carrier Dashboard</option>
+                        <option value="shipper_dashboard">Shipper Dashboard</option>
+                        <option value="dashboard">General Dashboard</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="subscriptionPlan">Subscription Tier</label>
+                      <select id="subscriptionPlan">
+                        <option value="STANDARD" selected>Standard Access</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-2">
+                    <div class="field">
+                      <label for="companyName">Legal Company Name</label>
+                      <input id="companyName" type="text" placeholder="Required for broker, dispatcher, carrier, and driver roles" />
+                    </div>
+                    <div class="field">
+                      <label for="dbaName">DBA / Trade Name</label>
+                      <input id="dbaName" type="text" placeholder="If different from legal name" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-3">
+                    <div class="field">
+                      <label for="usdotNumber">USDOT Number</label>
+                      <input id="usdotNumber" type="text" inputmode="numeric" placeholder="Required for regulated logistics access" />
+                    </div>
+                    <div class="field">
+                      <label for="mcNumber">MC Number</label>
+                      <input id="mcNumber" type="text" inputmode="numeric" placeholder="Required for broker and carrier access" />
+                    </div>
+                    <div class="field">
+                      <label for="title">Title / Position</label>
+                      <input id="title" type="text" placeholder="Optional" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-3">
+                    <div class="field">
+                      <label for="experienceLevel">Experience Level</label>
+                      <select id="experienceLevel">
+                        <option value="">Select</option>
+                        <option value="entry">Entry Level</option>
+                        <option value="some_experience">Some Experience</option>
+                        <option value="experienced">Experienced</option>
+                        <option value="advanced">Advanced</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="territory">Territory / Region</label>
+                      <input id="territory" type="text" placeholder="Midwest, Southeast, National, etc." />
+                    </div>
+                    <div class="field">
+                      <label for="companyWebsite">Company Website</label>
+                      <input id="companyWebsite" type="url" placeholder="https://yourcompany.com" />
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="professionalSummary">Professional Summary</label>
+                    <textarea id="professionalSummary" placeholder="Describe your background, business interest, or intended role in the platform."></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-page" data-step="5">
+              <h2 class="page-title">Preferences & Acknowledgments</h2>
+              <p class="page-desc">Set communication preferences and confirm the basic terms for using the platform.</p>
+
+              <div class="card-grid">
+                <div class="card">
+                  <h3>Communication Preferences</h3>
+                  <div class="check-grid">
+                    <label class="check-card">
+                      <input type="checkbox" id="prefEmail" checked />
+                      <div>
+                        <strong>Email Notifications</strong>
+                        <span>Receive account and workflow notifications by email.</span>
+                      </div>
+                    </label>
+
+                    <label class="check-card">
+                      <input type="checkbox" id="prefSms" checked />
+                      <div>
+                        <strong>SMS Notifications</strong>
+                        <span>Receive text-based updates where applicable.</span>
+                      </div>
+                    </label>
+
+                    <label class="check-card">
+                      <input type="checkbox" id="prefPhone" checked />
+                      <div>
+                        <strong>Phone Contact</strong>
+                        <span>Allow direct contact for onboarding or operational issues.</span>
+                      </div>
+                    </label>
+
+                    <label class="check-card">
+                      <input type="checkbox" id="darkTheme" checked />
+                      <div>
+                        <strong>Dark Theme Preference</strong>
+                        <span>Start with the dark interface setting enabled.</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <h3>Required Acknowledgments</h3>
+                  <div class="check-grid">
+                    <label class="check-card">
+                      <input type="checkbox" id="agreeTerms" />
+                      <div>
+                        <strong>Terms Acceptance</strong>
+                        <span>I agree to the platform’s account and usage terms.</span>
+                      </div>
+                    </label>
+
+                    <label class="check-card">
+                      <input type="checkbox" id="agreePrivacy" />
+                      <div>
+                        <strong>Privacy Acknowledgment</strong>
+                        <span>I understand my information will be stored for onboarding and account purposes.</span>
+                      </div>
+                    </label>
+
+                    <label class="check-card">
+                      <input type="checkbox" id="agreeAccuracy" />
+                      <div>
+                        <strong>Information Accuracy</strong>
+                        <span>I certify the information entered is accurate to the best of my knowledge.</span>
+                      </div>
+                    </label>
+
+                    <label class="check-card">
+                      <input type="checkbox" id="agreeCommunications" />
+                      <div>
+                        <strong>Communications Consent</strong>
+                        <span>I consent to necessary registration and account communications.</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-page" data-step="6">
+              <h2 class="page-title">Review & Create Account</h2>
+              <p class="page-desc">Review the information below, then create your account in Firebase Authentication and Firestore.</p>
+
+              <div class="card-grid">
+                <div class="card">
+                  <h3>Review Summary</h3>
+                  <div class="review-grid">
+                    <div class="review-box">
+                      <h4>Account</h4>
+                      <pre id="reviewAccount">—</pre>
+                    </div>
+                    <div class="review-box">
+                      <h4>Personal</h4>
+                      <pre id="reviewPersonal">—</pre>
+                    </div>
+                    <div class="review-box">
+                      <h4>Address</h4>
+                      <pre id="reviewAddress">—</pre>
+                    </div>
+                    <div class="review-box">
+                      <h4>Professional</h4>
+                      <pre id="reviewProfessional">—</pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="actions">
+              <div class="actions-left">
+                <button type="button" class="btn-ghost" id="prevBtn">Previous</button>
+              </div>
+              <div class="actions-right">
+                <button type="button" class="btn-secondary" id="nextBtn">Next Step</button>
+                <button type="submit" class="btn-primary u-inline-0013" id="createAccountBtn">Create Account</button>
+              </div>
+            </div>
+
+            <div class="signup-links">
+              <a href="agent-login.html">Already have an agent account?</a>
+              <a href="signup.html?role=FREIGHT_AGENT&source=agent_portal">Agent signup flow</a>
+              <a href="agent-application.html">Agent application portal</a>
+            </div>
+
+            <div id="signupStatus" class="status"></div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="signup.js"></script>
+</body>
+</html>
+
+
+

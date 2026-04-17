@@ -1,0 +1,117 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Broker Login | J&B Brokerage OS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="broker-login.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">J&B</div>
+      <div>
+        <div class="brandTitle">J&B Brokerage OS</div>
+        <div class="brandSub">Broker Portal • Loads • Carriers • Invoices • Compliance</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="link" href="index.html">Platform Home</a>
+      <a class="link" href="services.html">Logistics Services</a>
+      <a class="btn btnPrimary" href="signup.html">Create Account</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="shell">
+      <div class="left">
+        <div class="pillRow">
+          <span class="pill">Enterprise Workflows</span>
+          <span class="pill">Audit-Ready Records</span>
+          <span class="pill">Role-Based Access</span>
+          <span class="pill">Carrier Vetting</span>
+        </div>
+
+        <h1>Broker Login</h1>
+        <p class="lead">
+          Sign in to manage loads, dispatch, tracking, carrier relationships, documents, invoices, commissions,
+          claims, and compliance - all in one enterprise control tower.
+        </p>
+
+        <div class="kpis">
+          <div class="kpi">
+            <div class="kpiLabel">Open Loads</div>
+            <div class="kpiValue">—</div>
+            <div class="kpiTag">Real-time board</div>
+          </div>
+          <div class="kpi">
+            <div class="kpiLabel">Carrier Network</div>
+            <div class="kpiValue">—</div>
+            <div class="kpiTag">RMIS / SAFER ready</div>
+          </div>
+          <div class="kpi">
+            <div class="kpiLabel">Invoices (A/R)</div>
+            <div class="kpiValue">—</div>
+            <div class="kpiTag">Collections tracking</div>
+          </div>
+        </div>
+
+        <div class="badgeRow">
+          <span class="badge badgeOk">✓ MC / DOT validation ready</span>
+          <span class="badge badgeOk">✓ Doc collection &amp; COI tracking</span>
+          <span class="badge badgeWarn">⚠ Fraud safeguards + audit logs</span>
+          <span class="badge">CSV/PDF exports</span>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="loginCard">
+          <div class="loginTitle">Sign in to Brokerage OS</div>
+          <div class="loginSub">
+            Use your J&amp;B Platform account. After login, you'll be routed into the Broker dashboard.
+          </div>
+
+          <form id="brokerLoginForm">
+            <input type="hidden" id="portalKey" value="broker" />
+            <input type="hidden" id="moduleKey" value="logistics" />
+
+            <label for="brokerEmail">Email</label>
+            <input id="brokerEmail" type="email" placeholder="broker@company.com" autocomplete="email" required />
+
+            <label for="brokerPassword">Password</label>
+            <input id="brokerPassword" type="password" placeholder="••••••••" autocomplete="current-password" required />
+
+            <div class="row">
+              <a class="smallLink" href="#" id="forgotPasswordLink">Forgot password?</a>
+              <span></span>
+            </div>
+
+            <button type="submit" class="loginBtn" id="brokerLoginBtn">Login</button>
+            <button type="button" class="altBtn" id="createBrokerAccountBtn">Create Broker Account</button>
+
+            <div id="brokerLoginMessage" class="loginMessage"></div>
+
+            <div class="divider"></div>
+
+            <div class="fine">
+              For security and compliance, login activity and key actions may be logged for audit and fraud prevention.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="broker-login.js"></script>
+</body>
+</html>
+
+
+

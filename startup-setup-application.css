@@ -1,0 +1,154 @@
+.startup-shell {
+  padding-top: 64px;
+}
+
+.startup-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.startup-card {
+  background: #0d0d0d;
+}
+
+.startup-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--brand);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.startup-list {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.startup-list li {
+  position: relative;
+  padding-left: 18px;
+  color: rgba(248, 241, 212, 0.9);
+}
+
+.startup-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--brand);
+}
+
+.startup-form {
+  display: grid;
+  gap: 14px;
+}
+
+.startup-form .row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.startup-form .row-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.startup-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.startup-form input,
+.startup-form select,
+.startup-form textarea {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.startup-form textarea {
+  resize: vertical;
+}
+
+.startup-form .full {
+  grid-column: 1 / -1;
+}
+
+.startup-check-wrap {
+  display: grid;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.startup-check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 10px;
+}
+
+.startup-check-grid label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--text);
+}
+
+.startup-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.startup-status {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.startup-status.success {
+  border-color: rgba(122, 201, 80, 0.35);
+  color: #d8ffd0;
+}
+
+.startup-status.error {
+  border-color: rgba(235, 98, 98, 0.35);
+  color: #ffd7d7;
+}
+
+@media (max-width: 980px) {
+  .startup-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .startup-form .row,
+  .startup-form .row-3,
+  .startup-check-grid {
+    grid-template-columns: 1fr;
+  }
+}

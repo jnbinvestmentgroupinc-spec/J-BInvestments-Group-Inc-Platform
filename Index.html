@@ -1,0 +1,459 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>J&B Investments Group Inc | Trucking & Rentals</title>
+  <meta name="description" content="J&B Investments Group Inc — Logistics and Rental Services Near You." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body>
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span class="badge">Corporation</span>
+        <span class="muted">Active Trucking Authority</span>
+      </div>
+      <div class="topbar-right">
+        <a href="#contact" class="topbar-link">Request a Quote</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Nav -->
+  <header class="header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="J&B Investments Group Inc Home">
+        <div class="brand-mark" aria-hidden="true">J&B</div>
+        <div class="brand-text">
+          <div class="brand-name">J&amp;B Investments Group Inc</div>
+          <div class="brand-tag">Logistics • Rentals</div>
+        </div>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="Index.html">Platform Home</a>
+        <a href="services.html">Services</a>
+        <a href="sales.html">Products</a>
+        <a href="marketplace.html">Marketplace</a>
+        <a href="broker-login.html">Brokers</a>
+        <a href="carrier-login.html">Carriers</a>
+        <a href="about.html">About</a>
+        <a href="careers.html">Careers</a>
+        <a href="services.html" class="nav-cta">Contact</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <h1>Reliable logistics + rentals under one corporation.</h1>
+        <p class="lead">
+          J&amp;B Investments Group Inc operates with an <strong>active trucking authority</strong> and
+          offers <strong>rental options</strong> to support businesses and everyday customers.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="#contact">Get a Quote</a>
+          <a class="btn ghost" href="#services">View Services</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <div class="metric-num">24/7</div>
+            <div class="metric-label">Availability</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">Direct</div>
+            <div class="metric-label">Point-to-Point</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">Fast</div>
+            <div class="metric-label">Turnarounds</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card" role="region" aria-label="Quick Request">
+        <h2>Quick Request</h2>
+        <p class="muted">Tell us what you need and we’ll respond ASAP.</p>
+
+        <form id="quickForm" class="form">
+          <label>
+            Service Type
+            <select id="serviceType" required>
+              <option value="" selected disabled>Select one</option>
+              <option value="Trucking / Delivery">Trucking / Delivery</option>
+              <option value="Rental Request">Rental Request</option>
+              <option value="General Question">General Question</option>
+            </select>
+          </label>
+
+          <label>
+            Name
+            <input id="qName" type="text" placeholder="Your name" required />
+          </label>
+
+          <label>
+            Email or Phone
+            <input id="qContact" type="text" placeholder="email@domain.com or (###) ###-####" required />
+          </label>
+
+          <label>
+            Details
+            <textarea id="qDetails" rows="4" placeholder="Pickup/delivery, dates, location, vehicle needs, etc." required></textarea>
+          </label>
+
+          <button class="btn primary" type="submit">Send Request</button>
+          <p class="tiny muted" id="quickMsg" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head">
+        <h2>Services</h2>
+        <p class="muted">Choose what you need — trucking/delivery or rentals.</p>
+      </div>
+
+      <div class="grid cards">
+        <article class="card">
+          <h3>Trucking & Freight</h3>
+          <p class="muted">
+            Direct routes, local/regional hauling, pallet freight, and time-sensitive deliveries.
+          </p>
+          <ul class="checklist">
+            <li>Local + regional runs</li>
+            <li>Direct delivery (no stops)</li>
+            <li>Business & warehouse support</li>
+          </ul>
+          <a class="link" href="#trucking">Learn more →</a>
+        </article>
+
+        <article class="card">
+          <h3>Courier & Hotshot</h3>
+          <p class="muted">
+            Fast pickup and delivery for small freight, urgent parts, and scheduled routes.
+          </p>
+          <ul class="checklist">
+            <li>Same-day options</li>
+            <li>Scheduled routes</li>
+            <li>On-demand dispatch</li>
+          </ul>
+          <a class="link" href="#contact">Request pricing →</a>
+        </article>
+
+        <article class="card">
+          <h3>Rentals</h3>
+          <p class="muted">
+            Add-on rental services for customers needing flexible short-term options.
+          </p>
+          <ul class="checklist">
+            <li>Daily / weekly rental requests</li>
+            <li>Business-friendly terms</li>
+            <li>Easy booking inquiry</li>
+          </ul>
+          <a class="link" href="#rentals">Explore rentals →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trucking Section -->
+  <section class="section alt" id="trucking">
+    <div class="container two-col">
+      <div>
+        <h2>Trucking Authority</h2>
+        <p class="muted">
+          We operate as a corporation with an active trucking authority. We focus on dependable service,
+          clean communication, and on-time delivery.
+        </p>
+
+        <div class="pill-row">
+          <span class="pill">Local</span>
+          <span class="pill">Regional</span>
+          <span class="pill">Direct</span>
+          <span class="pill">B2B + Residential</span>
+        </div>
+
+        <div class="mini-grid">
+          <div class="mini">
+            <div class="mini-title">Typical Freight</div>
+            <div class="mini-body muted">Pallets, equipment, retail/warehouse goods, urgent parts.</div>
+          </div>
+          <div class="mini">
+            <div class="mini-title">Service Style</div>
+            <div class="mini-body muted">Direct runs, careful handling, consistent status updates.</div>
+          </div>
+          <div class="mini">
+            <div class="mini-title">Coverage</div>
+            <div class="mini-body muted">Indianapolis and beyond — ask for availability.</div>
+          </div>
+          <div class="mini">
+            <div class="mini-title">Add-ons</div>
+            <div class="mini-body muted">Loading/unloading, wait time, after-hours, lift help (if needed).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Get a Freight Quote</h3>
+        <p class="muted">Share your shipment details and we’ll reply with pricing.</p>
+
+        <form id="quoteForm" class="form">
+          <div class="row">
+            <label>
+              Pickup City/State
+              <input id="pu" type="text" placeholder="Indianapolis, IN" required />
+            </label>
+            <label>
+              Delivery City/State
+              <input id="del" type="text" placeholder="Cincinnati, OH" required />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              Weight (lbs)
+              <input id="weight" type="number" min="0" step="1" placeholder="1300" required />
+            </label>
+            <label>
+              Pallets / Pieces
+              <input id="pieces" type="text" placeholder="1 pallet / 3 boxes" required />
+            </label>
+          </div>
+
+          <label>
+            Notes (dimensions, time window, dock/inside delivery, etc.)
+            <textarea id="notes" rows="4" placeholder="Example: 48x40 pallet, needs lift help, deliver before 2pm"></textarea>
+          </label>
+
+          <button class="btn primary" type="submit">Generate Email Draft</button>
+          <p class="tiny muted">This creates a ready-to-send email draft (you can copy/paste).</p>
+
+          <div class="output" id="quoteOutput" hidden>
+            <div class="output-head">
+              <strong>Email Draft</strong>
+              <button class="btn small" type="button" id="copyQuoteBtn">Copy</button>
+            </div>
+            <pre id="quoteText"></pre>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rentals Section -->
+  <section class="section" id="rentals">
+    <div class="container two-col">
+      <div>
+        <h2>Rentals</h2>
+        <p class="muted">
+          We’re adding rental services under the same corporation. Use this section to take booking requests
+          and capture what customers need (dates, type, location).
+        </p>
+
+        <div class="grid cards rentals-cards">
+          <article class="card">
+            <h3>Vehicle Rentals</h3>
+            <p class="muted">Short-term rentals for business or personal use (availability-based).</p>
+            <div class="tag-row">
+              <span class="tag">Daily</span><span class="tag">Weekly</span><span class="tag">Business</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Equipment Rentals</h3>
+            <p class="muted">Optional category if you plan to rent tools/equipment later.</p>
+            <div class="tag-row">
+              <span class="tag">Coming Soon</span><span class="tag">Flexible</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Property Rentals</h3>
+            <p class="muted">Optional category if you expand into housing/short stays.</p>
+            <div class="tag-row">
+              <span class="tag">Future</span><span class="tag">Managed</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Rental Request</h3>
+        <p class="muted">Submit your dates and needs — we’ll confirm availability.</p>
+
+        <form id="rentalForm" class="form">
+          <label>
+            Rental Type
+            <select id="rentalType" required>
+              <option value="" selected disabled>Select rental type</option>
+              <option value="Vehicle Rental">Vehicle Rental</option>
+              <option value="Equipment Rental">Equipment Rental</option>
+              <option value="Property Rental">Property Rental</option>
+            </select>
+          </label>
+
+          <div class="row">
+            <label>
+              Start Date
+              <input id="startDate" type="date" required />
+            </label>
+            <label>
+              End Date
+              <input id="endDate" type="date" required />
+            </label>
+          </div>
+
+          <label>
+            City/State
+            <input id="rentalLocation" type="text" placeholder="Indianapolis, IN" required />
+          </label>
+
+          <label>
+            Contact (email/phone)
+            <input id="rentalContact" type="text" placeholder="email@domain.com or (###) ###-####" required />
+          </label>
+
+          <label>
+            Details (vehicle type, passengers, mileage needs, etc.)
+            <textarea id="rentalDetails" rows="4" placeholder="Example: SUV for 3 days, airport pickup, 300 miles total"></textarea>
+          </label>
+
+          <button class="btn primary" type="submit">Generate Booking Email</button>
+
+          <div class="output" id="rentalOutput" hidden>
+            <div class="output-head">
+              <strong>Email Draft</strong>
+              <button class="btn small" type="button" id="copyRentalBtn">Copy</button>
+            </div>
+            <pre id="rentalText"></pre>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section alt" id="about">
+    <div class="container">
+      <div class="section-head">
+        <h2>About J&amp;B Investments Group Inc</h2>
+        <p class="muted">
+          We’re building a strong corporate brand with multiple service lines — starting with trucking and expanding into rentals.
+        </p>
+      </div>
+
+      <div class="grid cards">
+        <article class="card">
+          <h3>Professional</h3>
+          <p class="muted">Clear communication, documented processes, and reliable service.</p>
+        </article>
+        <article class="card">
+          <h3>Scalable</h3>
+          <p class="muted">Built to grow — more vehicles, more routes, and new rental categories over time.</p>
+        </article>
+        <article class="card">
+          <h3>Customer-first</h3>
+          <p class="muted">Fast response times and simple quote/booking workflows.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="container two-col">
+      <div>
+        <h2>Contact</h2>
+        <p class="muted">
+          Use the form to send a message. (This demo uses a local “mailto” draft so it works without a server.)
+        </p>
+
+        <div class="contact-box">
+          <div class="contact-item">
+            <div class="contact-label">Company</div>
+            <div class="contact-value">J&amp;B Investments Group Inc</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-label">Email</div>
+            <div class="contact-value">jnbinvestmentgroupinc@gmail.com</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">1-877-481-1827</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-label">USDOT</div>
+            <div class="contact-value">4489097</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Message Us</h3>
+        <form id="contactForm" class="form">
+          <label>
+            Your Name
+            <input id="cName" type="text" required />
+          </label>
+
+          <label>
+            Your Email
+            <input id="cEmail" type="email" required />
+          </label>
+
+          <label>
+            Topic
+            <select id="cTopic" required>
+              <option value="" selected disabled>Select one</option>
+              <option value="Trucking Quote">Trucking Quote</option>
+              <option value="Rental Request">Rental Request</option>
+              <option value="Partnership">Partnership</option>
+              <option value="General">General</option>
+            </select>
+          </label>
+
+          <label>
+            Message
+            <textarea id="cMessage" rows="5" required></textarea>
+          </label>
+
+          <button class="btn primary" type="submit">Open Email Draft</button>
+          <p class="tiny muted">Opens your email app with a pre-filled message.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div class="brand-name">J&amp;B Investments Group Inc</div>
+        <div class="muted">Trucking Authority • Rentals</div>
+      </div>
+      <div class="footer-right">
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+

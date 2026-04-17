@@ -1,0 +1,283 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fleet | J&B Investments Group Inc</title>
+  <meta name="description" content="Fleet overview for J&B Investments Group Inc — vehicle capabilities and fit estimator." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body>
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span class="badge">Corporation</span>
+        <span class="muted">Active Trucking Authority</span>
+      </div>
+      <div class="topbar-right">
+        <a href="index.html#contact" class="topbar-link">Request a Quote</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Nav -->
+  <header class="header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="J&B Investments Group Inc Home">
+        <div class="brand-mark" aria-hidden="true">J&B</div>
+        <div class="brand-text">
+          <div class="brand-name">J&amp;B Investments Group Inc</div>
+          <div class="brand-tag">Trucking Authority • Rentals</div>
+        </div>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="trucking.html">Logistics</a>
+        <a href="fleet.html" class="nav-cta">Fleet</a>
+        <a href="rentals.html">Rentals</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <h1>Fleet capabilities + quick “Will it fit?” check.</h1>
+        <p class="lead">
+          Use this page to show customers what you run, and to quickly estimate whether a load can fit.
+          Vehicle specs can be updated anytime inside <strong>app.js</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="#fit">Will it Fit?</a>
+          <a class="btn ghost" href="#vehicles">View Fleet</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <div class="metric-num">Local</div>
+            <div class="metric-label">Indy-based</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">Fast</div>
+            <div class="metric-label">Turnarounds</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">Flexible</div>
+            <div class="metric-label">Load types</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card" role="region" aria-label="Fleet Notes">
+        <h2>Fleet Notes</h2>
+        <p class="muted">Add vehicle photos in the /images folder:</p>
+        <ul class="checklist">
+          <li>images/transit-t250.jpg</li>
+          <li>images/sprinter.jpg</li>
+          <li>images/box-truck-16.jpg</li>
+        </ul>
+        <a class="btn ghost" href="#vehicles">See vehicles</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vehicles -->
+  <section class="section" id="vehicles">
+    <div class="container">
+      <div class="section-head">
+        <h2>Vehicles</h2>
+        <p class="muted">
+          These are starter specs. Update them to match your exact vehicles as you confirm measurements.
+        </p>
+      </div>
+
+      <!-- Vehicle Cards (rendered by JS) -->
+      <div class="grid cards" id="fleetCards"></div>
+
+      <div class="panel u-inline-0002">
+        <h3>Fleet Spec Table</h3>
+        <p class="muted">Quick reference view.</p>
+
+        <div class="table-wrap">
+          <table class="spec-table" id="fleetTable">
+            <thead>
+              <tr>
+                <th>Vehicle</th>
+                <th>Cargo (L×W×H in)</th>
+                <th>Door (W×H in)</th>
+                <th>Max Payload (lbs)</th>
+                <th>Best For</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Load Guidelines -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Load Guidelines</h2>
+        <p class="muted">To ensure safety and compliance, we operate within the following guidelines.</p>
+      </div>
+
+      <div class="grid cards">
+        <article class="card">
+          <h3>Accepted Loads</h3>
+          <ul class="checklist">
+            <li>Palletized freight</li>
+            <li>Boxed goods</li>
+            <li>Retail & warehouse freight</li>
+            <li>Equipment (non-hazmat)</li>
+            <li>Automotive parts</li>
+            <li>Jobsite materials</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Not Accepted</h3>
+          <ul class="checklist">
+            <li>Hazardous materials (HAZMAT)</li>
+            <li>Illegal or prohibited goods</li>
+            <li>Loose bulk materials</li>
+            <li>Unsecured liquids</li>
+            <li>Live animals</li>
+            <li>Overweight freight</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Special Approval</h3>
+          <ul class="checklist">
+            <li>Oversized items</li>
+            <li>Fragile / high-value freight</li>
+            <li>After-hours deliveries</li>
+            <li>Inside delivery</li>
+            <li>Lift assistance</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fit Estimator -->
+  <section class="section alt" id="fit">
+    <div class="container two-col">
+      <div>
+        <h2>Will it Fit?</h2>
+        <p class="muted">
+          Enter item dimensions and weight. This checks cargo bay size + door opening size + payload.
+          (Quick estimator — not a routing or securement guarantee.)
+        </p>
+
+        <div class="mini-grid">
+          <div class="mini">
+            <div class="mini-title">Door check</div>
+            <div class="mini-body muted">Ensures the item can pass through the rear door opening.</div>
+          </div>
+          <div class="mini">
+            <div class="mini-title">Cargo check</div>
+            <div class="mini-body muted">Checks item size against interior cargo space.</div>
+          </div>
+          <div class="mini">
+            <div class="mini-title">Payload check</div>
+            <div class="mini-body muted">Checks item weight vs max payload.</div>
+          </div>
+          <div class="mini">
+            <div class="mini-title">Rotation logic</div>
+            <div class="mini-body muted">Tries different orientations automatically.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Fit Estimator</h3>
+        <form id="fitForm" class="form">
+          <label>
+            Choose Vehicle
+            <select id="fitVehicle" required>
+              <option value="" selected disabled>Select a vehicle</option>
+            </select>
+          </label>
+
+          <div class="row">
+            <label>
+              Item Length (in)
+              <input id="itemL" type="number" min="0" step="0.1" placeholder="48" required />
+            </label>
+            <label>
+              Item Width (in)
+              <input id="itemW" type="number" min="0" step="0.1" placeholder="40" required />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              Item Height (in)
+              <input id="itemH" type="number" min="0" step="0.1" placeholder="55" required />
+            </label>
+            <label>
+              Item Weight (lbs)
+              <input id="itemWt" type="number" min="0" step="1" placeholder="900" required />
+            </label>
+          </div>
+
+          <label>
+            Notes (optional)
+            <input id="itemNotes" type="text" placeholder="Example: palletized, fragile, needs straps" />
+          </label>
+
+          <button class="btn primary" type="submit">Check Fit</button>
+
+          <div class="output" id="fitOutput" hidden>
+            <div class="output-head">
+              <strong>Result</strong>
+              <div class="u-inline-0008">
+                <button class="btn small" type="button" id="copyFitBtn">Copy</button>
+                <button class="btn primary" type="button" id="sendToQuoteBtn">Send to Quote</button>
+              </div>
+            </div>
+            <pre id="fitText"></pre>
+          </div>
+
+          <p class="tiny muted">
+            Tip: We can convert this into a real quote pipeline later (save to database + dispatch notifications).
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div class="brand-name">J&amp;B Investments Group Inc</div>
+        <div class="muted">Trucking Authority • Rentals</div>
+      </div>
+      <div class="footer-right">
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+

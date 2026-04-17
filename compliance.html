@@ -1,0 +1,634 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Brokerage OS — Compliance</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="global-shell.css" />
+<script type="module" src="global-auth.js"></script>
+<script type="module" src="global-nav.js"></script>
+  <link rel="stylesheet" href="broker-dashboard.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body data-page="compliance">
+<div class="app" id="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brandMark">J&B</div>
+      <div class="brandText">
+        <div class="brandTitle">Brokerage OS</div>
+        <div class="brandSub">Enterprise Freight Platform</div>
+      </div>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Operations</div>
+      <nav class="nav" id="nav">
+        <a class="navItem" href="broker-dashboard.html"><span class="navIcon">📊</span><span>Dashboard</span></a>
+        <a class="navItem" href="loads.html"><span class="navIcon">🚚</span><span>Loads</span></a>
+        <a class="navItem" href="tracking.html"><span class="navIcon">🛰️</span><span>Tracking</span></a>
+        <a class="navItem" href="documents.html"><span class="navIcon">📁</span><span>Documents</span></a>
+        <a class="navItem" href="shippers.html"><span class="navIcon">🏭</span><span>Shippers</span></a>
+        <a class="navItem" href="carriers.html"><span class="navIcon">🧾</span><span>Carriers</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Finance</div>
+      <nav class="nav">
+        <a class="navItem" href="invoices.html"><span class="navIcon">💳</span><span>Invoices (A/R)</span></a>
+        <a class="navItem" href="payables.html"><span class="navIcon">🏦</span><span>Carrier Payables (A/P)</span></a>
+        <a class="navItem" href="commissions.html"><span class="navIcon">🧮</span><span>Agent Commissions</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Governance</div>
+      <nav class="nav">
+        <a class="navItem active" href="compliance.html"><span class="navIcon">✅</span><span>Compliance</span></a>
+        <a class="navItem" href="claims.html"><span class="navIcon">⚠️</span><span>Claims</span></a>
+        <a class="navItem" href="reports.html"><span class="navIcon">📈</span><span>Reports</span></a>
+        <a class="navItem" href="admin.html"><span class="navIcon">🛠️</span><span>Admin</span></a>
+      </nav>
+    </div>
+
+    <div class="sideFooter">
+      <div class="userCard">
+        <div class="avatar" id="userAvatar">JB</div>
+        <div class="userMeta">
+          <div class="userName" id="userName">Loading...</div>
+          <div class="userRole" id="userRole">Broker User</div>
+        </div>
+        <button class="ghost" id="logoutBtn" title="Logout">⎋</button>
+      </div>
+      <button class="collapseBtn" id="collapseBtn">Collapse</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="iconBtn mobileOnly" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+
+      <div class="topLeft">
+        <div class="pageTitle" id="pageTitle">Compliance</div>
+        <div class="crumbs" id="crumbs">Carrier Vetting • COI • Authority • Safety • Audits • Alerts • Tasks</div>
+      </div>
+
+      <div class="topRight">
+        <div class="pill" id="tenantPill">Tenant: J&B Investments</div>
+        <div class="pill subtle" id="timePill">Local: <span id="localTime">--</span></div>
+
+        <div class="searchWrap u-inline-0037">
+          <input class="search" id="globalSearch" placeholder="Search carrier, MC, COI, task, audit, policy…" />
+          <div class="kbd">Ctrl K</div>
+        </div>
+
+        <button class="linkBtn" id="exportBtn" type="button">Export</button>
+        <button class="primaryBtn" id="newTaskBtn" type="button">+ New Task</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="grid">
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Compliance Snapshot</div>
+              <div class="cardSub">Real-time view of carrier risk, expirations, and required actions.</div>
+            </div>
+            <div class="u-inline-0018">
+              <span class="badge">Live</span>
+              <button class="linkBtn" id="refreshBtn" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Carriers Approved</div>
+              <div class="u-inline-0024" id="kpiApproved">0</div>
+              <div class="tmuted u-inline-0023">Active for dispatch</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Expiring COIs</div>
+              <div class="u-inline-0024" id="kpiExpiring">0</div>
+              <div class="tmuted u-inline-0023">Next 30 days</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">High-Risk Carriers</div>
+              <div class="u-inline-0024" id="kpiHighRisk">0</div>
+              <div class="tmuted u-inline-0023">Blocks require approval</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Open Tasks</div>
+              <div class="u-inline-0024" id="kpiTasks">0</div>
+              <div class="tmuted u-inline-0023">Due soon / overdue</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Compliance Policy Controls</div>
+              <div class="cardSub">Define your carrier approval gates and automated holds.</div>
+            </div>
+            <div class="u-inline-0074">
+              <span class="badge">Policy Enabled</span>
+              <button class="linkBtn" id="savePolicyBtn" type="button">Save Policy</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <div class="card u-inline-0075">
+              <div class="cardTitle u-inline-0035">Insurance Minimums</div>
+              <div class="cardSub">Auto-block if below thresholds.</div>
+
+              <div class="u-inline-0116">
+                <input class="search" id="policy_autoLiability" placeholder="Auto Liability Minimum ($)" value="1000000">
+                <input class="search" id="policy_cargo" placeholder="Cargo Minimum ($)" value="100000">
+                <input class="search" id="policy_generalLiability" placeholder="General Liability Minimum ($)" value="1000000">
+              </div>
+
+              <div class="u-inline-0117">
+                <button class="linkBtn" id="policyRequireWosBtn" type="button">Require WOS/PNC</button>
+                <button class="linkBtn" id="policyRequireCoiBtn" type="button">Require COI PDF</button>
+              </div>
+            </div>
+
+            <div class="card u-inline-0075">
+              <div class="cardTitle u-inline-0035">Authority + Safety Gates</div>
+              <div class="cardSub">Block based on authority/safety checks.</div>
+
+              <div class="u-inline-0116">
+                <select class="search" id="policy_authority">
+                  <option>Authority: Must be Active</option>
+                  <option>Authority: Allow Pending</option>
+                </select>
+                <select class="search" id="policy_safety">
+                  <option>Safety Rating: Must be Satisfactory</option>
+                  <option>Safety Rating: Allow Not Rated</option>
+                  <option>Safety Rating: Allow Conditional</option>
+                </select>
+                <select class="search" id="policy_oos">
+                  <option>OOS: Block if High</option>
+                  <option>OOS: Warn only</option>
+                </select>
+              </div>
+
+              <div class="u-inline-0117">
+                <button class="linkBtn" id="policyNewEntrantBtn" type="button">Require New Entrant Check</button>
+                <button class="linkBtn" id="policyInsuranceVerifiedBtn" type="button">Require Insurance Verified</button>
+              </div>
+            </div>
+
+            <div class="card u-inline-0075">
+              <div class="cardTitle u-inline-0035">Automations</div>
+              <div class="cardSub">Alerts, holds, and scheduled reviews.</div>
+
+              <div class="u-inline-0116">
+                <select class="search" id="policy_alerts">
+                  <option>COI Expiration Alerts: 30/14/7 days</option>
+                  <option>COI Expiration Alerts: 14/7 days</option>
+                  <option>COI Expiration Alerts: Off</option>
+                </select>
+                <select class="search" id="policy_autoHold">
+                  <option>Auto-Hold When COI Expired: On</option>
+                  <option>Auto-Hold When COI Expired: Off</option>
+                </select>
+                <select class="search" id="policy_reviewFrequency">
+                  <option>Carrier Review Frequency: Quarterly</option>
+                  <option>Carrier Review Frequency: Monthly</option>
+                  <option>Carrier Review Frequency: Semi-Annual</option>
+                </select>
+              </div>
+
+              <div class="u-inline-0117">
+                <button class="linkBtn" id="policyAuditBtn" type="button">Enable Audit Log</button>
+                <button class="linkBtn" id="policyRiskBtn" type="button">Enable Risk Scoring</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Compliance Filters</div>
+              <div class="cardSub">Filter carriers and issues across insurance, authority, and safety.</div>
+            </div>
+            <div class="u-inline-0074">
+              <span class="badge" id="resultsBadge">0 Results</span>
+              <button class="linkBtn" id="resetBtn" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <input class="search u-inline-0038" id="f_carrier" placeholder="Carrier Name">
+            <input class="search u-inline-0038" id="f_mc" placeholder="MC #">
+            <select class="search u-inline-0038" id="f_risk">
+              <option value="">Risk: Any</option>
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+              <option>Blocked</option>
+            </select>
+            <select class="search u-inline-0038" id="f_issue">
+              <option value="">Issue Type: Any</option>
+              <option>COI Expired</option>
+              <option>COI Missing</option>
+              <option>Below Insurance Minimum</option>
+              <option>Authority Inactive</option>
+              <option>Safety Rating</option>
+              <option>OOS Risk</option>
+              <option>Docs Missing</option>
+            </select>
+
+            <input class="search u-inline-0038" id="f_expStart" type="date">
+            <input class="search u-inline-0038" id="f_expEnd" type="date">
+            <input class="search u-inline-0038" id="f_state" placeholder="Carrier State">
+            <input class="search u-inline-0038" id="f_owner" placeholder="Owner / Agent">
+
+            <div class="u-inline-0066">
+              <button class="linkBtn" id="quickExpiring" type="button">Quick: Expiring COI</button>
+              <button class="linkBtn" id="quickBlocked" type="button">Quick: Blocked</button>
+              <button class="linkBtn" id="quickHighRisk" type="button">Quick: High Risk</button>
+              <button class="linkBtn" id="quickMissingDocs" type="button">Quick: Missing Docs</button>
+              <button class="linkBtn" id="quickNeedsReview" type="button">Quick: Needs Review</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Compliance Workspace</div>
+              <div class="cardSub">Review, approve, hold, and document every compliance decision.</div>
+            </div>
+
+            <div class="u-inline-0074">
+              <span class="badge" id="selectedBadge">Selected: 0</span>
+              <button class="linkBtn" id="bulkApprove" type="button">Bulk: Approve</button>
+              <button class="linkBtn" id="bulkHold" type="button">Bulk: Hold</button>
+              <button class="linkBtn" id="bulkRequestCOI" type="button">Bulk: Request COI</button>
+              <button class="linkBtn" id="bulkExport" type="button">Bulk: Export</button>
+            </div>
+          </div>
+
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><input type="checkbox" id="selectAllCompliance"></th>
+                  <th>Carrier</th>
+                  <th>MC</th>
+                  <th>Risk</th>
+                  <th>Authority</th>
+                  <th>Safety</th>
+                  <th>Insurance</th>
+                  <th>COI Exp</th>
+                  <th>WOS/PNC</th>
+                  <th>Docs</th>
+                  <th>Approval</th>
+                  <th>Notes</th>
+                  <th>Owner</th>
+                  <th>Last Check</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="complianceTableBody">
+                <tr>
+                  <td colspan="15" class="tmuted u-inline-0047">Loading compliance records...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal hidden" id="complianceDrawer">
+  <div class="modalBackdrop" data-close="true"></div>
+
+  <div class="modalCard u-inline-0118">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle" id="cxDrawerTitle">Carrier Compliance</div>
+        <div class="tmuted u-inline-0023" id="cxDrawerSub">—</div>
+      </div>
+      <div class="u-inline-0018">
+        <span class="badge" id="cxDrawerRisk">Low</span>
+        <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+      </div>
+    </div>
+
+    <div class="u-inline-0106">
+      <button class="primaryBtn" id="drawerApproveBtn" type="button">Approve Carrier</button>
+      <button class="linkBtn" id="drawerHoldBtn" type="button">Hold / Block</button>
+      <button class="linkBtn" id="drawerRequestCoiBtn" type="button">Request COI</button>
+      <button class="linkBtn" id="drawerUploadDocsBtn" type="button">Upload Docs</button>
+      <button class="linkBtn" id="drawerRecheckAuthorityBtn" type="button">Recheck Authority</button>
+      <button class="linkBtn" id="drawerRecheckSafetyBtn" type="button">Recheck Safety</button>
+      <button class="linkBtn" id="drawerCreateTaskBtn" type="button">Create Task</button>
+      <button class="linkBtn" id="drawerGenerateReportBtn" type="button">Generate Report</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="u-inline-0107">
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Overview</div>
+            <div class="cardSub">Carrier identity, risk summary, and dispatch eligibility.</div>
+          </div>
+          <span class="badge" id="cxDispatchAllowedBadge">Dispatch: Review</span>
+        </div>
+
+        <div class="profileGrid u-inline-0108" id="cxOverviewGrid"></div>
+
+        <div class="divider"></div>
+
+        <div class="profileGrid u-inline-0115" id="cxOverviewBottomGrid"></div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Insurance / COI</div>
+            <div class="cardSub">Policy limits, COI verification, WOS/PNC flags, and expirations.</div>
+          </div>
+          <button class="linkBtn" id="cxUploadCoiBtn" type="button">+ Upload COI</button>
+        </div>
+
+        <div class="profileGrid u-inline-0109" id="cxInsuranceSummary"></div>
+
+        <div class="divider"></div>
+
+        <div class="tableWrap u-inline-0010">
+          <table>
+            <thead>
+              <tr>
+                <th>Doc</th>
+                <th>Status</th>
+                <th>Filename</th>
+                <th>Expires</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="cxInsuranceDocsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="u-inline-0009">
+          <button class="primaryBtn" id="cxVerifyInsuranceBtn" type="button">Verify Insurance</button>
+          <button class="linkBtn" id="cxRequestUpdatedCoiBtn" type="button">Request Updated COI</button>
+          <button class="linkBtn" id="cxFlagExceptionBtn" type="button">Flag Exception</button>
+        </div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Authority</div>
+            <div class="cardSub">FMCSA authority checks, new entrant, and operating status tracking.</div>
+          </div>
+          <button class="linkBtn" id="cxAuthorityRecheckBtn" type="button">Recheck</button>
+        </div>
+
+        <div class="profileGrid u-inline-0109" id="cxAuthoritySummary"></div>
+
+        <div class="divider"></div>
+
+        <div class="tableWrap u-inline-0010">
+          <table>
+            <thead>
+              <tr>
+                <th>Check</th>
+                <th>Result</th>
+                <th>Last Seen</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="cxAuthorityChecksBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Safety</div>
+            <div class="cardSub">Safety rating, OOS risk, inspection trends, and incident flags.</div>
+          </div>
+          <button class="linkBtn" id="cxSafetyRecheckBtn" type="button">Recheck</button>
+        </div>
+
+        <div class="profileGrid u-inline-0119" id="cxSafetySummary"></div>
+
+        <div class="divider"></div>
+
+        <div class="tableWrap u-inline-0010">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Value</th>
+                <th>Threshold</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="cxSafetyMetricsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="u-inline-0009">
+          <button class="primaryBtn" id="cxAddSafetyNoteBtn" type="button">Add Safety Note</button>
+          <button class="linkBtn" id="cxFlagHighRiskBtn" type="button">Flag High Risk</button>
+          <button class="linkBtn" id="cxCreateReviewTaskBtn" type="button">Create Review Task</button>
+        </div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Docs</div>
+            <div class="cardSub">Carrier packet completeness.</div>
+          </div>
+          <button class="linkBtn" id="cxUploadDocBtn" type="button">+ Upload</button>
+        </div>
+
+        <div class="tableWrap u-inline-0010">
+          <table>
+            <thead>
+              <tr>
+                <th>Requirement</th>
+                <th>Status</th>
+                <th>Doc</th>
+                <th>Updated</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="cxDocsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="u-inline-0009">
+          <button class="primaryBtn" id="cxMarkPacketCompleteBtn" type="button">Mark Packet Complete</button>
+          <button class="linkBtn" id="cxRequestMissingPacketBtn" type="button">Request Missing Packet</button>
+          <button class="linkBtn" id="cxGeneratePacketChecklistBtn" type="button">Generate Packet Checklist</button>
+        </div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Approvals</div>
+            <div class="cardSub">Record approvals, exceptions, holds, and escalation decisions.</div>
+          </div>
+          <span class="badge">Policy Enabled</span>
+        </div>
+
+        <div class="profileGrid u-inline-0109" id="cxApprovalSummary"></div>
+
+        <div class="divider"></div>
+
+        <textarea class="modalInput" id="cxApprovalNotes" rows="3" placeholder="Approval notes..."></textarea>
+
+        <div class="u-inline-0009">
+          <button class="primaryBtn" id="cxApproveBtn" type="button">Approve</button>
+          <button class="linkBtn" id="cxHoldBtn" type="button">Hold</button>
+          <button class="linkBtn" id="cxBlockBtn" type="button">Block</button>
+          <button class="linkBtn" id="cxEscalateBtn" type="button">Escalate</button>
+        </div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Tasks</div>
+            <div class="cardSub">Compliance tasks assigned to ops, agents, or reviewers.</div>
+          </div>
+          <button class="linkBtn" id="cxCreateTaskFromDrawerBtn" type="button">+ New Task</button>
+        </div>
+
+        <div class="tableWrap u-inline-0010">
+          <table>
+            <thead>
+              <tr>
+                <th>Task</th>
+                <th>Priority</th>
+                <th>Due</th>
+                <th>Owner</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="cxTasksBody"></tbody>
+          </table>
+        </div>
+
+        <div class="u-inline-0009">
+          <button class="primaryBtn" id="cxCreateTaskBtn2" type="button">Create Task</button>
+          <button class="linkBtn" id="cxMarkTaskCompleteBtn" type="button">Mark Complete</button>
+          <button class="linkBtn" id="cxEscalateTaskBtn" type="button">Escalate</button>
+        </div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Audit</div>
+            <div class="cardSub">Immutable timeline of checks, holds, approvals, and doc updates.</div>
+          </div>
+          <span class="badge">Immutable</span>
+        </div>
+
+        <div class="noteList u-inline-0010" id="cxAuditBody"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="complianceTaskModal">
+  <div class="modalBackdrop" data-close="true"></div>
+
+  <div class="modalCard u-inline-0113">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">New Compliance Task</div>
+        <div class="tmuted u-inline-0023">Assign tasks to track COI, packet docs, safety reviews, and rechecks.</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+      <input class="search u-inline-0048" id="task_carrier" placeholder="Carrier Name (optional)">
+      <input class="search u-inline-0048" id="task_mc" placeholder="MC #">
+      <input class="search u-inline-0048" id="task_load" placeholder="Related Load # (optional)">
+
+      <input class="search u-inline-0050" id="task_title" placeholder="Task Title">
+      <select class="search u-inline-0038" id="task_priority">
+        <option>High</option>
+        <option>Medium</option>
+        <option>Low</option>
+      </select>
+      <input class="search u-inline-0038" id="task_due" type="date">
+
+      <input class="search u-inline-0038" id="task_owner" placeholder="Owner: House / Agent / Team">
+      <select class="search u-inline-0038" id="task_status">
+        <option>Open</option>
+        <option>In Progress</option>
+        <option>Waiting</option>
+        <option>Complete</option>
+      </select>
+
+      <select class="search u-inline-0038" id="task_automation">
+        <option>None</option>
+        <option>COI Exp Alert</option>
+        <option>Authority Recheck</option>
+        <option>Safety Review</option>
+      </select>
+
+      <select class="search u-inline-0038" id="task_visibility">
+        <option>Internal</option>
+        <option>Agent</option>
+        <option>Carrier Portal (future)</option>
+      </select>
+
+      <textarea class="modalInput u-inline-0020" id="task_notes" rows="4" placeholder="Details / notes..."></textarea>
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="primaryBtn" id="task_create" type="button">Create Task</button>
+      <button class="linkBtn" id="task_createNotify" type="button">Create + Notify</button>
+      <button class="linkBtn" id="task_attachDocs" type="button">Attach Docs</button>
+      <button class="linkBtn" data-close="true" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toastWrap" id="toastWrap"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script src="compliance.js"></script>
+</body>
+</html>
+

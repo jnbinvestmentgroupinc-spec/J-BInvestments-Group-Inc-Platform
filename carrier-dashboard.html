@@ -1,0 +1,404 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Carrier Portal — Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="broker-dashboard.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body data-page="carrier-dashboard">
+<div class="app" id="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brandMark">J&amp;B</div>
+      <div class="brandText">
+        <div class="brandTitle">Carrier Portal</div>
+        <div class="brandSub">Control Center • Ops • Money</div>
+      </div>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Carrier Ops</div>
+      <nav class="nav" id="nav">
+        <a class="navItem active" href="carrier-dashboard.html"><span class="navIcon">📊</span><span>Dashboard</span></a>
+        <a class="navItem" href="carrier-loads.html"><span class="navIcon">🚚</span><span>Find Loads</span></a>
+        <a class="navItem" href="carrier-dispatch.html"><span class="navIcon">🧠</span><span>Dispatch Center</span></a>
+        <a class="navItem" href="carrier-tracking.html"><span class="navIcon">🛰️</span><span>Tracking</span></a>
+        <a class="navItem" href="carrier-documents.html"><span class="navIcon">📁</span><span>Documents</span></a>
+        <a class="navItem" href="carrier-messages.html"><span class="navIcon">💬</span><span>Messages</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Money</div>
+      <nav class="nav">
+        <a class="navItem" href="carrier-invoices.html"><span class="navIcon">💳</span><span>Invoices</span></a>
+        <a class="navItem" href="carrier-settlements.html"><span class="navIcon">🏦</span><span>Settlements</span></a>
+        <a class="navItem" href="carrier-analytics.html"><span class="navIcon">📈</span><span>Analytics</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Compliance</div>
+      <nav class="nav">
+        <a class="navItem" href="carrier-compliance.html"><span class="navIcon">✅</span><span>Compliance</span></a>
+        <a class="navItem" href="carrier-claims.html"><span class="navIcon">⚠️</span><span>Claims</span></a>
+        <a class="navItem" href="carrier-fleet.html"><span class="navIcon">🚛</span><span>Fleet &amp; Drivers</span></a>
+        <a class="navItem" href="carrier-settings.html"><span class="navIcon">⚙️</span><span>Settings</span></a>
+      </nav>
+    </div>
+
+    <div class="sideFooter">
+      <div class="userCard">
+        <div class="avatar" id="userAvatar">CP</div>
+        <div class="userMeta">
+          <div class="userName" id="userName">Carrier Ops</div>
+          <div class="userRole" id="userRole">Control Center</div>
+        </div>
+        <button class="ghost" id="logoutBtn" title="Logout">⎋</button>
+      </div>
+      <button class="collapseBtn" id="collapseBtn" type="button">Collapse</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="iconBtn mobileOnly" id="mobileMenuBtn" aria-label="Open menu" type="button">☰</button>
+
+      <div class="topLeft">
+        <div class="pageTitle" id="pageTitle">Dashboard</div>
+        <div class="crumbs" id="crumbs">Live Ops • Assignments • Revenue • Alerts</div>
+      </div>
+
+      <div class="topRight">
+        <div class="pill" id="tenantPill">Carrier: <span id="carrierName">Your Company</span></div>
+        <div class="pill subtle" id="timePill">Local: <span id="localTime">--</span></div>
+
+        <div class="searchWrap u-inline-0053">
+          <input class="search" id="globalSearch" placeholder="Search load #, lane, unit, driver, invoice…" />
+          <div class="kbd">Ctrl K</div>
+        </div>
+
+        <button class="linkBtn" id="commandBtn" type="button">Quick Actions</button>
+        <button class="primaryBtn" id="newBtn" type="button">+ New</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="grid">
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Today’s Snapshot</div>
+              <div class="cardSub">The numbers you check first: loads, ETAs, cashflow, and risk.</div>
+            </div>
+            <div class="u-inline-0054">
+              <span class="badge" id="liveBadge">Live</span>
+              <button class="linkBtn" id="refreshBtn" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Active Loads</div>
+              <div class="u-inline-0039" id="activeLoadsValue">—</div>
+              <div class="tmuted u-inline-0023">In transit / scheduled</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Completed Loads</div>
+              <div class="u-inline-0039" id="completedLoadsValue">—</div>
+              <div class="tmuted u-inline-0023">Total delivered</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Revenue (MTD)</div>
+              <div class="u-inline-0039" id="revenueValue">—</div>
+              <div class="tmuted u-inline-0023">Placeholder until billing module</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Cash Incoming</div>
+              <div class="u-inline-0039" id="cashIncomingValue">—</div>
+              <div class="tmuted u-inline-0023">Placeholder until settlements sync</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">On-Time Pickup %</div>
+              <div class="u-inline-0039" id="onTimePickupValue">—</div>
+              <div class="tmuted u-inline-0023">Rolling</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">On-Time Delivery %</div>
+              <div class="u-inline-0039" id="onTimeDeliveryValue">—</div>
+              <div class="tmuted u-inline-0023">Rolling</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Compliance Risk</div>
+              <div class="u-inline-0039" id="complianceRiskValue">—</div>
+              <div class="tmuted u-inline-0023">Expiring / missing</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Safety Status</div>
+              <div class="u-inline-0039" id="safetyStatusValue">—</div>
+              <div class="tmuted u-inline-0023">Current score status</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Quick Launch</div>
+              <div class="cardSub">Jump into actions without hunting through menus.</div>
+            </div>
+            <span class="badge">Shortcuts</span>
+          </div>
+
+          <div class="grid u-inline-0055">
+            <a class="card u-inline-0061" href="carrier-loads.html">
+              <strong>Find Loads</strong>
+              <div class="tmuted u-inline-0043">Search + filter by lane, RPM, equipment.</div>
+              <div class="u-inline-0010"><span class="badge">Loads</span></div>
+            </a>
+
+            <a class="card u-inline-0061" href="carrier-dispatch.html">
+              <strong>Dispatch Center</strong>
+              <div class="tmuted u-inline-0043">Assign drivers, confirm appointments, POD workflow.</div>
+              <div class="u-inline-0010"><span class="badge">Dispatch</span></div>
+            </a>
+
+            <a class="card u-inline-0061" href="carrier-tracking.html">
+              <strong>Tracking</strong>
+              <div class="tmuted u-inline-0043">Live ETAs, geofence events, check calls.</div>
+              <div class="u-inline-0010"><span class="badge">Live</span></div>
+            </a>
+
+            <a class="card u-inline-0061" href="carrier-invoices.html">
+              <strong>Invoices</strong>
+              <div class="tmuted u-inline-0043">Submit invoices, track approvals and pay dates.</div>
+              <div class="u-inline-0010"><span class="badge">Billing</span></div>
+            </a>
+          </div>
+
+          <div class="grid u-inline-0025">
+            <a class="card u-inline-0061" href="carrier-documents.html">
+              <strong>Documents Vault</strong>
+              <div class="tmuted u-inline-0043">Store COI, W-9, PODs, inspections, logs.</div>
+              <div class="u-inline-0010"><span class="badge">Vault</span></div>
+            </a>
+
+            <a class="card u-inline-0061" href="carrier-compliance.html">
+              <strong>Compliance</strong>
+              <div class="tmuted u-inline-0043">Expirations, missing docs, audit packet.</div>
+              <div class="u-inline-0010"><span class="badge">Safety</span></div>
+            </a>
+
+            <a class="card u-inline-0061" href="carrier-claims.html">
+              <strong>Claims</strong>
+              <div class="tmuted u-inline-0043">Incident intake, evidence, timeline, adjuster.</div>
+              <div class="u-inline-0010"><span class="badge">Risk</span></div>
+            </a>
+
+            <a class="card u-inline-0061" href="carrier-analytics.html">
+              <strong>Analytics</strong>
+              <div class="tmuted u-inline-0043">RPM, margin, lane performance, scorecards.</div>
+              <div class="u-inline-0010"><span class="badge">Insights</span></div>
+            </a>
+          </div>
+        </div>
+
+        <div class="card u-inline-0046">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Carrier Profile Snapshot</div>
+              <div class="cardSub">Company, authority, equipment, and ops summary from your database.</div>
+            </div>
+            <div class="u-inline-0008">
+              <button class="linkBtn" id="opsFiltersBtn" type="button">Filters</button>
+              <button class="linkBtn" id="opsExportBtn" type="button">Export</button>
+            </div>
+          </div>
+
+          <div class="tableWrap u-inline-0010">
+            <table>
+              <thead>
+              <tr>
+                <th>Field</th>
+                <th>Value</th>
+                <th>Field</th>
+                <th>Value</th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr>
+                <td><strong>Company Name</strong></td>
+                <td id="companyNameCell">—</td>
+                <td><strong>DBA Name</strong></td>
+                <td id="dbaNameCell">—</td>
+              </tr>
+              <tr>
+                <td><strong>MC Number</strong></td>
+                <td id="mcNumberCell">—</td>
+                <td><strong>DOT Number</strong></td>
+                <td id="dotNumberCell">—</td>
+              </tr>
+              <tr>
+                <td><strong>SCAC Code</strong></td>
+                <td id="scacCodeCell">—</td>
+                <td><strong>EIN</strong></td>
+                <td id="einCell">—</td>
+              </tr>
+              <tr>
+                <td><strong>Contact</strong></td>
+                <td id="contactNameCell">—</td>
+                <td><strong>Email</strong></td>
+                <td id="contactEmailCell">—</td>
+              </tr>
+              <tr>
+                <td><strong>Phone</strong></td>
+                <td id="contactPhoneCell">—</td>
+                <td><strong>Secondary Phone</strong></td>
+                <td id="secondaryPhoneCell">—</td>
+              </tr>
+              <tr>
+                <td><strong>Status</strong></td>
+                <td id="statusCell">—</td>
+                <td><strong>Primary Equipment</strong></td>
+                <td id="primaryEquipmentCell">—</td>
+              </tr>
+              <tr>
+                <td><strong>Address</strong></td>
+                <td id="addressCell">—</td>
+                <td><strong>Equipment Count</strong></td>
+                <td id="equipmentCountCell">—</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="u-inline-0056">
+            <div class="tmuted" id="carrierMetaLine">Carrier profile loaded from Firestore.</div>
+            <div class="u-inline-0008">
+              <a class="linkBtn" href="carrier-settings.html">Edit Settings</a>
+              <a class="linkBtn" href="carrier-compliance.html">Open Compliance</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0048">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Alerts &amp; Risk</div>
+              <div class="cardSub">Compliance expirations, claims, and payment blockers.</div>
+            </div>
+            <button class="linkBtn" id="viewAllAlertsBtn" type="button">View All</button>
+          </div>
+
+          <div class="noteList u-inline-0010">
+            <div class="noteItem">
+              <div class="noteTop">
+                <strong>Overall Compliance</strong>
+                <span class="badge" id="overallStatusBadge">—</span>
+              </div>
+              <div class="noteBody" id="overallStatusNote">Waiting for carrier data.</div>
+            </div>
+
+            <div class="noteItem">
+              <div class="noteTop">
+                <strong>Missing Items</strong>
+                <span class="badge" id="missingItemsBadge">—</span>
+              </div>
+              <div class="noteBody" id="missingItemsNote">Compliance gaps will appear here.</div>
+            </div>
+
+            <div class="noteItem">
+              <div class="noteTop">
+                <strong>Expired Items</strong>
+                <span class="badge" id="expiredItemsBadge">—</span>
+              </div>
+              <div class="noteBody" id="expiredItemsNote">Document expirations will appear here.</div>
+            </div>
+
+            <div class="noteItem">
+              <div class="noteTop">
+                <strong>Insurance Status</strong>
+                <span class="badge" id="insuranceStatusBadge">—</span>
+              </div>
+              <div class="noteBody" id="insuranceStatusNote">Insurance summary will appear here.</div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="card u-inline-0045">
+            <strong>Recommended Next</strong>
+            <div class="tmuted u-inline-0043" id="recommendedNextText">
+              Later: AI insights from your data.
+            </div>
+            <div class="u-inline-0009">
+              <a class="linkBtn" href="carrier-tracking.html">Reduce Late Risk</a>
+              <a class="linkBtn" href="carrier-analytics.html">Improve RPM</a>
+              <a class="linkBtn" href="carrier-compliance.html">Audit Packet</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal hidden" id="quickActionsModal">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard u-inline-0062">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Quick Actions</div>
+        <div class="tmuted u-inline-0023">Fast actions across dispatch, tracking, billing, and docs.</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+      <input class="search u-inline-0020" placeholder="Type: upload POD, open JB-2032, message broker…">
+
+      <div class="card u-inline-0051">
+        <strong>Suggestions</strong>
+        <div class="tmuted u-inline-0043">Visual placeholders (JS later).</div>
+        <div class="u-inline-0009">
+          <button class="linkBtn" type="button">Open Tracking</button>
+          <button class="linkBtn" type="button">Upload POD</button>
+          <button class="linkBtn" type="button">Create Invoice</button>
+          <button class="linkBtn" type="button">Check Compliance</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="primaryBtn" type="button">Run</button>
+      <button class="linkBtn" data-close="true" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toastWrap" id="toastWrap"></div>
+
+<script type="module" src="carrier-dashboard.js"></script>
+</body>
+</html>
+

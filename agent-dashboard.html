@@ -1,0 +1,338 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Dashboard | J&B Investments Group Inc</title>
+  <link rel="stylesheet" href="global-shell.css" />
+    <link rel="stylesheet" href="agent-dashboard.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+<body>
+  <div id="authLoadingScreen">Loading secure session...</div>
+
+  <div class="u-inline-0013" id="authReadyContent">
+    <div class="jnb-app u-inline-0013" id="jnbAppShell">
+      <aside class="jnb-sidebar">
+        <div class="jnb-brand">
+          <div class="jnb-brand-mark">J&B</div>
+          <div class="jnb-brand-copy">
+            <strong>J&B Investments Group Inc</strong>
+            <span>Agent Workspace</span>
+          </div>
+        </div>
+
+        <div class="jnb-user-card">
+          <h3 id="sidebarUserName">User</h3>
+          <p id="sidebarUserEmail">email@example.com</p>
+          <div class="jnb-role-badge" id="sidebarUserRole">Role</div>
+        </div>
+
+        <div id="jnbSidebarNav"></div>
+      </aside>
+
+      <main class="jnb-main">
+        <div class="jnb-topbar">
+          <div class="jnb-topbar-left">
+            <h1 id="jnbPageTitle">Agent Dashboard</h1>
+            <p id="jnbPageSubtitle">Manage your freight agent activity and profile.</p>
+          </div>
+
+          <div class="jnb-topbar-right">
+            <div class="jnb-chip" id="navUserName">User</div>
+            <div class="jnb-chip jnb-role-badge" id="navUserRole">Role</div>
+            <button class="jnb-btn jnb-btn-secondary" data-logout>Logout</button>
+          </div>
+        </div>
+
+        <div class="jnb-content">
+          <div class="jnb-grid">
+            <div class="jnb-panel hero-panel">
+              <h2>Welcome back, <span id="pageUserName">User</span></h2>
+              <p>
+                This dashboard gives you a centralized workspace for your freight agent profile,
+                submission activity, approval status, and future commission tracking inside the
+                J&B Investments Group logistics platform.
+              </p>
+
+              <div class="hero-actions">
+                <a href="agent-application.html" class="jnb-btn jnb-btn-primary">Open Application / Onboarding</a>
+                <button class="jnb-btn jnb-btn-secondary" id="refreshDashboardBtn" type="button">Refresh Dashboard</button>
+              </div>
+            </div>
+
+            <div class="jnb-grid jnb-grid-3">
+              <div class="metric-card">
+                <div class="label">Application Status</div>
+                <div class="value" id="agentApplicationStatus">—</div>
+                <div class="sub" id="agentApplicationStatusSub">No application status loaded yet.</div>
+              </div>
+
+              <div class="metric-card">
+                <div class="label">Opportunities Submitted</div>
+                <div class="value" id="agentOpportunitiesCount">0</div>
+                <div class="sub">Total shipment opportunities currently linked to your account.</div>
+              </div>
+
+              <div class="metric-card">
+                <div class="label">Estimated Commission</div>
+                <div class="value" id="agentCommissionTotal">$0.00</div>
+                <div class="sub">Pending and approved commission activity will appear here as your workflow grows.</div>
+              </div>
+            </div>
+
+            <div class="jnb-grid jnb-grid-2">
+              <div class="jnb-panel">
+                <h3 class="section-title">Approval & Onboarding Status</h3>
+                <p class="section-sub">
+                  This section summarizes where your application and agent onboarding currently stand.
+                </p>
+
+                <div class="mini-list" id="agentStatusCards">
+                  <div class="mini-item">
+                    <strong>Application Review</strong>
+                    <span id="applicationReviewText">Waiting for application data.</span>
+                  </div>
+                  <div class="mini-item">
+                    <strong>Portal Access</strong>
+                    <span id="portalAccessText">Your access level will update automatically based on your approved role and account status.</span>
+                  </div>
+                  <div class="mini-item">
+                    <strong>Next Recommended Step</strong>
+                    <span id="nextRecommendedStep">Complete or review your application so the J&B team can process your onboarding correctly.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="jnb-panel">
+                <h3 class="section-title">Profile Snapshot</h3>
+                <p class="section-sub">
+                  Your account profile and business-facing identity details.
+                </p>
+
+                <div class="profile-grid">
+                  <div class="profile-stat">
+                    <label>Full Name</label>
+                    <div id="profileFullName">—</div>
+                  </div>
+                  <div class="profile-stat">
+                    <label>Email</label>
+                    <div id="profileEmail">—</div>
+                  </div>
+                  <div class="profile-stat">
+                    <label>Phone</label>
+                    <div id="profilePhone">—</div>
+                  </div>
+                  <div class="profile-stat">
+                    <label>Role</label>
+                    <div id="profileRole">—</div>
+                  </div>
+                  <div class="profile-stat">
+                    <label>Status</label>
+                    <div id="profileStatus">—</div>
+                  </div>
+                  <div class="profile-stat">
+                    <label>Primary Module</label>
+                    <div id="profilePrimaryModule">—</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="jnb-grid jnb-grid-2">
+              <div class="jnb-panel">
+                <h3 class="section-title">Submit Load Opportunity</h3>
+                <p class="section-sub">
+                  Submit a customer shipment for brokerage review. Approved opportunities can be posted to the load board.
+                </p>
+
+                <form id="agentOpportunityForm" class="opportunity-form">
+                  <div class="form-grid">
+                    <label>
+                      Customer / Company
+                      <input type="text" id="op_companyName" required />
+                    </label>
+                    <label>
+                      Contact Name
+                      <input type="text" id="op_contactName" required />
+                    </label>
+                    <label>
+                      Contact Email
+                      <input type="email" id="op_contactEmail" required />
+                    </label>
+                    <label>
+                      Contact Phone
+                      <input type="text" id="op_contactPhone" required />
+                    </label>
+                    <label>
+                      Origin City
+                      <input type="text" id="op_originCity" required />
+                    </label>
+                    <label>
+                      Origin State
+                      <input type="text" id="op_originState" required maxlength="2" />
+                    </label>
+                    <label>
+                      Destination City
+                      <input type="text" id="op_destinationCity" required />
+                    </label>
+                    <label>
+                      Destination State
+                      <input type="text" id="op_destinationState" required maxlength="2" />
+                    </label>
+                    <label>
+                      Pickup Date
+                      <input type="date" id="op_pickupDate" required />
+                    </label>
+                    <label>
+                      Equipment
+                      <input type="text" id="op_equipmentType" placeholder="Dry Van, Reefer, Flatbed" />
+                    </label>
+                    <label>
+                      Mode
+                      <select id="op_mode">
+                        <option value="FTL">FTL</option>
+                        <option value="LTL">LTL</option>
+                        <option value="PARTIAL">Partial</option>
+                        <option value="HOTSHOT">Hotshot</option>
+                      </select>
+                    </label>
+                    <label>
+                      Customer Rate (USD)
+                      <input type="number" id="op_customerRate" min="0" step="0.01" />
+                    </label>
+                    <label>
+                      Commodity
+                      <input type="text" id="op_commodity" />
+                    </label>
+                    <label>
+                      Weight (lbs)
+                      <input type="number" id="op_weight" min="0" step="1" />
+                    </label>
+                    <label class="full">
+                      Notes
+                      <textarea id="op_notes" rows="3" placeholder="Special handling, dock details, appointment info, etc."></textarea>
+                    </label>
+                  </div>
+                  <div class="hero-actions">
+                    <button class="jnb-btn jnb-btn-primary" id="submitOpportunityBtn" type="submit">Submit For Review</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="jnb-panel">
+                <h3 class="section-title">Opportunity Review Queue</h3>
+                <p class="section-sub">
+                  Agents can track review status. Brokerage and platform admins can approve, deny, and post to load board.
+                </p>
+
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Opportunity</th>
+                        <th>Customer</th>
+                        <th>Lane</th>
+                        <th>Status</th>
+                        <th>Updated</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="agentOpportunityTableBody">
+                      <tr>
+                        <td colspan="6" class="jnb-empty">Loading opportunities...</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="jnb-grid jnb-grid-2">
+              <div class="jnb-panel">
+                <h3 class="section-title">Recent Applications / Opportunities</h3>
+                <p class="section-sub">
+                  Application records and future opportunity submissions tied to your account will appear here.
+                </p>
+
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Record Type</th>
+                        <th>ID</th>
+                        <th>Status</th>
+                        <th>Updated</th>
+                        <th>Notes</th>
+                      </tr>
+                    </thead>
+                    <tbody id="agentRecentTableBody">
+                      <tr>
+                        <td colspan="5" class="jnb-empty">Loading records...</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="jnb-panel">
+                <h3 class="section-title">Commission Snapshot</h3>
+                <p class="section-sub">
+                  As you begin generating approved freight activity, your commission pipeline can be surfaced here.
+                </p>
+
+                <div id="commissionSummaryWrap" class="mini-list">
+                  <div class="mini-item">
+                    <strong>Current Pipeline</strong>
+                    <span id="commissionPipelineText">No commission records available yet.</span>
+                  </div>
+                  <div class="mini-item">
+                    <strong>Approved Amount</strong>
+                    <span id="commissionApprovedText">$0.00 approved</span>
+                  </div>
+                  <div class="mini-item">
+                    <strong>Paid Amount</strong>
+                    <span id="commissionPaidText">$0.00 paid</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="jnb-panel">
+              <h3 class="section-title">Agent Workspace Notes</h3>
+              <p class="section-sub">
+                This dashboard is connected to your shared auth and role system. As more of the platform comes online,
+                this page can expand to include:
+              </p>
+
+              <div class="jnb-grid jnb-grid-3">
+                <div class="mini-item">
+                  <strong>Shipment Opportunity Submission</strong>
+                  <span>Submit and track new freight opportunities once your intake workflow is active.</span>
+                </div>
+                <div class="mini-item">
+                  <strong>Commission Tracking</strong>
+                  <span>View pending, approved, and paid commission history tied to load performance.</span>
+                </div>
+                <div class="mini-item">
+                  <strong>Training / Resources</strong>
+                  <span>Access scripts, onboarding guides, and internal playbooks for serious agent growth.</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="dashboardStatus" class="jnb-status"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="global-auth.js"></script>
+  <script type="module" src="global-nav.js"></script>
+  <script type="module" src="agent-dashboard.js"></script>
+</body>
+</html>
+
+
+

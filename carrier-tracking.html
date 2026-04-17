@@ -1,0 +1,465 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Carrier Portal — Tracking</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="broker-dashboard.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body data-page="carrier-tracking">
+<div class="app" id="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brandMark">J&amp;B</div>
+      <div class="brandText">
+        <div class="brandTitle">Carrier Portal</div>
+        <div class="brandSub">Tracking • Check Calls • ETAs</div>
+      </div>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Carrier Ops</div>
+      <nav class="nav" id="nav">
+        <a class="navItem" href="carrier-dashboard.html"><span class="navIcon">📊</span><span>Dashboard</span></a>
+        <a class="navItem" href="carrier-loads.html"><span class="navIcon">🚚</span><span>Find Loads</span></a>
+        <a class="navItem" href="carrier-dispatch.html"><span class="navIcon">🧠</span><span>Dispatch Center</span></a>
+        <a class="navItem active" href="carrier-tracking.html"><span class="navIcon">🛰️</span><span>Tracking</span></a>
+        <a class="navItem" href="carrier-documents.html"><span class="navIcon">📁</span><span>Documents</span></a>
+        <a class="navItem" href="carrier-messages.html"><span class="navIcon">💬</span><span>Messages</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Money</div>
+      <nav class="nav">
+        <a class="navItem" href="carrier-invoices.html"><span class="navIcon">💳</span><span>Invoices</span></a>
+        <a class="navItem" href="carrier-settlements.html"><span class="navIcon">🏦</span><span>Settlements</span></a>
+        <a class="navItem" href="carrier-analytics.html"><span class="navIcon">📈</span><span>Analytics</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Compliance</div>
+      <nav class="nav">
+        <a class="navItem" href="carrier-compliance.html"><span class="navIcon">✅</span><span>Compliance</span></a>
+        <a class="navItem" href="carrier-claims.html"><span class="navIcon">⚠️</span><span>Claims</span></a>
+        <a class="navItem" href="carrier-fleet.html"><span class="navIcon">🚛</span><span>Fleet &amp; Drivers</span></a>
+        <a class="navItem" href="carrier-settings.html"><span class="navIcon">⚙️</span><span>Settings</span></a>
+      </nav>
+    </div>
+
+    <div class="sideFooter">
+      <div class="userCard">
+        <div class="avatar" id="userAvatar">CP</div>
+        <div class="userMeta">
+          <div class="userName" id="userName">Carrier Ops</div>
+          <div class="userRole" id="userRole">Tracking</div>
+        </div>
+        <button class="ghost" id="logoutBtn" title="Logout" type="button">⎋</button>
+      </div>
+      <button class="collapseBtn" id="collapseBtn" type="button">Collapse</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="iconBtn mobileOnly" id="mobileMenuBtn" aria-label="Open menu" type="button">☰</button>
+
+      <div class="topLeft">
+        <div class="pageTitle" id="pageTitle">Tracking</div>
+        <div class="crumbs" id="crumbs">Active loads • Check calls • ETAs • Proof of tracking</div>
+      </div>
+
+      <div class="topRight">
+        <div class="pill" id="tenantPill">Carrier: <span id="carrierName">Your Company</span></div>
+        <div class="pill subtle" id="timePill">Local: <span id="localTime">--</span></div>
+
+        <div class="searchWrap u-inline-0053">
+          <input class="search" id="globalSearch" placeholder="Search load #, driver, city, status…" />
+          <div class="kbd">Ctrl K</div>
+        </div>
+
+        <button class="linkBtn" id="auditBtn" type="button">Audit</button>
+        <button class="primaryBtn" id="checkCallBtn" type="button">+ Check Call</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="grid">
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Tracking Snapshot</div>
+              <div class="cardSub">Reduce late fees by keeping check calls and ETAs current.</div>
+            </div>
+            <div class="u-inline-0074">
+              <span class="badge">Live</span>
+              <button class="linkBtn" id="refreshBtn" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Active Shipments</div>
+              <div class="u-inline-0039" id="activeShipmentsValue">—</div>
+              <div class="tmuted u-inline-0023">In transit / at pickup</div>
+            </div>
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Check Calls Due</div>
+              <div class="u-inline-0039" id="checkCallsDueValue">—</div>
+              <div class="tmuted u-inline-0023">Next 60 minutes</div>
+            </div>
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">ETA Risks</div>
+              <div class="u-inline-0039" id="etaRisksValue">—</div>
+              <div class="tmuted u-inline-0023">Potential late arrivals</div>
+            </div>
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Exceptions Open</div>
+              <div class="u-inline-0039" id="exceptionsOpenValue">—</div>
+              <div class="tmuted u-inline-0023">Delays / breakdowns</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0048">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Active Loads</div>
+              <div class="cardSub">Select a shipment to view timeline + update ETA.</div>
+            </div>
+            <button class="linkBtn" id="viewAllBtn" type="button">View All</button>
+          </div>
+
+          <div class="noteList u-inline-0010" id="activeLoadsList">
+            <div class="tmuted">Loading active loads...</div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0046">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Live View (Map Placeholder)</div>
+              <div class="cardSub">Later: GPS + geofences. For now: enterprise visual map panel.</div>
+            </div>
+            <div class="u-inline-0054">
+              <span class="badge" id="selectedLoadBadge">Load: —</span>
+              <button class="linkBtn" id="openDrawerBtn" type="button">Open Details</button>
+            </div>
+          </div>
+
+          <div class="card u-inline-0103">
+            <div class="u-inline-0079">
+              <div>
+                <strong id="laneTitle">—</strong>
+                <div class="tmuted u-inline-0023" id="laneSub">—</div>
+              </div>
+              <span class="badge" id="mapStatus">—</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="u-inline-0104">
+              <div class="tmuted u-inline-0068">
+                <div class="u-inline-0069">Map / Route Preview</div>
+                <div class="u-inline-0043">
+                  Later: show truck location, route progress, ETAs, stops, geofence alerts.
+                </div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="grid u-inline-0064">
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">Next Check Call</div>
+                <div class="u-inline-0065" id="nextCheckCallValue">—</div>
+                <div class="tmuted u-inline-0023">60 min policy</div>
+              </div>
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">Current ETA</div>
+                <div class="u-inline-0065" id="currentEtaValue">—</div>
+                <div class="tmuted u-inline-0023">Update if delayed</div>
+              </div>
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">Last Update</div>
+                <div class="u-inline-0065" id="lastUpdateValue">—</div>
+                <div class="tmuted u-inline-0023">Proof logged</div>
+              </div>
+              <div class="card u-inline-0022">
+                <div class="tmuted u-inline-0023">Risk</div>
+                <div class="u-inline-0065" id="riskValue">—</div>
+                <div class="tmuted u-inline-0023">Based on ETA</div>
+              </div>
+            </div>
+
+            <div class="u-inline-0028">
+              <button class="primaryBtn" id="sendCallBtn" type="button">Send Check Call</button>
+              <button class="linkBtn" id="updateEtaBtn" type="button">Update ETA</button>
+              <button class="linkBtn" id="markArrivedBtn" type="button">Mark Arrived</button>
+              <button class="linkBtn" id="markDepartedBtn" type="button">Mark Departed</button>
+              <button class="linkBtn" id="logExceptionBtn" type="button">Log Exception</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0040">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Tracking Timeline</div>
+              <div class="cardSub">Every check call becomes an audit trail (“proof of tracking”).</div>
+            </div>
+            <button class="linkBtn" id="exportTimelineBtn" type="button">Export</button>
+          </div>
+
+          <div class="noteList u-inline-0010" id="trackingTimelineList">
+            <div class="tmuted">Select a load to view its timeline.</div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0044">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Geofence Events</div>
+              <div class="cardSub">Arrive/depart events &amp; exception triggers.</div>
+            </div>
+            <button class="linkBtn" id="manageGeofenceBtn" type="button">Manage</button>
+          </div>
+
+          <div class="tableWrap u-inline-0010">
+            <table>
+              <thead>
+              <tr>
+                <th>Event</th>
+                <th>Site</th>
+                <th>Time</th>
+                <th>Status</th>
+              </tr>
+              </thead>
+              <tbody id="geofenceTableBody">
+                <tr>
+                  <td colspan="4" class="tmuted u-inline-0047">Select a load to view geofence events.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="divider"></div>
+
+          <div>
+            <strong>Exceptions</strong>
+            <div class="tmuted u-inline-0043">
+              Delays, breakdowns, detention, re-power requests.
+            </div>
+
+            <div class="noteList u-inline-0010" id="exceptionsList">
+              <div class="noteItem">
+                <div class="noteTop">
+                  <strong>No Exceptions</strong>
+                  <span class="badge">OK</span>
+                </div>
+                <div class="noteBody">Create one if delays or issues occur.</div>
+                <div class="u-inline-0060">
+                  <button class="linkBtn" type="button">Create</button>
+                  <button class="linkBtn" type="button">View</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal hidden" id="checkCallModal">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Send Check Call</div>
+        <div class="tmuted u-inline-0023">Request location + ETA confirmation.</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+      <select class="search u-inline-0048" id="checkCallLoadSelect"></select>
+      <select class="search u-inline-0048">
+        <option>Send to: Driver</option>
+        <option>Send to: Dispatcher</option>
+        <option>Send to: Both</option>
+      </select>
+      <select class="search u-inline-0048">
+        <option>Method: In-app (later)</option>
+        <option>Method: SMS (later)</option>
+        <option>Method: Email (later)</option>
+      </select>
+
+      <input class="search u-inline-0020" id="checkCallMessageInput" placeholder="Message (optional)">
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="primaryBtn" id="sendCheckCallModalBtn" type="button">Send</button>
+      <button class="linkBtn" data-close="true" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="etaModal">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Update ETA</div>
+        <div class="tmuted u-inline-0023">Record ETA changes for audit trail.</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+      <select class="search u-inline-0048" id="etaLoadSelect"></select>
+
+      <input class="search u-inline-0048" id="etaDateInput" type="datetime-local">
+      <select class="search u-inline-0048" id="etaRiskSelect">
+        <option>Risk: Low</option>
+        <option>Risk: Medium</option>
+        <option>Risk: High</option>
+      </select>
+
+      <input class="search u-inline-0020" id="etaReasonInput" placeholder="Reason (traffic, weather, delay, etc.)">
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="primaryBtn" id="saveEtaBtn" type="button">Save ETA</button>
+      <button class="linkBtn" data-close="true" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="exceptionModal">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard u-inline-0049">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Log Exception</div>
+        <div class="tmuted u-inline-0023">Delays, breakdowns, detention requests, re-power.</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+      <select class="search u-inline-0038" id="exceptionLoadSelect"></select>
+
+      <select class="search u-inline-0038" id="exceptionTypeSelect">
+        <option>Type: Delay</option>
+        <option>Type: Breakdown</option>
+        <option>Type: Detention</option>
+        <option>Type: Re-power</option>
+        <option>Type: Weather</option>
+        <option>Type: Accident</option>
+      </select>
+
+      <select class="search u-inline-0038" id="exceptionSeveritySelect">
+        <option>Severity: Low</option>
+        <option>Severity: Medium</option>
+        <option>Severity: High</option>
+      </select>
+
+      <select class="search u-inline-0038" id="exceptionStatusSelect">
+        <option>Status: Open</option>
+        <option>Status: Monitoring</option>
+        <option>Status: Resolved</option>
+      </select>
+
+      <input class="search u-inline-0020" id="exceptionSummaryInput" placeholder="Summary">
+      <input class="search u-inline-0020" id="exceptionDetailsInput" placeholder="Details (times, location, evidence, requests)">
+
+      <div class="card u-inline-0051">
+        <strong>Attachments (placeholder)</strong>
+        <div class="tmuted u-inline-0043">Later: upload photos, receipts, and documents.</div>
+        <div class="u-inline-0009">
+          <button class="linkBtn" type="button">Upload</button>
+          <button class="linkBtn" type="button">Add Note</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="primaryBtn" id="createExceptionModalBtn" type="button">Create Exception</button>
+      <button class="linkBtn" data-close="true" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="auditModal">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard u-inline-0049">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Proof of Tracking (Audit Trail)</div>
+        <div class="tmuted u-inline-0023">Every tracking action is logged to prevent disputes.</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+      <select class="search u-inline-0038" id="auditLoadSelect"></select>
+
+      <select class="search u-inline-0038">
+        <option>Event: Any</option>
+        <option>Check Call</option>
+        <option>ETA Update</option>
+        <option>Arrived</option>
+        <option>Departed</option>
+        <option>Exception Created</option>
+      </select>
+
+      <input class="search u-inline-0038" type="date">
+      <button class="linkBtn u-inline-0038" type="button">Export PDF</button>
+
+      <div class="card u-inline-0051">
+        <div class="tableWrap">
+          <table>
+            <thead>
+            <tr>
+              <th>Time</th>
+              <th>Load</th>
+              <th>Event</th>
+              <th>Actor</th>
+              <th>Details</th>
+            </tr>
+            </thead>
+            <tbody id="auditTableBody">
+              <tr>
+                <td colspan="5" class="tmuted u-inline-0047">Select a load to view audit entries.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="linkBtn" data-close="true" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toastWrap" id="toastWrap"></div>
+
+<script type="module" src="carrier-tracking.js"></script>
+</body>
+</html>
+

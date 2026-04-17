@@ -1,0 +1,584 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Brokerage OS — Agent Commissions</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="global-shell.css" />
+<script type="module" src="global-auth.js"></script>
+<script type="module" src="global-nav.js"></script>
+  <link rel="stylesheet" href="broker-dashboard.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body data-page="commissions">
+<div class="app" id="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brandMark">J&B</div>
+      <div class="brandText">
+        <div class="brandTitle">Brokerage OS</div>
+        <div class="brandSub">Enterprise Freight Platform</div>
+      </div>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Operations</div>
+      <nav class="nav" id="nav">
+        <a class="navItem" href="broker-dashboard.html"><span class="navIcon">📊</span><span>Dashboard</span></a>
+        <a class="navItem" href="loads.html"><span class="navIcon">🚚</span><span>Loads</span></a>
+        <a class="navItem" href="tracking.html"><span class="navIcon">🛰️</span><span>Tracking</span></a>
+        <a class="navItem" href="documents.html"><span class="navIcon">📁</span><span>Documents</span></a>
+        <a class="navItem" href="shippers.html"><span class="navIcon">🏭</span><span>Shippers</span></a>
+        <a class="navItem" href="carriers.html"><span class="navIcon">🧾</span><span>Carriers</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Finance</div>
+      <nav class="nav">
+        <a class="navItem" href="invoices.html"><span class="navIcon">💳</span><span>Invoices (A/R)</span></a>
+        <a class="navItem" href="payables.html"><span class="navIcon">🏦</span><span>Carrier Payables (A/P)</span></a>
+        <a class="navItem active" href="commissions.html"><span class="navIcon">🧮</span><span>Agent Commissions</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Governance</div>
+      <nav class="nav">
+        <a class="navItem" href="compliance.html"><span class="navIcon">✅</span><span>Compliance</span></a>
+        <a class="navItem" href="claims.html"><span class="navIcon">⚠️</span><span>Claims</span></a>
+        <a class="navItem" href="reports.html"><span class="navIcon">📈</span><span>Reports</span></a>
+        <a class="navItem" href="admin.html"><span class="navIcon">🛠️</span><span>Admin</span></a>
+      </nav>
+    </div>
+
+    <div class="sideFooter">
+      <div class="userCard">
+        <div class="avatar" id="userAvatar">JB</div>
+        <div class="userMeta">
+          <div class="userName" id="userName">Loading...</div>
+          <div class="userRole" id="userRole">Broker User</div>
+        </div>
+        <button class="ghost" id="logoutBtn" title="Logout">⎋</button>
+      </div>
+      <button class="collapseBtn" id="collapseBtn">Collapse</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="iconBtn mobileOnly" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+
+      <div class="topLeft">
+        <div class="pageTitle" id="pageTitle">Agent Commissions</div>
+        <div class="crumbs" id="crumbs">Splits • Overrides • Chargebacks • Payout Runs • Statements • Audit</div>
+      </div>
+
+      <div class="topRight">
+        <div class="pill" id="tenantPill">Tenant: J&B Investments</div>
+        <div class="pill subtle" id="timePill">Local: <span id="localTime">--</span></div>
+
+        <div class="searchWrap u-inline-0037">
+          <input class="search" id="globalSearch" placeholder="Search agent, load #, invoice #, payout run…" />
+          <div class="kbd">Ctrl K</div>
+        </div>
+
+        <button class="linkBtn" id="exportBtn" type="button">Export</button>
+        <button class="primaryBtn" id="createPayoutBtn" type="button">+ Create Payout Run</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="grid">
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Commission Snapshot</div>
+              <div class="cardSub">Net margin, payable commissions, pending chargebacks, and scheduled payouts.</div>
+            </div>
+            <div class="u-inline-0018">
+              <span class="badge">Live</span>
+              <button class="linkBtn" id="refreshBtn" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Net Margin (MTD)</div>
+              <div class="u-inline-0024" id="kpiMargin">$0</div>
+              <div class="tmuted u-inline-0023">Shipper - Carrier costs</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Commissions Owed</div>
+              <div class="u-inline-0024" id="kpiOwed">$0</div>
+              <div class="tmuted u-inline-0023">Eligible & unpaid</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Chargebacks Pending</div>
+              <div class="u-inline-0024" id="kpiChargebacks">$0</div>
+              <div class="tmuted u-inline-0023">Claims, disputes, refunds</div>
+            </div>
+
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Payout Runs</div>
+              <div class="u-inline-0024" id="kpiRuns">0</div>
+              <div class="tmuted u-inline-0023">Scheduled / Completed</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Commission Filters</div>
+              <div class="cardSub">Filter by agent, office, status, payout run, and period.</div>
+            </div>
+            <div class="u-inline-0074">
+              <span class="badge" id="resultsBadge">0 Results</span>
+              <button class="linkBtn" id="saveViewBtn" type="button">Save View</button>
+              <button class="linkBtn" id="resetBtn" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <input class="search u-inline-0038" id="f_agent" placeholder="Agent (name/email/id)">
+            <input class="search u-inline-0038" id="f_office" placeholder="Office / Team">
+            <input class="search u-inline-0038" id="f_load" placeholder="Load # / Invoice #">
+            <input class="search u-inline-0038" id="f_shipper" placeholder="Shipper / Customer">
+
+            <select class="search u-inline-0038" id="f_status">
+              <option value="">Status: Any</option>
+              <option>PENDING</option>
+              <option>ELIGIBLE</option>
+              <option>PAID</option>
+              <option>HOLD</option>
+              <option>CHARGEBACK</option>
+              <option>DISPUTED</option>
+              <option>VOID</option>
+            </select>
+
+            <select class="search u-inline-0038" id="f_type">
+              <option value="">Type: Any</option>
+              <option>Primary Split</option>
+              <option>Override</option>
+              <option>Bonus</option>
+              <option>Chargeback</option>
+              <option>Adjustment</option>
+            </select>
+
+            <select class="search u-inline-0038" id="f_payoutRun">
+              <option value="">Payout Run: Any</option>
+              <option>Weekly Run</option>
+              <option>Biweekly Run</option>
+              <option>Monthly Run</option>
+              <option>Manual</option>
+            </select>
+
+            <select class="search u-inline-0038" id="f_basis">
+              <option value="">Basis: Any</option>
+              <option>Margin %</option>
+              <option>Flat per Load</option>
+              <option>Tiered</option>
+              <option>Override %</option>
+            </select>
+
+            <input class="search u-inline-0038" id="f_start" type="date">
+            <input class="search u-inline-0038" id="f_end" type="date">
+            <input class="search u-inline-0038" id="f_min" placeholder="Min Commission ($)">
+            <input class="search u-inline-0038" id="f_max" placeholder="Max Commission ($)">
+
+            <div class="u-inline-0066">
+              <button class="linkBtn" id="quickEligible" type="button">Quick: Eligible</button>
+              <button class="linkBtn" id="quickHold" type="button">Quick: On Hold</button>
+              <button class="linkBtn" id="quickChargebacks" type="button">Quick: Chargebacks</button>
+              <button class="linkBtn" id="quickThisWeek" type="button">Quick: This Week</button>
+              <button class="linkBtn" id="quickNoRun" type="button">Quick: Not in Run</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Commission Workspace</div>
+              <div class="cardSub">Bulk approve, hold, create statements, and add adjustments.</div>
+            </div>
+
+            <div class="u-inline-0074">
+              <span class="badge" id="selectedBadge">Selected: 0</span>
+              <button class="linkBtn" id="bulkApprove" type="button">Bulk: Approve</button>
+              <button class="linkBtn" id="bulkHold" type="button">Bulk: Hold</button>
+              <button class="linkBtn" id="bulkStatement" type="button">Bulk: Statement</button>
+              <button class="linkBtn" id="bulkAddAdj" type="button">Bulk: Add Adjustment</button>
+              <button class="linkBtn" id="bulkExport" type="button">Bulk: Export</button>
+              <button class="primaryBtn" id="addAdjustmentBtn" type="button">+ Add Adjustment</button>
+            </div>
+          </div>
+
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><input type="checkbox" id="selectAllCommissions"></th>
+                  <th>Agent</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Office</th>
+                  <th>Load #</th>
+                  <th>Invoice #</th>
+                  <th>Shipper</th>
+                  <th>Carrier</th>
+                  <th>Revenue</th>
+                  <th>Carrier Cost</th>
+                  <th>Margin</th>
+                  <th>Basis</th>
+                  <th>Rate</th>
+                  <th>Commission</th>
+                  <th>Payout Run</th>
+                  <th>Period</th>
+                  <th>Notes</th>
+                  <th>Last Activity</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="commissionTableBody">
+                <tr>
+                  <td colspan="20" class="tmuted u-inline-0047">Loading commissions...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal hidden" id="commissionDrawer">
+  <div class="modalBackdrop" data-close="true"></div>
+
+  <div class="modalCard u-inline-0112">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle" id="cmDrawerTitle">Commission</div>
+        <div class="tmuted u-inline-0023" id="cmDrawerSub">—</div>
+      </div>
+      <div class="u-inline-0018">
+        <span class="badge" id="cmDrawerStatus">PENDING</span>
+        <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+      </div>
+    </div>
+
+    <div class="u-inline-0106">
+      <button class="primaryBtn" id="drawerAddRunBtn" type="button">Add to Payout Run</button>
+      <button class="linkBtn" id="drawerApproveBtn" type="button">Approve</button>
+      <button class="linkBtn" id="drawerHoldBtn" type="button">Hold</button>
+      <button class="linkBtn" id="drawerDisputeBtn" type="button">Dispute</button>
+      <button class="linkBtn" id="drawerStatementBtn" type="button">Create Statement</button>
+      <button class="linkBtn" id="drawerAdjustmentBtn" type="button">Add Adjustment</button>
+      <button class="linkBtn" id="drawerPaidBtn" type="button">Mark Paid</button>
+      <button class="linkBtn" id="drawerVoidBtn" type="button">Void</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="u-inline-0107">
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Overview</div>
+            <div class="cardSub">Commission identity, load, invoice, and relationships.</div>
+          </div>
+          <span class="badge" id="cmDrawerBasis">Basis: Margin %</span>
+        </div>
+
+        <div class="profileGrid u-inline-0108" id="cmDrawerOverview"></div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Split Logic</div>
+            <div class="cardSub">How this commission was calculated.</div>
+          </div>
+          <button class="linkBtn" id="cmRecalcBtn" type="button">Recalculate</button>
+        </div>
+
+        <div class="profileGrid u-inline-0109" id="cmSplitSummary"></div>
+
+        <div class="tableWrap u-inline-0010">
+          <table>
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>Value</th>
+                <th>Included?</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody id="cmSplitComponents"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Overrides</div>
+            <div class="cardSub">Manager overrides, office overrides, bonuses.</div>
+          </div>
+        </div>
+
+        <div class="tableWrap u-inline-0010">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Beneficiary</th>
+                <th>Basis</th>
+                <th>Rate</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="cmOverridesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Payout</div>
+            <div class="cardSub">Run assignment and payment history.</div>
+          </div>
+        </div>
+
+        <div class="profileGrid u-inline-0109" id="cmPayoutSummary"></div>
+
+        <div class="tableWrap u-inline-0010">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Method</th>
+                <th>Reference</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="cmPaymentsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Docs</div>
+            <div class="cardSub">Statements, agreements, supporting documents.</div>
+          </div>
+        </div>
+
+        <div class="tableWrap u-inline-0010">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Filename</th>
+                <th>Updated</th>
+              </tr>
+            </thead>
+            <tbody id="cmDocsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card u-inline-0045">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Audit</div>
+            <div class="cardSub">Commission event history.</div>
+          </div>
+        </div>
+
+        <div class="noteList u-inline-0010" id="cmAuditBody"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="adjustmentModal">
+  <div class="modalBackdrop" data-close="true"></div>
+
+  <div class="modalCard u-inline-0113">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Add Adjustment</div>
+        <div class="tmuted u-inline-0023">Bonus • split correction • chargeback • reserve • true-up</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+      <input class="search u-inline-0048" id="adj_agent" placeholder="Agent (name/email/id)">
+      <input class="search u-inline-0048" id="adj_load" placeholder="Load # (optional)">
+      <input class="search u-inline-0048" id="adj_invoice" placeholder="Invoice # (optional)">
+
+      <select class="search u-inline-0038" id="adj_type">
+        <option>Bonus</option>
+        <option>Adjustment</option>
+        <option>Chargeback</option>
+        <option>Reserve</option>
+        <option>Override</option>
+      </select>
+
+      <select class="search u-inline-0038" id="adj_status">
+        <option>PENDING</option>
+        <option>ELIGIBLE</option>
+        <option>HOLD</option>
+        <option>DISPUTED</option>
+      </select>
+
+      <select class="search u-inline-0038" id="adj_basis">
+        <option>Flat</option>
+        <option>Margin %</option>
+        <option>Revenue %</option>
+        <option>Override %</option>
+      </select>
+
+      <input class="search u-inline-0038" id="adj_rate" placeholder="Rate (ex: 5% or $50)">
+      <input class="search u-inline-0038" id="adj_amount" placeholder="Adjustment Amount ($) (+/-)">
+      <input class="search u-inline-0038" id="adj_date" type="date">
+      <input class="search u-inline-0038" id="adj_period" placeholder="Period (ex: Jan 2026)">
+      <input class="search u-inline-0038" id="adj_owner" placeholder="Owner / Agent">
+
+      <textarea class="modalInput u-inline-0020" id="adj_notes" rows="4" placeholder="Reason / notes..."></textarea>
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="primaryBtn" id="adj_save" type="button">Save Adjustment</button>
+      <button class="linkBtn" id="adj_saveApprove" type="button">Save + Approve</button>
+      <button class="linkBtn" id="adj_attachDocs" type="button">Attach Docs</button>
+      <button class="linkBtn" data-close="true" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="payoutRunModal">
+  <div class="modalBackdrop" data-close="true"></div>
+
+  <div class="modalCard u-inline-0114">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Create Payout Run</div>
+        <div class="tmuted u-inline-0023">Select eligible commissions • validate gates • generate statements • schedule payout</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+      <input class="search u-inline-0050" id="pr_name" placeholder="Run Name (ex: Weekly Run - Jan 31)">
+      <select class="search u-inline-0038" id="pr_frequency">
+        <option>Weekly</option>
+        <option>Biweekly</option>
+        <option>Monthly</option>
+        <option>Manual</option>
+      </select>
+      <input class="search u-inline-0038" id="pr_date" type="date">
+
+      <select class="search u-inline-0038" id="pr_method">
+        <option>ACH</option>
+        <option>Zelle</option>
+        <option>Wire</option>
+        <option>Check</option>
+        <option>Mixed</option>
+      </select>
+
+      <select class="search u-inline-0038" id="pr_eligibility">
+        <option>Require Paid Invoice</option>
+        <option>Allow SENT invoice</option>
+        <option>Allow manual override</option>
+      </select>
+
+      <select class="search u-inline-0038" id="pr_docsGate">
+        <option>Require Statement</option>
+        <option>Allow missing statement</option>
+      </select>
+
+      <input class="search u-inline-0038" id="pr_owner" placeholder="Owner / Agent">
+
+      <div class="card u-inline-0051">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Included Commissions</div>
+            <div class="cardSub">Selected commission records.</div>
+          </div>
+          <span class="badge" id="prSelectedBadge">Selected: 0</span>
+        </div>
+
+        <div class="tableWrap u-inline-0010">
+          <table>
+            <thead>
+              <tr>
+                <th>Agent</th>
+                <th>Type</th>
+                <th>Load</th>
+                <th>Status</th>
+                <th>Commission</th>
+                <th>Statement</th>
+                <th>Gate</th>
+              </tr>
+            </thead>
+            <tbody id="payoutRunPreviewBody">
+              <tr>
+                <td colspan="7" class="tmuted">No commissions selected yet</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="profileGrid u-inline-0115">
+          <div class="profileItem"><div class="tmuted">Total Commissions</div><div><strong id="prTotalCommissions">0</strong></div></div>
+          <div class="profileItem"><div class="tmuted">Total Payout</div><div><strong id="prTotalPayout">$0</strong></div></div>
+          <div class="profileItem"><div class="tmuted">Eligibility Holds</div><div><strong id="prEligibilityHolds">0</strong></div></div>
+          <div class="profileItem"><div class="tmuted">Statement Issues</div><div><strong id="prStatementIssues">0</strong></div></div>
+        </div>
+      </div>
+
+      <textarea class="modalInput u-inline-0020" id="pr_notes" rows="3" placeholder="Run notes..."></textarea>
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="primaryBtn" id="pr_create" type="button">Create Run</button>
+      <button class="linkBtn" id="pr_validate" type="button">Validate Eligibility</button>
+      <button class="linkBtn" id="pr_generateStatements" type="button">Generate Statements</button>
+      <button class="linkBtn" id="pr_export" type="button">Export Remittance</button>
+      <button class="linkBtn" data-close="true" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toastWrap" id="toastWrap"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script src="commissions.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Owner Admin Login | J&B Investments Group</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="broker-login.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">J&B</div>
+      <div>
+        <div class="brandTitle">J&B Owner Control</div>
+        <div class="brandSub">Private Platform Access • Approvals • Oversight • Control Tower</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="link" href="index.html">Platform Home</a>
+      <a class="link" href="broker-login.html">Broker Portal</a>
+      <a class="link" href="carrier-login.html">Carrier Portal</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="shell">
+      <div class="left">
+        <div class="pillRow">
+          <span class="pill">Private Access</span>
+          <span class="pill">Full Platform Visibility</span>
+          <span class="pill">Approval Workflow</span>
+          <span class="pill">Audit Trail</span>
+        </div>
+
+        <h1>Owner Admin Login</h1>
+        <p class="lead">
+          Sign in to the private owner dashboard for account approvals, broker and carrier oversight,
+          reporting, public intake review, and full-platform administration.
+        </p>
+
+        <div class="kpis">
+          <div class="kpi">
+            <div class="kpiLabel">Access Level</div>
+            <div class="kpiValue">Full Platform</div>
+            <div class="kpiTag">Owner / Platform Admin only</div>
+          </div>
+          <div class="kpi">
+            <div class="kpiLabel">Functions</div>
+            <div class="kpiValue">Approvals</div>
+            <div class="kpiTag">Users • Brokers • Carriers</div>
+          </div>
+          <div class="kpi">
+            <div class="kpiLabel">Control</div>
+            <div class="kpiValue">Governance</div>
+            <div class="kpiTag">Reports • Audit • Settings</div>
+          </div>
+        </div>
+
+        <div class="badgeRow">
+          <span class="badge badgeOk">Restricted to ADMIN / PLATFORM_ADMIN</span>
+          <span class="badge">Full tenant visibility</span>
+          <span class="badge">Approval gate ready</span>
+          <span class="badge">Central platform oversight</span>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="loginCard">
+          <div class="loginTitle">Sign in to Owner Control</div>
+          <div class="loginSub">
+            Use your private J&amp;B owner/admin account. Authorized users are routed into the owner admin dashboard.
+          </div>
+
+          <form id="ownerAdminLoginForm">
+            <label for="ownerAdminEmail">Email</label>
+            <input id="ownerAdminEmail" type="email" placeholder="owner@jnbinvestmentsgroup.com" autocomplete="email" required />
+
+            <label for="ownerAdminPassword">Password</label>
+            <input id="ownerAdminPassword" type="password" placeholder="••••••••" autocomplete="current-password" required />
+
+            <div class="row">
+              <a class="smallLink" href="#" id="ownerAdminForgotPasswordLink">Forgot password?</a>
+              <a class="smallLink" href="broker-login.html">Broker Login</a>
+            </div>
+
+            <button type="submit" class="loginBtn" id="ownerAdminLoginBtn">Login</button>
+            <div id="ownerAdminLoginMessage" class="loginMessage"></div>
+
+            <div class="divider"></div>
+
+            <div class="fine">
+              This page is for private owner/admin access only. Unauthorized users should use the broker,
+              carrier, or agent portals instead.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="owner-admin-login.js"></script>
+</body>
+</html>

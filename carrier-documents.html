@@ -1,0 +1,526 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Carrier Portal — Documents</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="broker-dashboard.css"/>
+  <link rel="stylesheet" href="universal-ui.css"/>
+</head>
+
+<body data-page="carrier-documents">
+<div class="app" id="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brandMark">J&amp;B</div>
+      <div class="brandText">
+        <div class="brandTitle">Carrier Portal</div>
+        <div class="brandSub">Vault • Packet • Uploads</div>
+      </div>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Carrier Ops</div>
+      <nav class="nav" id="nav">
+        <a class="navItem" href="carrier-dashboard.html"><span class="navIcon">📊</span><span>Dashboard</span></a>
+        <a class="navItem" href="carrier-loads.html"><span class="navIcon">🚚</span><span>Find Loads</span></a>
+        <a class="navItem" href="carrier-dispatch.html"><span class="navIcon">🧠</span><span>Dispatch Center</span></a>
+        <a class="navItem" href="carrier-tracking.html"><span class="navIcon">🛰️</span><span>Tracking</span></a>
+        <a class="navItem active" href="carrier-documents.html"><span class="navIcon">📁</span><span>Documents</span></a>
+        <a class="navItem" href="carrier-messages.html"><span class="navIcon">💬</span><span>Messages</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Money</div>
+      <nav class="nav">
+        <a class="navItem" href="carrier-invoices.html"><span class="navIcon">💳</span><span>Invoices</span></a>
+        <a class="navItem" href="carrier-settlements.html"><span class="navIcon">🏦</span><span>Settlements</span></a>
+        <a class="navItem" href="carrier-analytics.html"><span class="navIcon">📈</span><span>Analytics</span></a>
+      </nav>
+    </div>
+
+    <div class="sideSection">
+      <div class="sideLabel">Compliance</div>
+      <nav class="nav">
+        <a class="navItem" href="carrier-compliance.html"><span class="navIcon">✅</span><span>Compliance</span></a>
+        <a class="navItem" href="carrier-claims.html"><span class="navIcon">⚠️</span><span>Claims</span></a>
+        <a class="navItem" href="carrier-fleet.html"><span class="navIcon">🚛</span><span>Fleet &amp; Drivers</span></a>
+        <a class="navItem" href="carrier-settings.html"><span class="navIcon">⚙️</span><span>Settings</span></a>
+      </nav>
+    </div>
+
+    <div class="sideFooter">
+      <div class="userCard">
+        <div class="avatar" id="userAvatar">CP</div>
+        <div class="userMeta">
+          <div class="userName" id="userName">Carrier Ops</div>
+          <div class="userRole" id="userRole">Documents</div>
+        </div>
+        <button class="ghost" id="logoutBtn" title="Logout" type="button">⎋</button>
+      </div>
+      <button class="collapseBtn" id="collapseBtn" type="button">Collapse</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="iconBtn mobileOnly" id="mobileMenuBtn" aria-label="Open menu" type="button">☰</button>
+
+      <div class="topLeft">
+        <div class="pageTitle" id="pageTitle">Documents</div>
+        <div class="crumbs" id="crumbs">Vault • Upload Center • Packet Builder • Audit Log</div>
+      </div>
+
+      <div class="topRight">
+        <div class="pill" id="tenantPill">Carrier: <span id="carrierName">Your Company</span></div>
+        <div class="pill subtle" id="timePill">Local: <span id="localTime">--</span></div>
+
+        <div class="searchWrap u-inline-0053">
+          <input class="search" id="globalSearch" placeholder="Search documents: POD, BOL, COI, W-9, load #…" />
+          <div class="kbd">Ctrl K</div>
+        </div>
+
+        <button class="linkBtn" id="shareCenterBtn" type="button">Share</button>
+        <button class="primaryBtn" id="uploadBtn" type="button">Upload</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="grid">
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Vault Snapshot</div>
+              <div class="cardSub">Keep billing clean: POD/BOL completeness and expiration tracking.</div>
+            </div>
+            <div class="u-inline-0054">
+              <span class="badge">Secure</span>
+              <button class="linkBtn" id="refreshBtn" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Docs Missing (Active)</div>
+              <div class="u-inline-0039" id="docsMissingValue">—</div>
+              <div class="tmuted u-inline-0023">POD / BOL / accessorial</div>
+            </div>
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Expiring Soon</div>
+              <div class="u-inline-0039" id="expiringSoonValue">—</div>
+              <div class="tmuted u-inline-0023">COI / Permits</div>
+            </div>
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Uploads (30 days)</div>
+              <div class="u-inline-0039" id="uploads30Value">—</div>
+              <div class="tmuted u-inline-0023">Activity level</div>
+            </div>
+            <div class="card u-inline-0022">
+              <div class="tmuted u-inline-0023">Share Links</div>
+              <div class="u-inline-0039" id="shareLinksValue">—</div>
+              <div class="tmuted u-inline-0023">Active shares</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0020">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Filters</div>
+              <div class="cardSub">Filter by type, load, status, expiration, tags, and folder.</div>
+            </div>
+            <div class="u-inline-0008">
+              <span class="badge" id="resultsBadge">0 Results</span>
+              <button class="linkBtn" id="saveViewBtn" type="button">Save View</button>
+              <button class="linkBtn" id="clearBtn" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div class="grid u-inline-0021">
+            <select class="search u-inline-0038" id="typeFilter">
+              <option value="">Type: Any</option>
+              <option>POD</option>
+              <option>BOL</option>
+              <option>Rate Confirmation</option>
+              <option>Lumper Receipt</option>
+              <option>Detention Request</option>
+              <option>Scale Ticket</option>
+              <option>Photos</option>
+              <option>Carrier Packet</option>
+              <option>COI</option>
+              <option>W-9</option>
+              <option>Authority</option>
+              <option>Permits</option>
+              <option>Driver Docs</option>
+            </select>
+
+            <input class="search u-inline-0038" id="loadFilter" placeholder="Load # (ex: JB-2041)">
+            <input class="search u-inline-0038" id="counterpartyFilter" placeholder="Shipper / Broker name">
+            <select class="search u-inline-0038" id="statusFilter">
+              <option value="">Status: Any</option>
+              <option>Complete</option>
+              <option>Missing</option>
+              <option>Needs Review</option>
+              <option>Rejected</option>
+              <option>Approved</option>
+            </select>
+
+            <select class="search u-inline-0038" id="folderFilter">
+              <option value="">Folder: All</option>
+              <option>Carrier Packet</option>
+              <option>Active Loads</option>
+              <option>Delivered Loads</option>
+              <option>Compliance</option>
+              <option>Claims Evidence</option>
+              <option>Invoices</option>
+            </select>
+
+            <select class="search u-inline-0038" id="expirationFilter">
+              <option value="">Expiration: Any</option>
+              <option value="7">Expiring in 7 days</option>
+              <option value="30">Expiring in 30 days</option>
+              <option value="expired">Expired</option>
+              <option value="none">No Expiration</option>
+            </select>
+
+            <input class="search u-inline-0038" id="tagsFilter" placeholder="Tags (comma separated)">
+            <select class="search u-inline-0038" id="sortFilter">
+              <option value="newest">Sort: Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="load">By Load</option>
+              <option value="type">By Type</option>
+              <option value="expiring">Expiring Soon</option>
+            </select>
+
+            <div class="u-inline-0066">
+              <button class="primaryBtn" id="applyBtn" type="button">Apply</button>
+              <button class="linkBtn" id="quickViewsBtn" type="button">Quick Views</button>
+              <button class="linkBtn" id="packetBuilderBtn" type="button">Packet Builder</button>
+              <button class="linkBtn" id="auditLogBtn" type="button">Audit Log</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0048">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Folders</div>
+              <div class="cardSub">Organize docs for fast billing and compliance.</div>
+            </div>
+            <button class="linkBtn" id="newFolderBtn" type="button">+ Folder</button>
+          </div>
+
+          <div class="noteList u-inline-0010" id="foldersList">
+            <div class="tmuted">Loading folders...</div>
+          </div>
+        </div>
+
+        <div class="card u-inline-0046">
+          <div class="cardHead">
+            <div>
+              <div class="cardTitle">Documents</div>
+              <div class="cardSub">Click a row to open document drawer. Use actions for share/review/attach.</div>
+            </div>
+            <div class="u-inline-0054">
+              <button class="linkBtn" id="bulkBtn" type="button">Bulk</button>
+              <button class="linkBtn" id="exportBtn" type="button">Export</button>
+            </div>
+          </div>
+
+          <div class="tableWrap">
+            <table>
+              <thead>
+              <tr>
+                <th><input type="checkbox" aria-label="select all" id="selectAllDocs"></th>
+                <th>Document</th>
+                <th>Type</th>
+                <th>Load</th>
+                <th>Status</th>
+                <th>Tags</th>
+                <th>Uploaded</th>
+                <th>Expires</th>
+                <th>Actions</th>
+              </tr>
+              </thead>
+              <tbody id="documentsTableBody">
+                <tr>
+                  <td colspan="9" class="tmuted u-inline-0047">Loading documents...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="u-inline-0056">
+            <div class="tmuted">Tip: Create “invoice-ready” sets per load to speed up pay.</div>
+            <div class="u-inline-0008">
+              <button class="linkBtn" type="button">Prev</button>
+              <button class="linkBtn" type="button">1</button>
+              <button class="linkBtn" type="button">2</button>
+              <button class="linkBtn" type="button">3</button>
+              <button class="linkBtn" type="button">Next</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal hidden" id="uploadModal">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard u-inline-0049">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Upload Documents</div>
+        <div class="tmuted u-inline-0023">Drag/drop later. For now, enterprise upload center layout.</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+      <select class="search u-inline-0038" id="uploadAttachSelect"></select>
+
+      <select class="search u-inline-0038" id="uploadTypeSelect">
+        <option>Type: Auto-detect</option>
+        <option>POD</option>
+        <option>BOL</option>
+        <option>Rate Con</option>
+        <option>Lumper</option>
+        <option>Detention</option>
+        <option>COI</option>
+        <option>W-9</option>
+        <option>Permit</option>
+      </select>
+
+      <input class="search u-inline-0038" id="uploadTagsInput" placeholder="Tags (ex: pod, invoice-ready)">
+      <input class="search u-inline-0038" id="uploadExpirationInput" placeholder="Expiration date (optional)">
+
+      <div class="card u-inline-0051">
+        <div class="u-inline-0067">
+          <div class="tmuted u-inline-0068">
+            <div class="u-inline-0069">Drop files here</div>
+            <div class="u-inline-0043">(Visual placeholder — upload wiring later)</div>
+          </div>
+        </div>
+
+        <div class="u-inline-0028">
+          <button class="linkBtn" type="button">Choose Files</button>
+          <button class="linkBtn" type="button">Scan (Mobile)</button>
+          <button class="linkBtn" type="button">Auto-tag</button>
+          <button class="linkBtn" type="button">Create Invoice-Ready Set</button>
+        </div>
+      </div>
+
+      <div class="card u-inline-0051">
+        <strong>Queue</strong>
+        <div class="tmuted u-inline-0043">Uploaded files appear here with statuses.</div>
+        <div class="noteList u-inline-0010">
+          <div class="noteItem">
+            <div class="noteTop"><strong>—</strong><span class="badge">Pending</span></div>
+            <div class="noteBody">No files selected.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="primaryBtn" id="uploadModalSubmitBtn" type="button">Upload</button>
+      <button class="linkBtn" data-close="true" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="packetModal">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard u-inline-0049">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Carrier Packet Builder</div>
+        <div class="tmuted u-inline-0023">Build a shareable packet for brokers (COI + W-9 + authority).</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+      <div class="card u-inline-0042">
+        <strong>Packet Contents</strong>
+        <div class="tmuted u-inline-0043">Select what to include.</div>
+        <div class="u-inline-0009">
+          <label class="u-inline-0070"><input type="checkbox" checked> COI</label>
+          <label class="u-inline-0070"><input type="checkbox" checked> W-9</label>
+          <label class="u-inline-0070"><input type="checkbox" checked> Authority / MC</label>
+          <label class="u-inline-0070"><input type="checkbox"> Voided Check</label>
+          <label class="u-inline-0070"><input type="checkbox"> Safety Letter</label>
+          <label class="u-inline-0070"><input type="checkbox"> Driver List</label>
+        </div>
+      </div>
+
+      <div class="card u-inline-0042">
+        <strong>Packet Settings</strong>
+        <div class="tmuted u-inline-0043">Control access and expiration.</div>
+        <div class="grid u-inline-0058">
+          <input class="search u-inline-0020" placeholder="Packet name (ex: 2026 Carrier Packet)">
+          <select class="search u-inline-0050">
+            <option>Expiration: 30 days</option>
+            <option>Expiration: 7 days</option>
+            <option>Expiration: 90 days</option>
+            <option>No expiration</option>
+          </select>
+          <select class="search u-inline-0050">
+            <option>Access: Link Only</option>
+            <option>Access: Password</option>
+            <option>Access: Approved Brokers</option>
+          </select>
+        </div>
+
+        <div class="u-inline-0028">
+          <button class="primaryBtn" type="button">Generate Link</button>
+          <button class="linkBtn" type="button">Copy Link</button>
+          <button class="linkBtn" type="button">Email Link</button>
+        </div>
+      </div>
+
+      <div class="card u-inline-0051">
+        <strong>Preview</strong>
+        <div class="tmuted u-inline-0043">Packet preview placeholder.</div>
+        <div class="u-inline-0071">
+          <div class="tmuted u-inline-0068">
+            <div class="u-inline-0069">Packet Preview</div>
+            <div class="u-inline-0043">(Combine PDFs later)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="linkBtn" data-close="true" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="auditModal">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard u-inline-0049">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle">Document Audit Log</div>
+        <div class="tmuted u-inline-0023">Proof of uploads, views, shares, edits, and approvals.</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="grid u-inline-0025">
+      <select class="search u-inline-0038">
+        <option>Event: Any</option>
+        <option>Uploaded</option>
+        <option>Viewed</option>
+        <option>Shared</option>
+        <option>Renamed</option>
+        <option>Approved</option>
+        <option>Rejected</option>
+      </select>
+      <input class="search u-inline-0038" placeholder="Load # or Doc ID">
+      <input class="search u-inline-0038" type="date">
+      <button class="linkBtn u-inline-0038" type="button">Export</button>
+
+      <div class="card u-inline-0051">
+        <div class="tableWrap">
+          <table>
+            <thead>
+            <tr>
+              <th>Time</th>
+              <th>Actor</th>
+              <th>Event</th>
+              <th>Doc</th>
+              <th>Load</th>
+              <th>Details</th>
+            </tr>
+            </thead>
+            <tbody id="auditLogTableBody">
+              <tr>
+                <td colspan="6" class="tmuted u-inline-0047">Audit entries will appear here.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="u-inline-0052">
+      <button class="linkBtn" data-close="true" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="docDrawer">
+  <div class="modalBackdrop" data-close="true"></div>
+  <div class="modalCard u-inline-0057">
+    <div class="modalHead">
+      <div>
+        <div class="modalTitle" id="drawerTitle">Document —</div>
+        <div class="tmuted u-inline-0023" id="drawerSub">Type • Load • Tags</div>
+      </div>
+      <button class="iconBtn" data-close="true" aria-label="Close" type="button">✕</button>
+    </div>
+
+    <div class="u-inline-0001">
+      <div class="grid u-inline-0021">
+        <div class="card u-inline-0051">
+          <strong>Preview</strong>
+          <div class="tmuted u-inline-0043">Preview placeholder (PDF/image viewer later).</div>
+          <div class="u-inline-0072">
+            <div class="tmuted u-inline-0073">
+              <div class="u-inline-0069">Document Preview</div>
+              <div class="u-inline-0043">(Render later)</div>
+            </div>
+          </div>
+
+          <div class="u-inline-0028">
+            <button class="primaryBtn" id="drawerDownloadBtn" type="button">Download</button>
+            <button class="linkBtn" id="drawerShareBtn" type="button">Share</button>
+            <button class="linkBtn" id="drawerAttachBtn" type="button">Attach to Load</button>
+            <button class="linkBtn" id="drawerRenameBtn" type="button">Rename</button>
+            <button class="linkBtn" id="drawerDeleteBtn" type="button">Delete</button>
+          </div>
+        </div>
+
+        <div class="card u-inline-0051">
+          <strong>Metadata</strong>
+          <div class="grid u-inline-0058">
+            <input class="search u-inline-0048" id="drawerTypeInput" placeholder="Type">
+            <input class="search u-inline-0048" id="drawerLoadInput" placeholder="Load #">
+            <input class="search u-inline-0048" id="drawerStatusInput" placeholder="Status">
+            <input class="search u-inline-0020" id="drawerTagsInput" placeholder="Tags">
+            <input class="search u-inline-0050" id="drawerExpirationInput" placeholder="Expiration (optional)">
+            <input class="search u-inline-0050" id="drawerFolderInput" placeholder="Folder">
+          </div>
+
+          <div class="u-inline-0028">
+            <button class="linkBtn" id="drawerSaveMetadataBtn" type="button">Save Metadata</button>
+            <button class="linkBtn" id="drawerApproveBtn" type="button">Mark Approved</button>
+            <button class="linkBtn" id="drawerRejectBtn" type="button">Mark Rejected</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toastWrap" id="toastWrap"></div>
+
+<script type="module" src="carrier-documents.js"></script>
+</body>
+</html>
+
